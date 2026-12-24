@@ -20,10 +20,10 @@ analysis:
     - behavior:item-get-items
     - entry:item-get-items
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:04:59.499Z'
 ---
 
 # 条目管理 · 查询条目列表
@@ -132,3 +132,8 @@ flowchart LR
 
 - 行为模型：[[cdr:behavior/item-get-items]]
 - 入口：[[cdr:entry/item-get-items]]
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：已认证成员（前端应用用户）在条目管理界面浏览或检索条目列表时，触发对条目（Item）列表的分页查询，获得后端返回的分页条目集合（PageResult<Item>）供界面展示。 该入口是条目管理业务域中「查询」这一操作分支，与 topic:item 已承载的创建、更新、删除同属同一业务对象 Item 的 CRUD 生命周期，应复用该主题而非为单个查询接口新建目录。 边界上，它区别于 topic:todo（后端 pets-management-service 的待办事项 CRUD）与 topic:auth（登录、令牌刷新与用户画像），核心对象始终是宠物社区前端的条目 Item。

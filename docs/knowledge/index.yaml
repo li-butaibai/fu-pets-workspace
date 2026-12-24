@@ -1,6 +1,6 @@
 schema_version: 2
-revision: 88
-generated_at: '2026-12-24T02:02:54.723Z'
+revision: 89
+generated_at: '2026-12-24T02:04:59.514Z'
 entries:
   - id: document:pets-community:repo-profile:pets-community
     kind: document
@@ -660,9 +660,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:44:46.521Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:04:59.499Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/entry/pets-community/item-get-items.md
   - id: entry:pets-community:item-delete-item
     kind: entry
@@ -760,8 +760,8 @@ topics:
     origin: curator
     pinned: false
     draft: false
-    article_count: 3
-    subtree_article_count: 3
+    article_count: 4
+    subtree_article_count: 4
     updated_at: '2026-12-24T01:57:06.256Z'
     status: active
     merged_into: null
@@ -821,6 +821,6 @@ topics:
     updated_at: '2026-12-24T01:44:59.408Z'
     status: active
     merged_into: null
-inbox_count: 52
+inbox_count: 51
 archived_count: 0
 warnings: []
