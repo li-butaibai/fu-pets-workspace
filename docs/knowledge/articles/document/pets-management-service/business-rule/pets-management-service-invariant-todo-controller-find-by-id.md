@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-invariant-todo-controller-find-by-id
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:30:51.673Z'
 ---
 
 # 待办事项 · 查询已存在的待办事项 · 业务不变量
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 查询为只读操作，不修改待办事项的任何持久化数据 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：业务对象为待办事项（Todo）：调用方按唯一标识查询一条已存在的待办事项，成功后返回其标题、完成状态与创建时间等详情，核心规则强调查询为只读操作、不修改任何持久化数据。该业务不变量承载「待办事项」能力中查询操作分支的决策边界，与 topic:todo 已收录的创建、更新、删除等 CRUD 入口同属一个业务对象与决策边界，因此复用 topic:todo 作为主要归属，而非为单个查询操作另建目录；它与条目管理（topic:item）、认证与用户画像（topic:auth）的业务对象不同，不散落到这些 sibling 主题。

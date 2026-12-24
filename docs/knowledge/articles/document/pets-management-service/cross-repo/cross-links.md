@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - cross-repo:cross-links
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T06:37:39.057Z'
 ---
 
 # 待办事项 · cross-links · 跨仓关系
@@ -40,3 +40,8 @@ curation:
 ## 领域定位
 
 提供待办事项的创建、查询、更新与删除能力，是当前仓库唯一落地的业务领域，用于演示六边形分层。
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：该文章的业务对象是待办事项（Todo），承载 pets-management-service 后端与其消费方之间的跨仓关系；domain_hint 以 fact 置信度归域到 domain:pets-management-service:todo，其业务语义与 topic:todo「待办事项」完全一致。topic:todo 是当前目录中唯一承接该业务域（domain_refs 已含 domain:pets-management-service:todo）的 business 主题，故复用该主题作为主要归属，不另立跨仓技术目录或新的业务根目录；它与 topic:item、topic:auth（pets-community 前端业务域）的业务对象与决策边界不同，无归属冲突。

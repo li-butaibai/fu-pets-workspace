@@ -20,10 +20,10 @@ analysis:
     - behavior:todo-controller-delete
     - entry:todo-controller-delete
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:21:07.870Z'
 ---
 
 # 待办事项 · 删除已存在的待办事项
@@ -162,3 +162,8 @@ stateDiagram-v2
 
 - 行为模型：[[cdr:behavior/todo-controller-delete]]
 - 入口：[[cdr:entry/todo-controller-delete]]
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：调用方（系统使用者）在需要清理不再需要的待办事项时，按唯一标识删除 Todo 业务对象，成功后该记录从持久化存储移除并返回 204 无内容。这是「待办事项」业务域增删改查生命周期中的删除分支，与 topic:todo 已收录的创建、查询等入口操作同一 Todo 业务对象、共享同一决策边界（待办事项的创建/查询/更新/删除），因此复用 topic:todo，而非按接口另立「删除接口」实现主题；它与 topic:item（宠物社区的条目管理）分属不同仓库与业务对象，边界清晰。

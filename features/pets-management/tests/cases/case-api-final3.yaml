@@ -1,0 +1,11 @@
+id: case-api-final3
+name: REQ-2 切换当前宠物
+type: api
+risk: medium
+owner: qa
+expect:
+  status: 200
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:54:55.955Z'
+priority: P1

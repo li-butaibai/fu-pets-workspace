@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-item-get-items
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:49:35.617Z'
 ---
 
 # 待办事项 · 查询条目列表 · 风险
@@ -55,3 +55,8 @@ curation:
 | --- | --- | --- |
 | 中 | 前端与后端对 PageParams 与 PageResult 的接口契约未在仓库中声明，分页字段或条目字段不一致会导致列表展示错乱或数据缺失 | 对照 pets-management-service 后端入口核对分页查询与响应字段，并补充契约定义 |
 | 低 | 条目列表的过滤、排序、分页与最终结果都在后端，前端仅凭本入口无法确认数据口径与总条数是否准确 | 以接口返回的 PageResult 及后续详情、创建操作结果为准，避免把单次列表返回当作唯一数据依据 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：业务对象为条目（Item）：已认证成员在宠物社区按分页条件查询条目列表时，前端与后端对 PageParams/PageResult 的分页契约未在仓库声明、列表数据口径不透明，存在列表展示错乱或数据缺失的风险。该风险承载条目管理能力中「列表查询」入口的契约与数据口径边界，直接派生自 behavior item-get-items；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:item，与认证（topic:auth）、待办事项（topic:todo）的业务对象与决策边界无关。

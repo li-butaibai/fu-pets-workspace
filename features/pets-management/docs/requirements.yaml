@@ -1,0 +1,413 @@
+schemaVersion: qabirc.requirements.v1
+feature: pets-management
+updatedAt: '2026-12-24T06:40:29.501Z'
+requirements:
+  - id: REQ-1
+    module: 宠物档案
+    function: 宠物建档
+    ruleRefs:
+      - BR-1
+      - BR-2
+    targetRelease: R1
+    title: 宠物档案创建
+    statement: 注册用户可为同一账号创建多只宠物档案，档案需包含种类、昵称、头像等字段，创建成功后进入该宠物的独立档案页。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.1 宠物档案管理
+    acceptanceIds:
+      - AC-1
+      - AC-2
+      - AC-20
+      - AC-21
+      - AC-22
+      - AC-23
+    acceptanceCriteria:
+      - id: AC-1
+        text: 当注册用户提交宠物档案且种类、昵称、头像齐全时，应成功创建该宠物档案，并在其档案页展示已填写的全部字段。
+      - id: AC-2
+        text: 当注册用户提交宠物档案但缺少种类、昵称或头像任一必填项时，应拒绝创建并提示补齐必填信息，不产生新档案记录。
+      - id: AC-20
+        text: 当注册用户建档且种类选择「其他」（非猫非狗）时，品种字段应不要求填写且不参与校验，档案可正常创建。
+      - id: AC-21
+        text: 当注册用户上传非图片文件作为头像时，应拒绝并提示「请上传图片格式文件」，不产生档案记录。
+      - id: AC-22
+        text: 当头像上传因网络中断失败时，应提示「上传失败，请重试」并允许重新上传，不阻塞其他字段填写。
+      - id: AC-23
+        text: 当昵称或一句话简介超出字数上限时，应拒绝保存并提示「字数超出限制」。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 1
+      maxPersonDays: 2
+      confidence: medium
+    decision: proposed
+  - id: REQ-2
+    module: 宠物档案
+    function: 档案维护
+    ruleRefs:
+      - BR-1
+    targetRelease: R1
+    title: 宠物档案编辑、删除与多宠物切换
+    statement: 注册用户可编辑、删除自己名下的宠物档案，并在多只宠物之间切换当前宠物身份。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.1 宠物档案管理
+    acceptanceIds:
+      - AC-3
+      - AC-4
+      - AC-5
+      - AC-24
+      - AC-25
+    acceptanceCriteria:
+      - id: AC-3
+        text: 当注册用户编辑自己名下宠物的字段并保存时，应更新该宠物档案，且不影响同一账号下其他宠物档案。
+      - id: AC-4
+        text: 当注册用户删除自己名下某只宠物时，应将该宠物档案从宠物列表中移除。
+      - id: AC-5
+        text: 当注册用户拥有多只宠物并切换当前宠物后，其后续发动态、关注、约遛应以当前宠物身份进行。
+      - id: AC-24
+        text: 当注册用户删除当前正在使用的宠物时，应拒绝删除并提示「当前宠物不能删除，请先切换」，档案保持存在。
+      - id: AC-25
+        text: 当注册用户发起删除宠物时，应弹出二次确认；仅当用户确认后才移除档案，取消则不删除。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 1
+      maxPersonDays: 2
+      confidence: medium
+    decision: proposed
+  - id: REQ-3
+    module: 分享日常
+    function: 动态发布
+    ruleRefs:
+      - BR-3
+    targetRelease: R1
+    title: 图文动态发布与可见性
+    statement: 注册用户可以某只宠物身份发布图文动态，并设置公开/仅关注者/仅自己三档可见性。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.2 分享日常
+    acceptanceIds:
+      - AC-6
+      - AC-7
+      - AC-26
+      - AC-27
+      - AC-28
+    acceptanceCriteria:
+      - id: AC-6
+        text: 当注册用户以某只宠物身份发布图文动态（文字 + 多张照片）时，应成功发布并在对应信息流可见，动态归属该宠物。
+      - id: AC-7
+        text: 当动态可见性设为公开、仅关注者或仅自己时，应分别仅对所有人、关注者或宠物主人可见，分发范围与设置一致。
+      - id: AC-26
+        text: 当注册用户发布动态但未填写文字且未添加照片时，应拒绝发布并提示「请填写内容或添加照片」。
+      - id: AC-27
+        text: 当注册用户为单条动态上传超过 9 张照片时，应拒绝并提示「最多上传 9 张照片」。
+      - id: AC-28
+        text: 当动态发布因网络异常失败时，应提示「发布失败，请重试」，且已填写内容可保留供重试。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 2
+      maxPersonDays: 3
+      confidence: medium
+    decision: proposed
+  - id: REQ-4
+    module: 分享日常
+    function: 动态互动
+    ruleRefs:
+      - BR-4
+    targetRelease: R1
+    title: 动态点赞与评论
+    statement: 注册用户可以宠物身份对动态点赞与评论，互动归属对应宠物。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.2 分享日常
+    acceptanceIds:
+      - AC-8
+      - AC-9
+      - AC-29
+    acceptanceCriteria:
+      - id: AC-8
+        text: 当注册用户对某条动态点赞时，应计入点赞且可再次操作取消，点赞数以宠物身份记录。
+      - id: AC-9
+        text: 当注册用户以某只宠物身份对动态发表评论时，应成功发布评论并展示该宠物身份。
+      - id: AC-29
+        text: 当注册用户评论内容超出字数上限时，应拒绝发送并提示「字数超出限制」。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 1
+      maxPersonDays: 2
+      confidence: medium
+    decision: proposed
+  - id: REQ-5
+    module: 社交关系
+    function: 关注关系
+    ruleRefs:
+      - BR-5
+    targetRelease: R1
+    title: 单向关注与关注审核
+    statement: 注册用户可单向关注其他宠物，默认无需对方同意；宠物档案可设置关注需审核。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.3 关注
+    acceptanceIds:
+      - AC-10
+      - AC-11
+      - AC-30
+      - AC-31
+      - AC-32
+    acceptanceCriteria:
+      - id: AC-10
+        text: 当注册用户关注某只宠物时，无需对方同意即建立单向关注关系，该宠物动态进入其首页关注流。
+      - id: AC-11
+        text: 当被关注宠物档案设为「关注需审核」时，关注请求应等待宠物主人同意后才生效。
+      - id: AC-30
+        text: 当关注请求被对方拒绝时，关注关系应不建立，并提示「关注未通过」。
+      - id: AC-31
+        text: 当注册用户尝试关注已拉黑自己的宠物时，应无法关注并提示「无法关注该宠物」。
+      - id: AC-32
+        text: 当关注请求处于「待审核」且对方长期未处理时，申请方可撤回请求，撤回后请求不再生效。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 1
+      maxPersonDays: 2
+      confidence: medium
+    decision: proposed
+  - id: REQ-6
+    module: 社交关系
+    function: 信息流
+    ruleRefs:
+      - BR-3
+    targetRelease: R1
+    title: 首页关注流与发现广场
+    statement: 系统提供首页关注流（已关注宠物动态按时间倒序）与发现广场（全部公开动态）两条信息流。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.4 信息流
+    acceptanceIds:
+      - AC-12
+      - AC-13
+    acceptanceCriteria:
+      - id: AC-12
+        text: 当用户打开首页关注流时，应按时间倒序展示其已关注宠物的动态。
+      - id: AC-13
+        text: 当用户打开发现广场时，应展示全部公开动态，用于发现新宠物。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 2
+      maxPersonDays: 3
+      confidence: medium
+    decision: proposed
+  - id: REQ-7
+    module: 约遛
+    function: 邀约发起
+    ruleRefs:
+      - BR-6
+    targetRelease: R1
+    title: 遛宠邀约发起与发现筛选
+    statement: 注册用户可以自己的狗发起遛宠邀约（时间、地点、参与宠物、说明），并可在约遛列表按位置与时间筛选。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.5 约遛
+    acceptanceIds:
+      - AC-14
+      - AC-15
+    acceptanceCriteria:
+      - id: AC-14
+        text: 当注册用户以某只狗发起遛宠邀约（含时间、地点、参与宠物、说明）时，应成功发布邀约；猫等非狗宠物不提供发起入口。
+      - id: AC-15
+        text: 当用户在约遛列表按位置与时间筛选时，应展示符合筛选条件的邀约。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 2
+      maxPersonDays: 3
+      confidence: medium
+    decision: proposed
+  - id: REQ-8
+    module: 约遛
+    function: 报名组局
+    ruleRefs:
+      - BR-7
+    targetRelease: R1
+    title: 约遛报名与确认组局
+    statement: 其他用户可对遛宠邀约报名，发起人确认后组局成功；邀约全生命周期按已确认的异常闭环规则流转（取消/撤回/过期/签到/爽约/站内通知）。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.5 约遛
+    acceptanceIds:
+      - AC-16
+      - AC-17
+      - AC-33
+      - AC-34
+      - AC-35
+      - AC-36
+      - AC-37
+      - AC-38
+    acceptanceCriteria:
+      - id: AC-16
+        text: 当其他用户对某条遛宠邀约点「想参加」时，应提交报名，由发起人决定是否确认。
+      - id: AC-17
+        text: 当发起人确认某报名后，应组局成功，参与双方可互查对方宠物的公开档案。
+      - id: AC-33
+        text: 当发起人在邀约发起后任意时刻取消邀约时，邀约应变为「已取消」并停止招募，同时站内通知已报名的参与者。
+      - id: AC-34
+        text: 当参与者在报名后、签到前撤回报名时（含组局成功后），应退出该邀约，并站内通知发起人，撤回后不再判爽约。
+      - id: AC-35
+        text: 当邀约时间到达但未组局成功时，邀约应自动变为「已过期」并关闭，无需发起人操作。
+      - id: AC-36
+        text: 当邀约组局成功后，签到应仅在活动开始前 1 小时至开始后 1 小时开放，窗口外不可签到。
+      - id: AC-37
+        text: 当发起人与参与者在签到窗口内均完成签到时，该邀约应记为「已履约」。
+      - id: AC-38
+        text: 当组局成功后参与者在签到窗口关闭时仍未签到且未撤回时，应标记为「已爽约」，仅打标记且不产生惩罚或信誉影响。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 2
+      maxPersonDays: 3
+      confidence: medium
+    decision: proposed
+  - id: REQ-9
+    module: 约遛
+    function: 举报拉黑
+    ruleRefs:
+      - BR-8
+    targetRelease: R1
+    title: 举报与拉黑安全兜底
+    statement: 用户可对宠物、动态、约遛邀约举报，并可拉黑，作为安全兜底。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 4.5 约遛 / 6 默认建议
+    acceptanceIds:
+      - AC-18
+      - AC-19
+    acceptanceCriteria:
+      - id: AC-18
+        text: 当用户对宠物、动态或约遛邀约发起举报时，应提交举报记录供平台审核处理。
+      - id: AC-19
+        text: 当用户拉黑某宠物后，双方互动应被阻断，被拉黑方不可再关注、报名或互动。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    estimate:
+      minPersonDays: 1
+      maxPersonDays: 2
+      confidence: low
+    decision: proposed
+  - id: REQ-10
+    module: 平台运营
+    function: 后台全局查看与检索
+    ruleRefs:
+      - BR-9
+      - BR-10
+      - BR-11
+    targetRelease: R1
+    title: 系统管理员后台全局查看与检索（宠物与约遛）
+    statement: >-
+      平台/审核角色（系统管理员）可在后台查看全部宠物档案与约遛活动（列表与详情，含用户私密内容），并支持按用户名、手机号检索；宠物按区域、种类、品种筛选，约遛按区域、发起人、时间、状态筛选；筛选字典由数据脚本预置，MVP
+      不提供字典页面维护。
+    priority: must
+    sourceRefs:
+      - doc: context/external/宠物管理-PRD.md
+        anchor: 3. 角色
+    acceptanceIds:
+      - AC-39
+      - AC-40
+      - AC-41
+      - AC-42
+      - AC-43
+      - AC-44
+      - AC-45
+      - AC-46
+    acceptanceCriteria:
+      - id: AC-39
+        text: 当系统管理员打开后台宠物管理列表时，应展示全量宠物档案（不分归属用户），并可进入任意宠物详情页查看其全部字段（含私密字段）。
+      - id: AC-40
+        text: 当系统管理员按用户名检索宠物时，应仅返回该用户名对应宠物主人名下的宠物。
+      - id: AC-41
+        text: 当系统管理员按手机号检索宠物时，应仅返回该手机号对应宠物主人名下的宠物。
+      - id: AC-42
+        text: 当系统管理员按区域、种类、品种等关键信息筛选宠物时，应仅展示满足全部筛选条件的宠物。
+      - id: AC-43
+        text: 当系统管理员打开后台约遛管理列表时，应展示全量约遛活动，且按用户名/手机号检索后仅返回符合条件的邀约。
+      - id: AC-44
+        text: 当系统管理员查看某条「仅自己」可见动态或宠物私有字段时，应可正常查看该内容（管理员可见性含私密）。
+      - id: AC-45
+        text: 当系统管理员按品种或区域筛选时，可选值应来自系统预置字典（品种预设词表、标准行政区划），而非用户自由填写的任意文本。
+      - id: AC-46
+        text: 当系统管理员按区域、发起人、时间、状态筛选约遛时，应仅展示满足全部筛选条件的邀约。
+    dependsOn: []
+    affectedRepos:
+      - pets-community
+      - pets-management-service
+    inScope: []
+    outOfScope: []
+    designRefs: []
+    technicalNotes: 后台列表/详情需支持管理员权限校验与多维度组合检索筛选；私密内容访问仅对管理员开放；筛选字典（品种词表、行政区划）由数据脚本预置到数据库，MVP 不提供字典页面维护功能。
+    estimate:
+      minPersonDays: 2
+      maxPersonDays: 3
+      confidence: medium
+      drivers:
+        - 后台宠物/约遛列表与详情接口
+        - 按用户名/手机号检索及多维度组合筛选
+        - 管理员权限校验与私密内容访问控制
+        - 品种词表与行政区划字典的数据脚本预置
+    decision: proposed

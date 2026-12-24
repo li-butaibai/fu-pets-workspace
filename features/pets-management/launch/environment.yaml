@@ -1,0 +1,39 @@
+schema_version: 1
+feature: pets-management
+manifest_hash: sha256:414324de6143ff56e85d4eaa90385cbdccd402b82aac4f4eb3e8720f890f6659
+contract_hash: sha256:d3918f70b022bb322ede789a4cb8a6708d963a98b2bb64aa5d193986415db502
+repos:
+  - name: pets-community
+    worktree: repos/pets-community
+  - name: pets-management-service
+    worktree: repos/pets-management-service
+providers:
+  - id: mysql
+    requires: []
+    health:
+      kind: tcp
+      host: 127.0.0.1
+      port: 3306
+    kind: repo-compose
+    file: repos/pets-management-service/compose.yaml
+    services:
+      - mysql
+    overlays: []
+mocks: []
+dataSets: []
+profiles:
+  - id: default
+    services:
+      - pets-community/app
+      - pets-management-service/app
+    dependencies:
+      - mysql
+    mocks: []
+    dataSetIds: []
+    bindings:
+      - service: pets-management-service/app
+        env: {}
+        envRefs: {}
+        secretRefs: {}
+        argvAppend: []
+    selection: candidate

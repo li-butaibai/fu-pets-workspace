@@ -1,0 +1,12 @@
+id: tc-pet-404
+name: 宠物详情不存在
+type: api
+risk: low
+owner: qa
+priority: P2
+expect:
+  status: 404
+  timeout_ms: 30000
+metadata:
+  generated_by: manual
+  generated_at: 2026-12-24T08:46:28.469Z

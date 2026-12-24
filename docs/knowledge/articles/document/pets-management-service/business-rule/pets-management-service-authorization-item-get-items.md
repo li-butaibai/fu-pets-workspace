@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-authorization-item-get-items
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:51:26.603Z'
 ---
 
 # 待办事项 · 查询条目列表 · 权限规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 查询条目列表需以已登录身份发起请求，令牌失效时由统一 HTTP 封装触发 401 刷新流程，而非直接放弃请求 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：业务对象为条目（Item）：已认证成员在宠物社区按分页条件浏览条目列表时，前端以已登录身份发起列表查询请求，令牌失效由统一 HTTP 封装触发 401 刷新而非放弃请求。该权限规则承载条目管理（Item）能力中「查询条目列表」的身份与令牌刷新边界，与 topic:item 已收录的条目创建、更新、删除权限规则同属一个业务对象与决策边界，故归入 topic:item；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior（item-get-items）领域归属归入 item，与认证（topic:auth）、待办事项（topic:todo）的业务对象与决策边界无关。

@@ -1,0 +1,95 @@
+feature:
+  name: pets-management
+  title: "pets-management"
+  objective: "管理宠物及其社交"
+  stage: acceptance
+  priority: P2
+  template: full
+  openedAt: 2026-12-24T02:06:51.819Z
+  deliveryPolicyPreset: github-flow
+  deliveryPolicySnapshot:
+    version: 1
+    preset: github-flow
+    topology:
+      integrationBranch: main
+      branchPrefix: feat
+      environmentBranches: []
+      fork: false
+    deliveryGranularity: single
+    sync: merge
+    mergeMethod: squash
+    postMerge:
+      deleteBranch: true
+      behindFlag: false
+      promotionBranches: []
+      backportBranches: []
+  repos:
+    - name: pets-community
+      branch: feat/pets-management
+      baseBranch: main
+      targetBranch: main
+      baseRef: 13853f6c6522c83c647261a3244d5f66a2a398ef
+      baseTime: 2026-12-24T09:18:02+08:00
+      path: features/pets-management/repos/pets-community
+      deliveryPolicyPreset: github-flow
+      deliveryPolicySnapshot:
+        version: 1
+        preset: github-flow
+        topology:
+          integrationBranch: main
+          branchPrefix: feat
+          environmentBranches: []
+          fork: false
+        deliveryGranularity: single
+        sync: merge
+        mergeMethod: squash
+        postMerge:
+          deleteBranch: true
+          behindFlag: false
+          promotionBranches: []
+          backportBranches: []
+    - name: pets-management-service
+      branch: feat/pets-management
+      baseBranch: main
+      targetBranch: main
+      baseRef: c85f79afbc40febc3c2d6d78182ef96e48324dcf
+      baseTime: 2026-12-24T09:10:22+08:00
+      path: features/pets-management/repos/pets-management-service
+      deliveryPolicyPreset: github-flow
+      deliveryPolicySnapshot:
+        version: 1
+        preset: github-flow
+        topology:
+          integrationBranch: main
+          branchPrefix: feat
+          environmentBranches: []
+          fork: false
+        deliveryGranularity: single
+        sync: merge
+        mergeMethod: squash
+        postMerge:
+          deleteBranch: true
+          behindFlag: false
+          promotionBranches: []
+          backportBranches: []
+  stages:
+    - name: solution-design
+      status: completed
+      enteredAt: 2026-12-24T02:06:51.819Z
+      completedAt: 2026-12-24T07:30:31.210Z
+    - name: technical-design
+      status: completed
+      enteredAt: 2026-12-24T07:30:31.210Z
+      completedAt: 2026-12-24T08:14:55.074Z
+    - name: implementation
+      status: completed
+      enteredAt: 2026-12-24T08:14:55.074Z
+      completedAt: 2026-12-24T08:30:06.853Z
+    - name: acceptance
+      status: in_progress
+      enteredAt: 2026-12-24T08:30:06.853Z
+  testability:
+    scope: api
+    risk_level: medium
+    runtime_required: true
+    entrypoints: []

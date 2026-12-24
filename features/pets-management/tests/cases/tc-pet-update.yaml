@@ -1,0 +1,12 @@
+id: tc-pet-update
+name: REQ-2 编辑宠物
+type: api
+risk: medium
+owner: qa
+priority: P1
+expect:
+  status: 200
+  timeout_ms: 30000
+metadata:
+  generated_by: manual
+  generated_at: 2026-12-24T08:46:28.860Z

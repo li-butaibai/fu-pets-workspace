@@ -1,0 +1,79 @@
+schemaVersion: 1
+feature: pets-management
+generatedBy: testbed.probe/1
+repos:
+  - name: pets-community
+    worktree: repos/pets-community
+    profileHash: sha256:8972d1daa6cc55ed50945e4389ca5a4bb903e3364f717ba683fceeebc97b1e3f
+    init:
+      - id: deps
+        argv:
+          - npm
+          - install
+        timeoutMs: 900000
+        confidence: fact
+        idempotence:
+          kind: sentinel
+          path: node_modules/.qabirc-installed
+          hashOf:
+            - pnpm-lock.yaml
+            - package-lock.json
+            - yarn.lock
+            - bun.lock
+            - bun.lockb
+            - go.sum
+            - Cargo.lock
+            - poetry.lock
+            - uv.lock
+          commandHash: true
+    build:
+      - id: build
+        argv:
+          - npm
+          - run
+          - build
+        timeoutMs: 900000
+        confidence: fact
+        idempotence:
+          kind: sentinel
+          path: .qabirc-testbed/build.done
+          commandHash: true
+    services:
+      - id: app
+        argv:
+          - npm
+          - run
+          - dev
+        confidence: fact
+  - name: pets-management-service
+    worktree: repos/pets-management-service
+    profileHash: sha256:864e1a868d0430dc3d50022d057ca85915c9f80681eae2f05d489f387eae7437
+    init: []
+    build:
+      - id: build
+        argv:
+          - ./mvnw
+          - -q
+          - -DskipTests
+          - package
+        timeoutMs: 1800000
+        confidence: inference
+        idempotence:
+          kind: sentinel
+          path: .qabirc-testbed/build.done
+          commandHash: true
+    services:
+      - id: app
+        argv:
+          - ./mvnw
+          - spring-boot:run
+        port: 8080
+        health:
+          kind: http
+          url: http://127.0.0.1:8080/actuator/health
+          expectStatus: 200
+          source: explicit
+          confidence: fact
+        needs:
+          - pets-management-service:mysql
+        confidence: inference

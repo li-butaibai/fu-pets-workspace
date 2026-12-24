@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-storage-get
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:59:08.005Z'
 ---
 
 # 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 风险
@@ -54,3 +54,8 @@ curation:
 | 严重度 | 风险 | 控制建议 |
 | --- | --- | --- |
 | 低 | 数据解析失败与过期共用同一条清除并返回空的路径，调用方无法区分未命中、已过期与数据损坏，本地数据可能被静默清除 | 对解析失败与过期分别记录或上报，仅确认损坏时才执行清除，避免误删业务数据 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：业务对象为本地令牌缓存（TOKEN_KEY/REFRESH_TOKEN_KEY 等本地缓存值）：平台前端应用在读取此前持久化的登录令牌等本地数据时，从本地缓存读取带过期时间的条目，过期或损坏时自动清除并返回空值——该风险承载这一读取路径中「解析失败与过期共用同一清除路径、本地数据可能被静默清除」的失败语义，直接派生自 behavior storage-get，其直接领域归属为 domain:pets-community:auth（工作区领域证据中 auth 的 evidence 明确包含 storage-get 对登录令牌缓存读取的支撑），与 topic:auth 已承载的登录、令牌刷新、当前用户画像同属认证域；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，但该风险针对本地令牌缓存读取，与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关。

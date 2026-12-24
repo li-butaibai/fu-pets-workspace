@@ -21,7 +21,7 @@ curation:
   status: curated
   primary_topic_id: topic:pets-community-platform-map
   related_topic_ids: []
-  checked_at: '2026-12-24T01:30:54.110Z'
+  checked_at: '2026-12-24T06:43:22.995Z'
 ---
 
 # pets-community · 代码库画像
@@ -269,3 +269,8 @@ _§01 定位、§03 领域描述、§04 流程摘要由 AI 辅助生成（🔍 �
 [^ref-13]: [pets-community/src/api/auth.ts:4](code:pets-community/src/api/auth.ts#L4)
 
 [^ref-14]: [pets-community/src/api/item.ts:8](code:pets-community/src/api/item.ts#L8)
+
+## 在产品中的位置
+
+- 所属目录：pets-community · 平台地图
+- 归类理由：pets-community 代码库画像承载该前端仓库的平台/工程事实（Vue 3 + Vite + TypeScript 技术栈、端口与运行命令、模块结构与依赖方向、CI/CD 与分支协作推断、质量风险），面向需要快速了解该前端服务技术栈、运行环境与工程约束的产品与研发团队。它不解释登录认证、条目管理或待办事项等单一业务能力，与业务主题 topic:auth、topic:item、topic:todo 的决策边界无关，因此归入 technical root 下的平台地图 topic:pets-community-platform-map；与同层的 topic:pets-management-service-platform-map 保持「按仓库区分的平台/工程事实」sibling 关系，不散落到业务主题。

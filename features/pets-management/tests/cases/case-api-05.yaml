@@ -1,0 +1,11 @@
+id: case-api-05
+name: 认证：刷新令牌
+type: api
+risk: medium
+owner: qa
+expect:
+  status: 200
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:47:47.755Z'
+priority: P1

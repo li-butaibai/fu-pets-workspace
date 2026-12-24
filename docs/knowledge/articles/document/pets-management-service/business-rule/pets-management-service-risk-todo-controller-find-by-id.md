@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-todo-controller-find-by-id
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T06:12:32.314Z'
 ---
 
 # 待办事项 · 查询已存在的待办事项 · 风险
@@ -54,3 +54,8 @@ curation:
 | 严重度 | 风险 | 控制建议 |
 | --- | --- | --- |
 | 高 | 查询端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可读取任意待办事项详情，存在越权读取与信息泄露的风险 | 引入认证与授权机制，并在查询前校验调用方对目标待办事项的归属权 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：调用方（可访问该查询端点的任意客户端）按唯一标识查询一条已存在的待办事项（业务对象 Todo），系统返回其标题、完成状态与创建时间详情；该风险指出查询端点未实施认证、授权或归属校验，存在越权读取与信息泄露风险。该风险规则直接派生自 behavior todo-controller-find-by-id，业务对象与决策边界同属「待办事项」能力，因此复用 topic:todo；它与条目管理（topic:item）、认证与用户画像（topic:auth）的业务对象不同，无归属争议。

@@ -1,2 +1,256 @@
 schema_version: qabirc.skills.lock.v1
-skills: []
+skills:
+  - name: ai-delivery-handoff
+    version: 1.0.0
+    digest: sha256:a240e6f390fc292abb3a03b8a5248ace6f88ceb5ff1a77789f35ce5fd278ff4e
+    source:
+      type: curated
+      ref: qabirc/skills@v1.0.0
+    installed_at: '2026-12-24T03:01:24.867Z'
+    stages:
+      - 需求分析
+      - requirement-analysis
+      - 方案设计
+      - solution-design
+      - 技术设计
+      - technical-design
+      - 开发实现
+      - implementation
+      - 验证验收
+      - validation
+      - 交付关闭
+      - delivery
+  - name: api-design-principles
+    version: 0.1.0-c96b5f6
+    digest: sha256:d63cba35b6160b71d767ab47b33bb9d9e5ffcbc6bb864f5b19c44094e78a8b71
+    source:
+      type: github
+      ref: >-
+        wshobson/agents@c96b5f6552dba32e4492307493ee613581430715:plugins/backend-development/skills/api-design-principles
+    installed_at: '2026-12-24T03:01:23.075Z'
+    stages:
+      - 方案设计
+      - design
+      - 技术设计
+      - technical-design
+  - name: brainstorming
+    version: 7.0.2
+    digest: sha256:77562b707905f257a41770bf05cab3b8cf96828a73db6fe069735636a0c133af
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/brainstorming
+    installed_at: '2026-12-24T03:01:31.687Z'
+    stages:
+      - 需求分析
+      - requirement-analysis
+      - 方案设计
+      - solution-design
+  - name: code-review-excellence
+    version: 0.1.0-c96b5f6
+    digest: sha256:341a35c2701b546433cfb21973182fcc1912a51bf752104ee16cbb8d711f0d3e
+    source:
+      type: github
+      ref: >-
+        wshobson/agents@c96b5f6552dba32e4492307493ee613581430715:plugins/developer-essentials/skills/code-review-excellence
+    installed_at: '2026-12-24T03:01:44.918Z'
+    stages:
+      - 验证验收
+      - validation
+  - name: debugging-strategies
+    version: 0.1.0-c96b5f6
+    digest: sha256:a4eb19ee3fedd44beb33e9c0b56d2236d2204150a685280c52b7ada35a676ceb
+    source:
+      type: github
+      ref: >-
+        wshobson/agents@c96b5f6552dba32e4492307493ee613581430715:plugins/developer-essentials/skills/debugging-strategies
+    installed_at: '2026-12-24T03:01:40.360Z'
+    stages:
+      - 开发实现
+      - implementation
+      - 验证验收
+      - validation
+  - name: e2e-testing-patterns
+    version: 0.1.0-c96b5f6
+    digest: sha256:b4fde71105850f9085e95d7e64e6151e20b8d2ecb0bc42caa9f23e4b6ce0d952
+    source:
+      type: github
+      ref: >-
+        wshobson/agents@c96b5f6552dba32e4492307493ee613581430715:plugins/developer-essentials/skills/e2e-testing-patterns
+    installed_at: '2026-12-24T03:01:36.907Z'
+    stages:
+      - 验证验收
+      - validation
+  - name: error-handling-patterns
+    version: 0.1.0-c96b5f6
+    digest: sha256:87d90826dbfa2a69f1d7b6f8807e97a9452cee037b112783ff2417f1a982cf74
+    source:
+      type: github
+      ref: >-
+        wshobson/agents@c96b5f6552dba32e4492307493ee613581430715:plugins/developer-essentials/skills/error-handling-patterns
+    installed_at: '2026-12-24T03:01:49.061Z'
+    stages:
+      - 开发实现
+      - implementation
+      - 技术设计
+      - technical-design
+  - name: executing-plans
+    version: 7.0.2
+    digest: sha256:5de237f6f06657f0ddb179490518d0a0bd3d1b688202620ad50b58ae423191f9
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/executing-plans
+    installed_at: '2026-12-24T03:01:53.859Z'
+    stages:
+      - 开发实现
+      - implementation
+  - name: finishing-a-development-branch
+    version: 7.0.2
+    digest: sha256:151e55f93aedde9c52ebeb0ebd2ed99a8072019c88afc82a6d60200c36d780f1
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/finishing-a-development-branch
+    installed_at: '2026-12-24T03:02:02.835Z'
+    stages:
+      - 验证验收
+      - validation
+      - 交付关闭
+      - delivery
+  - name: git-advanced-workflows
+    version: 0.1.0-c96b5f6
+    digest: sha256:ba34da8d4bd6e05bd3eb66a2fae4d0904098cc7eb8ce1f47575e63a35768559d
+    source:
+      type: github
+      ref: >-
+        wshobson/agents@c96b5f6552dba32e4492307493ee613581430715:plugins/developer-essentials/skills/git-advanced-workflows
+    installed_at: '2026-12-24T03:01:57.444Z'
+    stages:
+      - 开发实现
+      - implementation
+      - 验证验收
+      - validation
+  - name: receiving-code-review
+    version: 7.0.2
+    digest: sha256:ff80a69ddd1de63d442c31c28ce8a835a9d1328e459c9f5c3bb43deabb80a266
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/receiving-code-review
+    installed_at: '2026-12-24T03:02:10.077Z'
+    stages:
+      - 开发实现
+      - implementation
+      - 验证验收
+      - validation
+  - name: requesting-code-review
+    version: 7.0.2
+    digest: sha256:506b9687a8b52c942f206e3943c2efe2201ada3c44d6d2e94a307f9385b9dc53
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/requesting-code-review
+    installed_at: '2026-12-24T03:02:54.649Z'
+    stages:
+      - 验证验收
+      - validation
+  - name: requirements-to-acceptance
+    version: 1.0.0
+    digest: sha256:c87535bcf84d36dc07e6d4aff9b58585464f6605196448301e2d23ece26b8d3c
+    source:
+      type: curated
+      ref: qabirc/skills@v1.0.0
+    installed_at: '2026-12-24T03:02:37.696Z'
+    stages:
+      - 方案设计
+      - solution-design
+      - 需求分析
+      - requirement-analysis
+  - name: runtime-analysis
+    version: 0.0.1
+    digest: sha256:364e12dfec29f59c21a86f068e250c6e86b93189e0b28e00c48ee9aae98a487a
+    source:
+      type: curated
+      ref: qabirc/skills@v0.0.1
+    installed_at: '2026-12-24T03:02:42.722Z'
+    stages:
+      - 方案设计
+      - solution-design
+      - 技术设计
+      - technical-design
+      - 开发实现
+      - implementation
+      - 验证验收
+      - validation
+  - name: systematic-debugging
+    version: 7.0.2
+    digest: sha256:4d2277fc415b1d2faf4083eaeb0c447facf00cb662a986af0d805cac1a6cd8e5
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/systematic-debugging
+    installed_at: '2026-12-24T03:02:50.985Z'
+    stages:
+      - 开发实现
+      - implementation
+      - 验证验收
+      - validation
+  - name: technical-design-readiness
+    version: 1.0.0
+    digest: sha256:8f2d2664d0ea17bd321631d0ff8593b4c79dc86c3e4c4786da11ccf9fd8515a5
+    source:
+      type: curated
+      ref: qabirc/skills@v1.0.0
+    installed_at: '2026-12-24T03:02:36.881Z'
+    stages:
+      - 技术设计
+      - technical-design
+  - name: test-driven-development
+    version: 7.0.2
+    digest: sha256:3d9eb4b7bc358aa25f1ce2ca7c50574ec95852223a88f7038bb70829de70766c
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/test-driven-development
+    installed_at: '2026-12-24T03:02:18.656Z'
+    stages:
+      - 开发实现
+      - implementation
+  - name: using-git-worktrees
+    version: 7.0.2
+    digest: sha256:8e2ab61c7bcded48620d57e941a9d9fe6f2702b1825b6d7047bb95bc5cc5b627
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/using-git-worktrees
+    installed_at: '2026-12-24T03:02:13.000Z'
+    stages:
+      - 开发实现
+      - implementation
+  - name: validation-evidence-loop
+    version: 1.0.0
+    digest: sha256:3c89605b8b4cc16d3f48f99fadd7df4cae351ce39af6c797715655a6cfdc2e94
+    source:
+      type: curated
+      ref: qabirc/skills@v1.0.0
+    installed_at: '2026-12-24T03:02:35.650Z'
+    stages:
+      - 开发实现
+      - implementation
+      - 验证验收
+      - validation
+  - name: verification-before-completion
+    version: 7.0.2
+    digest: sha256:00e0f5cc32ea07f3be96207f3730ac92d37b0a536fcb81503b46f8adfb033168
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/verification-before-completion
+    installed_at: '2026-12-24T03:02:31.125Z'
+    stages:
+      - 验证验收
+      - validation
+  - name: writing-plans
+    version: 7.0.2
+    digest: sha256:f17310679b108d13527a65c33fd1055f4df204b3291134bec172b300dd387ebe
+    source:
+      type: github
+      ref: obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7:skills/writing-plans
+    installed_at: '2026-12-24T03:02:22.621Z'
+    stages:
+      - 方案设计
+      - solution-design
+      - 开发实现
+      - implementation

@@ -20,10 +20,10 @@ analysis:
     - behavior:todo-controller-find-by-id
     - entry:todo-controller-find-by-id
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:24:11.535Z'
 ---
 
 # 待办事项 · 查询已存在的待办事项
@@ -141,3 +141,8 @@ flowchart LR
 
 - 行为模型：[[cdr:behavior/todo-controller-find-by-id]]
 - 入口：[[cdr:entry/todo-controller-find-by-id]]
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：客户端调用方（系统使用者）在需要查看某一条待办事项完整详情时，通过待办事项唯一标识发起只读查询，返回该待办事项的标题、完成状态与创建时间等详情；该能力操作同一业务对象「待办事项（Todo）」，属于待办事项增删改查能力中的「按标识查询单条详情」分支，与 topic:todo 已收录的查询全部、创建、删除等入口同属一个业务对象与决策边界，因此归入「待办事项」主题，不另立目录。

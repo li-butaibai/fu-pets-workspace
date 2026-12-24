@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-invariant-auth-login
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:16:09.345Z'
 ---
 
 # 待办事项 · 提交账号密码 · 业务不变量
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 登录成功后 accessToken 与 refreshToken 必须同时写入本地缓存，认证状态以 accessToken 是否非空为准 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：登录用户在宠物社区前端提交账号密码成功后，需同时持久化 accessToken 与 refreshToken 并以 accessToken 是否非空判定登录态——该业务不变量承载「认证与用户画像」能力中登录成功后的 令牌持久化与状态判定边界，业务对象为登录会话与访问/刷新令牌，直接派生自 behavior auth-login， 与 topic:auth 已收录的登录入口行为、令牌刷新与身份携带规则同属一个决策边界，故复用 topic:auth； 机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，此处按直接 behavior 领域归属归入 auth，与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关。

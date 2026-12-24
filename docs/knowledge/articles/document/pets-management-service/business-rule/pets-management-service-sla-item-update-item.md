@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-sla-item-update-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T06:29:55.617Z'
 ---
 
 # 待办事项 · 提交某一条目的更新内容 · 时效规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 请求失败时按退避策略自动重试；单次请求超时默认 15 秒（由 VITE_API_TIMEOUT 环境变量配置） |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：业务对象为条目（Item）：已登录用户在宠物社区提交某一条目的更新内容时，前端以统一 HTTP 封装发起更新请求，失败时按退避策略自动重试、单次超时默认 15 秒——该时效规则承载条目管理（Item）能力中「更新条目」的重试与超时边界，业务对象为条目，直接派生自 behavior item-update-item；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:item，与认证（topic:auth）、待办事项（topic:todo）的业务对象与决策边界无关。

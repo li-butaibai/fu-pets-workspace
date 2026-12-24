@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "key": "decisions:## 2026-12-24 — 系统管理员（后台管理）能力决策",
+      "kind": "decisions",
+      "mentions": 1,
+      "firstSeenAt": "2026-12-24T07:14:41.803Z",
+      "lastSeenAt": "2026-12-24T07:14:41.803Z",
+      "source": "agent-discovery",
+      "file": "memory/decisions.md"
+    }
+  ]
+}

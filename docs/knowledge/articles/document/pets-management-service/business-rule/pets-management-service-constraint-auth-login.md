@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-constraint-auth-login
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:47:34.031Z'
 ---
 
 # 待办事项 · 提交账号密码 · 业务规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 登录凭证经统一 HTTP 封装以 POST /auth/login 提交；后端返回体 code 不为 0 视为登录失败，前端提示错误且不进入已登录状态 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：登录者在宠物社区前端提交账号密码触发登录时，登录凭证需经统一 HTTP 封装以 POST /auth/login 提交，后端返回体 code 不为 0 视为登录失败、前端提示错误且不进入已登录状态——该约束规则承载「认证与用户画像」业务能力中登录动作的提交方式与失败判定边界，业务对象为登录会话与令牌，直接派生自 behavior auth-login；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:auth，与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关。

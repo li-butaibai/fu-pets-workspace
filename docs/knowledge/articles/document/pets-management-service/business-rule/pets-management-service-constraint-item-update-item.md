@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-constraint-item-update-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:02:38.050Z'
 ---
 
 # 待办事项 · 提交某一条目的更新内容 · 业务规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 更新以条目标识（id）定位目标条目，采用整体替换（PUT）语义：名称（name）为必填项，描述（description）为可选项，提交的字段整体替换该条目的可编辑内容 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：已登录用户在宠物社区提交某一条目的更新内容时，系统以条目标识（id）定位目标条目并按整体替换（PUT）语义更新其可编辑内容，名称（name）必填、描述（description）可选，提交字段整体替换该条目的可编辑内容——该规则业务对象为条目（Item），承载条目管理（topic:item）中「更新条目」的字段约束与整体替换边界，直接派生自 behavior item-update-item，其直接领域归属为 domain:pets-community:item，与 topic:item 已收录的条目创建、删除等操作分支同属一个业务对象与决策边界，故归入 topic:item；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，不采纳；它与认证（topic:auth）、待办事项（topic:todo）的业务对象无关，不散落到这些 sibling 主题。

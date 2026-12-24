@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宠社 PetHub · UI 原型（阿里云风格）</title>
+<style>
+  :root{
+    --brand:#0064C8; --brand-hover:#0053AB; --brand-light:#E6F2FF;
+    --sidebar:#001529; --sidebar-text:#B8C0CC; --sidebar-active:#0064C8;
+    --bg:#F5F6F7; --card:#FFFFFF; --border:#E6E8EB; --border-strong:#D7DAE0;
+    --text:#303133; --text-2:#6B7280; --text-3:#9AA1A9;
+    --success:#00B578; --warning:#FF7A00; --danger:#FF4D4F;
+    --radius:4px; --shadow:0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;
+    background:var(--bg); color:var(--text); font-size:13px; height:100vh; display:flex; flex-direction:column;
+  }
+  a{color:var(--brand); text-decoration:none;}
+  /* ---------- 顶部栏 ---------- */
+  .topbar{
+    height:52px; background:var(--card); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; padding:0 16px; gap:16px; flex-shrink:0; z-index:20;
+  }
+  .logo{display:flex; align-items:center; gap:8px; font-size:16px; font-weight:600; color:var(--text);}
+  .logo .dot{width:26px; height:26px; border-radius:6px; background:var(--brand); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:15px;}
+  .divider{width:1px; height:22px; background:var(--border);}
+  .pet-switch{display:flex; align-items:center; gap:8px; cursor:pointer; position:relative;
+    border:1px solid var(--border); border-radius:var(--radius); padding:5px 10px; background:#fff;}
+  .pet-switch .avatar{width:24px; height:24px; border-radius:50%; background:var(--brand-light);
+    display:inline-flex; align-items:center; justify-content:center; font-size:14px;}
+  .pet-switch .name{font-weight:500;}
+  .pet-switch .caret{color:var(--text-3); font-size:10px;}
+  .pet-menu{position:absolute; top:36px; left:0; width:220px; background:#fff; border:1px solid var(--border);
+    border-radius:var(--radius); box-shadow:var(--shadow); display:none; z-index:50;}
+  .pet-menu.open{display:block;}
+  .pet-menu .item{display:flex; align-items:center; gap:8px; padding:9px 12px; cursor:pointer;}
+  .pet-menu .item:hover{background:#F5F7FA;}
+  .pet-menu .item .avatar{width:22px; height:22px; border-radius:50%; background:var(--brand-light);
+    display:inline-flex; align-items:center; justify-content:center; font-size:13px;}
+  .top-right{margin-left:auto; display:flex; align-items:center; gap:14px;}
+  .search{display:flex; align-items:center; gap:6px; border:1px solid var(--border); border-radius:var(--radius);
+    padding:5px 10px; width:240px; background:#fff;}
+  .search input{border:none; outline:none; flex:1; font-size:12px; color:var(--text);}
+  .icon-btn{position:relative; width:30px; height:30px; border-radius:50%; display:inline-flex;
+    align-items:center; justify-content:center; cursor:pointer; color:var(--text-2); font-size:16px;}
+  .icon-btn:hover{background:#F5F7FA;}
+  .icon-btn .badge{position:absolute; top:0; right:0; min-width:14px; height:14px; padding:0 3px;
+    background:var(--danger); color:#fff; border-radius:8px; font-size:10px; line-height:14px; text-align:center;}
+  .user{display:flex; align-items:center; gap:8px; cursor:pointer;}
+  .user .avatar{width:28px; height:28px; border-radius:50%; background:var(--brand); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:600;}
+  /* ---------- 主体布局 ---------- */
+  .layout{display:flex; flex:1; overflow:hidden;}
+  .sidebar{width:200px; background:var(--sidebar); flex-shrink:0; overflow-y:auto; padding:10px 0;}
+  .side-item{display:flex; align-items:center; gap:10px; padding:11px 18px; color:var(--sidebar-text);
+    cursor:pointer; font-size:13px; border-left:3px solid transparent;}
+  .side-item:hover{color:#fff; background:rgba(255,255,255,.05);}
+  .side-item.active{color:#fff; background:var(--sidebar-active); border-left-color:#fff;}
+  .side-item .ic{font-size:15px; width:18px; text-align:center;}
+  .content{flex:1; overflow-y:auto; padding:18px;}
+  .panel{display:none;}
+  .panel.active{display:block;}
+  /* ---------- 通用组件 ---------- */
+  .page-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .page-title{font-size:17px; font-weight:600;}
+  .page-sub{color:var(--text-2); font-size:12px; margin-top:3px;}
+  .btn{display:inline-flex; align-items:center; gap:6px; border-radius:var(--radius); cursor:pointer;
+    border:1px solid transparent; padding:7px 14px; font-size:13px; font-family:inherit; line-height:1.4;}
+  .btn-primary{background:var(--brand); color:#fff;}
+  .btn-primary:hover{background:var(--brand-hover);}
+  .btn-ghost{background:#fff; color:var(--text); border-color:var(--border-strong);}
+  .btn-ghost:hover{border-color:var(--brand); color:var(--brand);}
+  .btn-danger{background:#fff; color:var(--danger); border-color:var(--danger);}
+  .btn-sm{padding:4px 10px; font-size:12px;}
+  .btn-block{width:100%; justify-content:center;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); margin-bottom:16px;}
+  .card-head{display:flex; align-items:center; justify-content:space-between; padding:12px 16px;
+    border-bottom:1px solid var(--border);}
+  .card-title{font-size:14px; font-weight:600;}
+  .card-body{padding:16px;}
+  .grid{display:grid; gap:16px;}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .stat{padding:16px; }
+  .stat .label{color:var(--text-2); font-size:12px;}
+  .stat .value{font-size:26px; font-weight:600; margin-top:6px;}
+  .stat .trend{font-size:12px; margin-top:6px; color:var(--text-3);}
+  .tag{display:inline-block; padding:1px 8px; border-radius:10px; font-size:11px; line-height:18px;}
+  .tag-blue{background:var(--brand-light); color:var(--brand);}
+  .tag-green{background:#E6F9F1; color:var(--success);}
+  .tag-orange{background:#FFF3E6; color:var(--warning);}
+  .tag-red{background:#FFECEC; color:var(--danger);}
+  .tag-gray{background:#F0F1F3; color:var(--text-2);}
+  .muted{color:var(--text-2);}
+  .dim{color:var(--text-3);}
+  /* ---------- 表单 ---------- */
+  .form-item{margin-bottom:14px;}
+  .form-label{display:block; margin-bottom:6px; font-size:12px; color:var(--text-2);}
+  .form-label .req{color:var(--danger); margin-left:2px;}
+  .input, .select, .textarea{width:100%; border:1px solid var(--border-strong); border-radius:var(--radius);
+    padding:7px 10px; font-size:13px; color:var(--text); font-family:inherit; background:#fff; outline:none;}
+  .input:focus, .select:focus, .textarea:focus{border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-light);}
+  .textarea{resize:vertical; min-height:64px;}
+  .input.err{border-color:var(--danger);}
+  .err-tip{color:var(--danger); font-size:12px; margin-top:4px; display:none;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .radio-group{display:flex; gap:16px; align-items:center;}
+  .radio-group label{display:flex; align-items:center; gap:5px; cursor:pointer; font-size:13px;}
+  .upload{border:1px dashed var(--border-strong); border-radius:var(--radius); padding:20px;
+    text-align:center; color:var(--text-3); cursor:pointer; background:#FAFBFC;}
+  .upload:hover{border-color:var(--brand); color:var(--brand);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{padding:3px 10px; border-radius:12px; background:#F0F1F3; color:var(--text-2); font-size:12px; cursor:pointer;}
+  .chip.active{background:var(--brand-light); color:var(--brand);}
+  /* ---------- 模态框 ---------- */
+  .mask{position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-start;
+    justify-content:center; z-index:100; padding:40px 16px; overflow-y:auto;}
+  .mask.open{display:flex;}
+  .modal{background:#fff; border-radius:6px; width:560px; max-width:100%; box-shadow:0 8px 24px rgba(0,0,0,.18);}
+  .modal.wide{width:760px;}
+  .modal-head{display:flex; align-items:center; justify-content:space-between; padding:14px 18px;
+    border-bottom:1px solid var(--border);}
+  .modal-title{font-size:15px; font-weight:600;}
+  .modal-close{cursor:pointer; color:var(--text-3); font-size:18px; line-height:1;}
+  .modal-body{padding:18px;}
+  .modal-foot{display:flex; justify-content:flex-end; gap:10px; padding:12px 18px; border-top:1px solid var(--border);}
+  /* ---------- 宠物卡片 ---------- */
+  .pet-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px;}
+  .pet-card{padding:16px; }
+  .pet-card .top{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .pet-card .avatar{width:48px; height:48px; border-radius:50%; background:var(--brand-light);
+    display:flex; align-items:center; justify-content:center; font-size:26px;}
+  .pet-card .pname{font-size:15px; font-weight:600; display:flex; align-items:center; gap:6px;}
+  .pet-card .pmeta{color:var(--text-2); font-size:12px; margin-top:2px;}
+  .pet-card .bio{color:var(--text-2); font-size:12px; margin:8px 0; min-height:16px;}
+  .pet-card .row{display:flex; justify-content:space-between; font-size:12px; color:var(--text-2);
+    padding:5px 0; border-top:1px dashed var(--border);}
+  .pet-card .actions{display:flex; gap:8px; margin-top:12px;}
+  .pet-card .actions .btn{flex:1; justify-content:center;}
+  /* ---------- 动态卡片 ---------- */
+  .post{ }
+  .post-head{display:flex; align-items:center; gap:10px; padding:12px 16px 0;}
+  .post-head .avatar{width:36px; height:36px; border-radius:50%; background:var(--brand-light);
+    display:flex; align-items:center; justify-content:center; font-size:20px;}
+  .post-head .who{font-weight:600;}
+  .post-head .meta{color:var(--text-3); font-size:12px;}
+  .post-body{padding:10px 16px; color:var(--text); line-height:1.6;}
+  .post-imgs{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:0 16px 12px;}
+  .post-imgs .img{aspect-ratio:1; border-radius:var(--radius); background:#E8EDF3;
+    display:flex; align-items:center; justify-content:center; color:var(--text-3); font-size:22px;}
+  .post-foot{display:flex; gap:20px; padding:10px 16px 12px; color:var(--text-2); font-size:12px;
+    border-top:1px solid var(--border);}
+  .post-foot span{cursor:pointer;}
+  .post-foot span:hover{color:var(--brand);}
+  /* ---------- 约遛卡片 ---------- */
+  .walk-card{padding:16px; }
+  .walk-card .top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+  .walk-card .title{font-size:14px; font-weight:600;}
+  .walk-card .meta{color:var(--text-2); font-size:12px; margin-top:8px; line-height:1.8;}
+  .walk-card .foot{display:flex; justify-content:space-between; align-items:center; margin-top:12px;
+    padding-top:12px; border-top:1px dashed var(--border);}
+  .walk-card .participants{display:flex; align-items:center; gap:4px;}
+  .walk-card .participants .avatar{width:22px; height:22px; border-radius:50%; background:var(--brand-light);
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px;}
+  /* ---------- 表格 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:12px;}
+  th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--border);}
+  th{background:#FAFBFC; color:var(--text-2); font-weight:500;}
+  tr:hover td{background:#FAFBFC;}
+  /* ---------- tab ---------- */
+  .tabs{display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:16px;}
+  .tab{padding:9px 16px; cursor:pointer; color:var(--text-2); border-bottom:2px solid transparent; font-size:13px;}
+  .tab.active{color:var(--brand); border-bottom-color:var(--brand); font-weight:500;}
+  .tab-body{display:none;}
+  .tab-body.active{display:block;}
+  /* ---------- 状态步骤条 ---------- */
+  .steps{display:flex; align-items:center; margin:8px 0 16px;}
+  .step{display:flex; align-items:center; gap:6px; color:var(--text-3); font-size:12px;}
+  .step .num{width:20px; height:20px; border-radius:50%; background:#E8EDF3; color:var(--text-3);
+    display:inline-flex; align-items:center; justify-content:center; font-size:11px;}
+  .step.done .num{background:var(--brand); color:#fff;}
+  .step.current .num{background:var(--brand-light); color:var(--brand); border:1px solid var(--brand);}
+  .step.done{color:var(--text);}
+  .step-line{flex:1; height:1px; background:var(--border); margin:0 8px;}
+  .notice{padding:10px 14px; border-radius:var(--radius); font-size:12px; margin-bottom:12px;}
+  .notice-info{background:var(--brand-light); color:var(--brand);}
+  .notice-warn{background:#FFF3E6; color:var(--warning);}
+  .notice-danger{background:#FFECEC; color:var(--danger);}
+</style>
+</head>
+<body>
+
+<!-- 顶部栏 -->
+<header class="topbar">
+  <div class="logo"><span class="dot">🐾</span> 宠社 PetHub</div>
+  <div class="divider"></div>
+  <div class="pet-switch" onclick="togglePetMenu(event)">
+    <span class="avatar">🐶</span>
+    <span class="name" id="curPetName">豆豆（金毛）</span>
+    <span class="caret">▼</span>
+    <div class="pet-menu" id="petMenu">
+      <div class="item" onclick="switchPet('豆豆（金毛）','🐶')"><span class="avatar">🐶</span>豆豆 · 金毛 <span class="muted" style="margin-left:auto">当前</span></div>
+      <div class="item" onclick="switchPet('咪咪（布偶）','🐱')"><span class="avatar">🐱</span>咪咪 · 布偶</div>
+      <div class="item" onclick="switchPet('团团（垂耳兔）','🐰')"><span class="avatar">🐰</span>团团 · 垂耳兔</div>
+      <div class="item" onclick="openModal('petModal','new')"><span class="avatar">＋</span><span style="color:var(--brand)">添加宠物</span></div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="search"><span>🔍</span><input placeholder="搜索宠物、动态、约遛…"></div>
+    <div class="icon-btn">🔔<span class="badge">3</span></div>
+    <div class="user"><span class="avatar">张</span><span>张女士</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- 左侧导航 -->
+  <aside class="sidebar">
+    <div class="side-item active" data-panel="dashboard" onclick="switchPanel('dashboard')"><span class="ic">◫</span>概览</div>
+    <div class="side-item" data-panel="pets" onclick="switchPanel('pets')"><span class="ic">🐾</span>宠物档案</div>
+    <div class="side-item" data-panel="feed" onclick="switchPanel('feed')"><span class="ic">📝</span>分享日常</div>
+    <div class="side-item" data-panel="follow" onclick="switchPanel('follow')"><span class="ic">👥</span>关注与发现</div>
+    <div class="side-item" data-panel="walk" onclick="switchPanel('walk')"><span class="ic">🦮</span>约遛</div>
+    <div class="side-item" data-panel="me" onclick="switchPanel('me')"><span class="ic">⚙️</span>我的</div>
+    <div class="side-item" data-panel="backend" onclick="switchPanel('backend')"><span class="ic">🛡️</span>后台管理</div>
+  </aside>
+
+  <!-- 内容区 -->
+  <main class="content">
+
+    <!-- 概览 -->
+    <section class="panel active" id="panel-dashboard">
+      <div class="page-head">
+        <div><div class="page-title">概览</div><div class="page-sub">欢迎回来，这是「豆豆」的今日动态</div></div>
+        <div style="display:flex; gap:10px">
+          <button class="btn btn-ghost" onclick="openModal('postModal')">＋ 发布动态</button>
+          <button class="btn btn-primary" onclick="openModal('walkModal')">＋ 发起邀约</button>
+        </div>
+      </div>
+      <div class="grid g4">
+        <div class="card stat"><div class="label">我的宠物</div><div class="value">3</div><div class="trend">1 只狗 · 1 只猫 · 1 只兔</div></div>
+        <div class="card stat"><div class="label">关注</div><div class="value">18</div><div class="trend">本周 +2</div></div>
+        <div class="card stat"><div class="label">粉丝</div><div class="value">26</div><div class="trend">本周 +5</div></div>
+        <div class="card stat"><div class="label">进行中约遛</div><div class="value">2</div><div class="trend">1 场待签到</div></div>
+      </div>
+      <div class="grid g2" style="grid-template-columns:2fr 1fr;">
+        <div class="card">
+          <div class="card-head"><span class="card-title">最近动态</span><a href="javascript:switchPanel('feed')">查看全部 ›</a></div>
+          <div class="card-body" style="padding:0">
+            <div class="post">
+              <div class="post-head"><span class="avatar">🐶</span><div><div class="who">豆豆</div><div class="meta">今天 09:20 · 公开</div></div></div>
+              <div class="post-body">今天的公园遛遛真开心！遇到了新朋友～</div>
+              <div class="post-imgs"><div class="img">🌳</div><div class="img">🦮</div><div class="img">☀️</div></div>
+              <div class="post-foot"><span>❤️ 12</span><span>💬 3</span></div>
+            </div>
+            <div class="post">
+              <div class="post-head"><span class="avatar">🐱</span><div><div class="who">咪咪</div><div class="meta">昨天 22:10 · 仅关注者</div></div></div>
+              <div class="post-body">新买的猫抓板到啦，窝在里面不想出来。</div>
+              <div class="post-foot"><span>❤️ 8</span><span>💬 1</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">快捷操作</span></div>
+          <div class="card-body" style="display:flex; flex-direction:column; gap:10px">
+            <button class="btn btn-ghost btn-block" onclick="openModal('petModal','new')">＋ 添加宠物档案</button>
+            <button class="btn btn-ghost btn-block" onclick="openModal('postModal')">＋ 发布图文动态</button>
+            <button class="btn btn-ghost btn-block" onclick="openModal('walkModal')">＋ 发起遛宠邀约</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 宠物档案 -->
+    <section class="panel" id="panel-pets">
+      <div class="page-head">
+        <div><div class="page-title">宠物档案</div><div class="page-sub">一个账号可养多只宠物，社交以宠物为主体</div></div>
+        <button class="btn btn-primary" onclick="openModal('petModal','new')">＋ 添加宠物</button>
+      </div>
+      <div class="pet-cards">
+        <div class="card pet-card">
+          <div class="top"><span class="avatar">🐶</span><div>
+            <div class="pname">豆豆 <span class="tag tag-blue">当前</span></div>
+            <div class="pmeta">金毛 · 公 · 3岁</div>
+          </div></div>
+          <div class="bio">一只会开门的暖男金毛</div>
+          <div class="chips" style="margin-bottom:10px"><span class="chip">黏人</span><span class="chip">爱吃</span><span class="chip">会开门</span></div>
+          <div class="row"><span>体重</span><span>28 kg</span></div>
+          <div class="row"><span>绝育/疫苗</span><span>已绝育 · 疫苗齐全</span></div>
+          <div class="row"><span>城市</span><span>杭州 · 西湖区</span></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" onclick="openModal('petModal','edit')">编辑</button>
+            <button class="btn btn-ghost btn-sm" onclick="openModal('petDetail')">查看</button>
+            <button class="btn btn-danger btn-sm" onclick="openModal('confirmModal')">删除</button>
+          </div>
+        </div>
+        <div class="card pet-card">
+          <div class="top"><span class="avatar">🐱</span><div>
+            <div class="pname">咪咪</div>
+            <div class="pmeta">布偶 · 母 · 2岁</div>
+          </div></div>
+          <div class="bio">高冷但会偷偷蹭你</div>
+          <div class="chips" style="margin-bottom:10px"><span class="chip">怕洗澡</span><span class="chip">黏人</span></div>
+          <div class="row"><span>体重</span><span>4.5 kg</span></div>
+          <div class="row"><span>绝育/疫苗</span><span>已绝育 · 疫苗齐全</span></div>
+          <div class="row"><span>城市</span><span>杭州 · 西湖区</span></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" onclick="openModal('petModal','edit')">编辑</button>
+            <button class="btn btn-ghost btn-sm" onclick="openModal('petDetail')">查看</button>
+            <button class="btn btn-danger btn-sm" onclick="openModal('confirmModal')">删除</button>
+          </div>
+        </div>
+        <div class="card pet-card">
+          <div class="top"><span class="avatar">🐰</span><div>
+            <div class="pname">团团</div>
+            <div class="pmeta">垂耳兔 · 未知 · 8个月</div>
+          </div></div>
+          <div class="bio">干饭第一名</div>
+          <div class="chips" style="margin-bottom:10px"><span class="chip">爱吃</span></div>
+          <div class="row"><span>体重</span><span>1.2 kg</span></div>
+          <div class="row"><span>绝育/疫苗</span><span>未绝育</span></div>
+          <div class="row"><span>城市</span><span>杭州 · 西湖区</span></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" onclick="openModal('petModal','edit')">编辑</button>
+            <button class="btn btn-ghost btn-sm" onclick="openModal('petDetail')">查看</button>
+            <button class="btn btn-danger btn-sm" onclick="openModal('confirmModal')">删除</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分享日常 -->
+    <section class="panel" id="panel-feed">
+      <div class="page-head">
+        <div><div class="page-title">分享日常</div><div class="page-sub">以宠物身份发布图文动态</div></div>
+        <button class="btn btn-primary" onclick="openModal('postModal')">＋ 发布动态</button>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'feedAll')">全部动态</div>
+        <div class="tab" onclick="switchTab(this,'feedMine')">我的动态</div>
+      </div>
+      <div class="tab-body active" id="feedAll">
+        <div class="post card">
+          <div class="post-head"><span class="avatar">🐶</span><div><div class="who">豆豆</div><div class="meta">今天 09:20 · 公开</div></div></div>
+          <div class="post-body">今天的公园遛遛真开心！遇到了新朋友～</div>
+          <div class="post-imgs"><div class="img">🌳</div><div class="img">🦮</div><div class="img">☀️</div></div>
+          <div class="post-foot"><span>❤️ 12</span><span>💬 3</span><span>👁 45</span></div>
+        </div>
+        <div class="post card">
+          <div class="post-head"><span class="avatar">🐱</span><div><div class="who">咪咪</div><div class="meta">昨天 22:10 · 仅关注者</div></div></div>
+          <div class="post-body">新买的猫抓板到啦，窝在里面不想出来。</div>
+          <div class="post-foot"><span>❤️ 8</span><span>💬 1</span></div>
+        </div>
+        <div class="post card">
+          <div class="post-head"><span class="avatar">🐩</span><div><div class="who">雪球（别人的狗）</div><div class="meta">昨天 18:40 · 公开</div></div></div>
+          <div class="post-body">第一次剪毛，求夸！</div>
+          <div class="post-imgs"><div class="img">✂️</div><div class="img">🐩</div></div>
+          <div class="post-foot"><span>❤️ 21</span><span>💬 6</span></div>
+        </div>
+      </div>
+      <div class="tab-body" id="feedMine">
+        <div class="post card">
+          <div class="post-head"><span class="avatar">🐰</span><div><div class="who">团团</div><div class="meta">今天 07:30 · 仅自己</div></div></div>
+          <div class="post-body">早起干饭记录，草吃光啦。</div>
+          <div class="post-foot"><span>❤️ 0</span><span>💬 0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关注与发现 -->
+    <section class="panel" id="panel-follow">
+      <div class="page-head">
+        <div><div class="page-title">关注与发现</div><div class="page-sub">单向关注，发现新宠物</div></div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'followStream')">首页关注流</div>
+        <div class="tab" onclick="switchTab(this,'discover')">发现广场</div>
+        <div class="tab" onclick="switchTab(this,'followReq')">关注请求 <span class="tag tag-orange">2</span></div>
+      </div>
+      <div class="tab-body active" id="followStream">
+        <div class="post card">
+          <div class="post-head"><span class="avatar">🐩</span><div><div class="who">雪球</div><div class="meta">昨天 18:40 · 公开</div></div></div>
+          <div class="post-body">第一次剪毛，求夸！</div>
+          <div class="post-imgs"><div class="img">✂️</div><div class="img">🐩</div></div>
+          <div class="post-foot"><span>❤️ 21</span><span>💬 6</span></div>
+        </div>
+        <div class="notice notice-info">已关注宠物的动态按时间倒序展示。</div>
+      </div>
+      <div class="tab-body" id="discover">
+        <div class="grid g3">
+          <div class="card pet-card">
+            <div class="top"><span class="avatar">🦮</span><div><div class="pname">雪球</div><div class="pmeta">萨摩耶 · 公 · 2岁</div></div></div>
+            <div class="bio">爱笑的白团子</div>
+            <div class="actions"><button class="btn btn-ghost btn-sm">关注</button></div>
+          </div>
+          <div class="card pet-card">
+            <div class="top"><span class="avatar">🐕</span><div><div class="pname">Lucky</div><div class="pmeta">柯基 · 母 · 1岁</div></div></div>
+            <div class="bio">小短腿大能量</div>
+            <div class="actions"><button class="btn btn-primary btn-sm">已关注</button></div>
+          </div>
+          <div class="card pet-card">
+            <div class="top"><span class="avatar">🐈</span><div><div class="pname">橘座</div><div class="pmeta">橘猫 · 公 · 4岁</div></div></div>
+            <div class="bio">十橘九胖，我是第十个</div>
+            <div class="actions"><button class="btn btn-ghost btn-sm">关注</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-body" id="followReq">
+        <div class="card" style="margin-bottom:0">
+          <table>
+            <tr><th>请求宠物</th><th>请求时间</th><th>备注</th><th style="width:160px">操作</th></tr>
+            <tr><td>🐕 Lucky（柯基）</td><td>今天 08:12</td><td>想关注豆豆</td>
+              <td><button class="btn btn-primary btn-sm">同意</button> <button class="btn btn-ghost btn-sm">拒绝</button></td></tr>
+            <tr><td>🐈 橘座（橘猫）</td><td>昨天 21:45</td><td>想关注咪咪</td>
+              <td><button class="btn btn-primary btn-sm">同意</button> <button class="btn btn-ghost btn-sm">拒绝</button></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 约遛 -->
+    <section class="panel" id="panel-walk">
+      <div class="page-head">
+        <div><div class="page-title">约遛</div><div class="page-sub">仅限狗狗 · 邀约 + 报名 + 确认 · 签到履约</div></div>
+        <button class="btn btn-primary" onclick="openModal('walkModal')">＋ 发起邀约</button>
+      </div>
+      <div class="card" style="padding:12px 16px; display:flex; gap:12px; align-items:center;">
+        <span class="muted">筛选：</span>
+        <select class="select" style="width:140px"><option>全部城市</option><option>杭州</option><option>上海</option></select>
+        <select class="select" style="width:140px"><option>全部时段</option><option>今天</option><option>明天</option><option>本周末</option></select>
+        <input class="input" placeholder="搜索地点 / 公园" style="width:200px; margin-left:auto">
+      </div>
+      <div class="walk-card card">
+        <div class="top">
+          <div><div class="title">周末西湖边遛遛 <span class="tag tag-green">招募中</span></div>
+          <div class="meta">🦮 豆豆（金毛）发起<br>📍 杭州 · 西湖区 · 苏堤<br>🕒 周六 16:00–18:00 · 已报名 2</div></div>
+          <div style="text-align:right"><div class="participants"><span class="avatar">🐩</span><span class="avatar">🐕</span></div>
+          <div class="dim" style="font-size:11px; margin-top:4px">2 人报名</div></div>
+        </div>
+        <div class="foot">
+          <span class="muted" style="font-size:12px">「一起绕湖遛两圈，随缘聊聊天」</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('walkDetail')">想参加</button>
+        </div>
+      </div>
+      <div class="walk-card card">
+        <div class="top">
+          <div><div class="title">周日滨江跑步局 <span class="tag tag-orange">待签到</span></div>
+          <div class="meta">🦮 豆豆（金毛）发起 · 组局成功<br>📍 杭州 · 滨江区 · 钱塘江步道<br>🕒 周日 07:00–08:00 · 签到窗口 06:00–08:00</div></div>
+          <div style="text-align:right"><button class="btn btn-ghost btn-sm" onclick="openModal('signModal')">签到</button></div>
+        </div>
+        <div class="foot">
+          <span class="tag tag-blue">活动开始前 1h 至开始后 1h 可签到</span>
+          <button class="btn btn-ghost btn-sm" onclick="openModal('walkDetail')">查看详情</button>
+        </div>
+      </div>
+      <div class="walk-card card">
+        <div class="top">
+          <div><div class="title">周三晚间约遛 <span class="tag tag-gray">已过期</span></div>
+          <div class="meta">🦮 豆豆（金毛）发起<br>📍 杭州 · 上城区 · 城北体育公园<br>🕒 周三 19:00–20:00 · 未组局成功</div></div>
+        </div>
+        <div class="foot">
+          <span class="dim" style="font-size:12px">时间到未组局成功，自动关闭</span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="panel" id="panel-me">
+      <div class="page-head"><div><div class="page-title">我的</div><div class="page-sub">账号与设置</div></div></div>
+      <div class="grid g2" style="grid-template-columns:1fr 2fr;">
+        <div class="card">
+          <div class="card-body" style="text-align:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;margin-bottom:10px">张</div>
+            <div style="font-weight:600;font-size:15px">张女士</div>
+            <div class="muted" style="margin-top:4px">138****1234 · 微信已绑定</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">设置</span></div>
+          <div class="card-body">
+            <table>
+              <tr><td>关注需审核</td><td><span class="tag tag-gray">已关闭</span></td><td style="text-align:right"><button class="btn btn-ghost btn-sm">开启</button></td></tr>
+              <tr><td>站内通知</td><td><span class="tag tag-green">已开启</span></td><td style="text-align:right"><button class="btn btn-ghost btn-sm">管理</button></td></tr>
+              <tr><td>宠物数量上限</td><td><span>不设硬上限（引导 ≤ 10 只）</span></td><td style="text-align:right"><button class="btn btn-ghost btn-sm">修改</button></td></tr>
+              <tr><td>单条动态照片上限</td><td><span>9 张</span></td><td style="text-align:right"><button class="btn btn-ghost btn-sm">修改</button></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 后台管理 -->
+    <section class="panel" id="panel-backend">
+      <div class="page-head">
+        <div><div class="page-title">后台管理</div><div class="page-sub">平台/审核（系统管理员）· 全局查看、检索与筛选 · 可见全部内容（含私密）</div></div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(this,'backendPets')">宠物管理</div>
+        <div class="tab" onclick="switchTab(this,'backendWalks')">约遛管理</div>
+      </div>
+
+      <!-- 宠物管理 -->
+      <div class="tab-body active" id="backendPets">
+        <div class="card" style="padding:12px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <input class="input" placeholder="用户名 / 手机号" style="width:190px">
+          <select class="select" style="width:110px"><option>全部区域</option><option>杭州</option><option>上海</option></select>
+          <select class="select" style="width:100px"><option>全部种类</option><option>猫</option><option>狗</option><option>其他</option></select>
+          <select class="select" style="width:120px"><option>全部品种</option><option>金毛</option><option>布偶</option><option>柯基</option></select>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto">查询</button>
+        </div>
+        <div class="notice notice-info">管理员可查看全部宠物档案（含私密字段）；品种/区域筛选选项来自系统预置字典（脚本预置，无页面维护）。</div>
+        <div class="card" style="margin-bottom:0">
+          <table>
+            <tr><th>宠物</th><th>主人</th><th>用户名</th><th>手机号</th><th>种类/品种</th><th>区域</th><th>操作</th></tr>
+            <tr><td>🐶 豆豆</td><td>张女士</td><td>zhangyy</td><td>138****1234</td><td>狗 · 金毛</td><td>杭州 · 西湖区</td><td><button class="btn btn-ghost btn-sm" onclick="openModal('backendPetDetail')">查看详情</button></td></tr>
+            <tr><td>🐱 咪咪</td><td>张女士</td><td>zhangyy</td><td>138****1234</td><td>猫 · 布偶</td><td>杭州 · 西湖区</td><td><button class="btn btn-ghost btn-sm">查看详情</button></td></tr>
+            <tr><td>🐩 雪球</td><td>李先生</td><td>li_wei</td><td>139****5678</td><td>狗 · 萨摩耶</td><td>上海 · 浦东新区</td><td><button class="btn btn-ghost btn-sm">查看详情</button></td></tr>
+            <tr><td>🐕 Lucky</td><td>王小姐</td><td>wangxx</td><td>137****9012</td><td>狗 · 柯基</td><td>杭州 · 滨江区</td><td><button class="btn btn-ghost btn-sm">查看详情</button></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 约遛管理 -->
+      <div class="tab-body" id="backendWalks">
+        <div class="card" style="padding:12px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <input class="input" placeholder="用户名 / 手机号" style="width:190px">
+          <select class="select" style="width:110px"><option>全部区域</option><option>杭州</option><option>上海</option></select>
+          <input class="input" placeholder="发起人" style="width:130px">
+          <select class="select" style="width:110px"><option>全部时间</option><option>今天</option><option>明天</option><option>本周末</option></select>
+          <select class="select" style="width:110px"><option>全部状态</option><option>招募中</option><option>待确认</option><option>组局成功</option><option>已履约</option><option>已取消</option><option>已过期</option><option>已爽约</option></select>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto">查询</button>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <table>
+            <tr><th>邀约</th><th>发起人</th><th>区域</th><th>时间</th><th>状态</th><th>操作</th></tr>
+            <tr><td>周末西湖边遛遛</td><td>豆豆 · 张女士</td><td>杭州 · 西湖区</td><td>周六 16:00–18:00</td><td><span class="tag tag-green">招募中</span></td><td><button class="btn btn-ghost btn-sm">查看详情</button></td></tr>
+            <tr><td>周日滨江跑步局</td><td>豆豆 · 张女士</td><td>杭州 · 滨江区</td><td>周日 07:00–08:00</td><td><span class="tag tag-blue">组局成功</span></td><td><button class="btn btn-ghost btn-sm">查看详情</button></td></tr>
+            <tr><td>周三晚间约遛</td><td>豆豆 · 张女士</td><td>杭州 · 上城区</td><td>周三 19:00–20:00</td><td><span class="tag tag-gray">已过期</span></td><td><button class="btn btn-ghost btn-sm">查看详情</button></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 新增/编辑宠物 模态框 -->
+<div class="mask" id="petModal">
+  <div class="modal wide">
+    <div class="modal-head"><span class="modal-title" id="petModalTitle">添加宠物档案</span><span class="modal-close" onclick="closeModal('petModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-item">
+          <label class="form-label">种类<span class="req">*</span></label>
+          <select class="select" id="petSpecies" onchange="onSpeciesChange()">
+            <option value="">请选择</option><option>猫</option><option>狗</option><option>其他</option>
+          </select>
+        </div>
+        <div class="form-item" id="breedItem" style="display:none">
+          <label class="form-label">品种</label>
+          <input class="input" placeholder="如：金毛 / 布偶">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-item">
+          <label class="form-label">昵称<span class="req">*</span></label>
+          <input class="input" id="petName" placeholder="给宠物起个名字" onblur="chk('petName')">
+          <div class="err-tip" id="petNameErr">请填写昵称</div>
+        </div>
+        <div class="form-item">
+          <label class="form-label">性别</label>
+          <div class="radio-group" style="margin-top:7px">
+            <label><input type="radio" name="sex" checked> 公</label>
+            <label><input type="radio" name="sex"> 母</label>
+            <label><input type="radio" name="sex"> 未知</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-item">
+          <label class="form-label">年龄</label>
+          <div style="display:flex; gap:8px">
+            <input class="input" placeholder="数字" style="width:100px">
+            <select class="select" style="width:80px"><option>岁</option><option>月</option></select>
+          </div>
+        </div>
+        <div class="form-item">
+          <label class="form-label">体重</label>
+          <input class="input" placeholder="kg">
+        </div>
+      </div>
+      <div class="form-item">
+        <label class="form-label">头像（1 张主图）<span class="req">*</span></label>
+        <div class="upload" onclick="alert('原型示意：点击上传头像图片')">＋ 点击上传头像图片</div>
+      </div>
+      <div class="form-item">
+        <label class="form-label">相册（多张生活照）</label>
+        <div class="upload" onclick="alert('原型示意：点击上传相册图片')">＋ 点击上传生活照（可多张）</div>
+      </div>
+      <div class="form-item">
+        <label class="form-label">爱好（预设标签 + 可自定义）</label>
+        <div class="chips" id="hobbyChips">
+          <span class="chip active" onclick="this.classList.toggle('active')">黏人</span>
+          <span class="chip" onclick="this.classList.toggle('active')">爱吃</span>
+          <span class="chip" onclick="this.classList.toggle('active')">怕洗澡</span>
+          <span class="chip" onclick="this.classList.toggle('active')">拆家</span>
+          <span class="chip" onclick="this.classList.toggle('active')">会开门</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-item">
+          <label class="form-label">一句话简介</label>
+          <input class="input" placeholder="如：一只会开门的橘猫">
+        </div>
+        <div class="form-item">
+          <label class="form-label">城市坐标</label>
+          <input class="input" placeholder="可继承自用户所在城市">
+        </div>
+      </div>
+      <div class="form-item">
+        <label class="form-label">绝育 / 疫苗</label>
+        <input class="input" placeholder="如：已绝育 · 疫苗齐全">
+      </div>
+      <div class="form-item" style="margin-bottom:0">
+        <label class="form-label">领养信息</label>
+        <input class="input" placeholder="选填">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('petModal')">取消</button>
+      <button class="btn btn-primary" onclick="validatePet()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 宠物详情 模态框 -->
+<div class="mask" id="petDetail">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">宠物档案 · 豆豆</span><span class="modal-close" onclick="closeModal('petDetail')">×</span></div>
+    <div class="modal-body">
+      <div style="display:flex; gap:16px; align-items:center; margin-bottom:16px">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:32px">🐶</div>
+        <div><div style="font-size:16px;font-weight:600">豆豆 <span class="tag tag-blue">金毛</span></div>
+        <div class="muted" style="margin-top:4px">公 · 3岁 · 杭州西湖区</div></div>
+      </div>
+      <div class="chips" style="margin-bottom:14px"><span class="chip">黏人</span><span class="chip">爱吃</span><span class="chip">会开门</span></div>
+      <table>
+        <tr><th>字段</th><th>值</th></tr>
+        <tr><td>一句话简介</td><td>一只会开门的暖男金毛</td></tr>
+        <tr><td>体重</td><td>28 kg</td></tr>
+        <tr><td>绝育/疫苗</td><td>已绝育 · 疫苗齐全</td></tr>
+        <tr><td>领养信息</td><td>—</td></tr>
+      </table>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('petDetail')">关闭</button></div>
+  </div>
+</div>
+
+<!-- 删除确认 模态框 -->
+<div class="mask" id="confirmModal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head"><span class="modal-title">删除宠物档案</span><span class="modal-close" onclick="closeModal('confirmModal')">×</span></div>
+    <div class="modal-body">
+      <div class="notice notice-danger">删除后宠物档案不可恢复，确认删除「豆豆」吗？</div>
+      <div class="notice notice-warn">若「豆豆」为当前宠物，请先切换到其他宠物再删除。</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('confirmModal')">取消</button>
+      <button class="btn btn-danger" onclick="closeModal('confirmModal')">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- 发布动态 模态框 -->
+<div class="mask" id="postModal">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">发布图文动态</span><span class="modal-close" onclick="closeModal('postModal')">×</span></div>
+    <div class="modal-body">
+      <div class="form-item">
+        <label class="form-label">以哪只宠物身份发布</label>
+        <select class="select"><option>🐶 豆豆（金毛）</option><option>🐱 咪咪（布偶）</option><option>🐰 团团（垂耳兔）</option></select>
+      </div>
+      <div class="form-item">
+        <label class="form-label">文字</label>
+        <textarea class="textarea" placeholder="分享这一刻…"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label">照片（单条上限 9 张）</label>
+        <div class="upload" onclick="alert('原型示意：最多上传 9 张照片')">＋ 点击上传照片（0/9）</div>
+      </div>
+      <div class="form-item" style="margin-bottom:0">
+        <label class="form-label">可见性</label>
+        <div class="radio-group">
+          <label><input type="radio" name="vis" checked> 公开</label>
+          <label><input type="radio" name="vis"> 仅关注者</label>
+          <label><input type="radio" name="vis"> 仅自己</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('postModal')">取消</button>
+      <button class="btn btn-primary" onclick="closeModal('postModal')">发布</button>
+    </div>
+  </div>
+</div>
+
+<!-- 发起邀约 模态框 -->
+<div class="mask" id="walkModal">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">发起遛宠邀约</span><span class="modal-close" onclick="closeModal('walkModal')">×</span></div>
+    <div class="modal-body">
+      <div class="notice notice-info">约遛仅限狗狗，猫等其他宠物不提供约遛入口。</div>
+      <div class="form-item">
+        <label class="form-label">发起宠物（仅狗）</label>
+        <select class="select"><option>🐶 豆豆（金毛）</option></select>
+      </div>
+      <div class="form-row">
+        <div class="form-item">
+          <label class="form-label">日期</label>
+          <input class="input" type="date">
+        </div>
+        <div class="form-item">
+          <label class="form-label">时段</label>
+          <select class="select"><option>早 06:00–09:00</option><option>上午 09:00–12:00</option><option>下午 14:00–18:00</option><option>晚 18:00–21:00</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-item">
+          <label class="form-label">城市</label>
+          <select class="select"><option>杭州</option><option>上海</option><option>北京</option></select>
+        </div>
+        <div class="form-item">
+          <label class="form-label">区域 / 公园</label>
+          <input class="input" placeholder="如：西湖区 · 苏堤">
+        </div>
+      </div>
+      <div class="form-item">
+        <label class="form-label">参与宠物</label>
+        <input class="input" placeholder="期望参与的宠物（选填）">
+      </div>
+      <div class="form-item" style="margin-bottom:0">
+        <label class="form-label">一句说明</label>
+        <textarea class="textarea" placeholder="如：一起绕湖遛两圈，随缘聊聊天"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('walkModal')">取消</button>
+      <button class="btn btn-primary" onclick="closeModal('walkModal')">发布邀约</button>
+    </div>
+  </div>
+</div>
+
+<!-- 邀约详情 模态框 -->
+<div class="mask" id="walkDetail">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">邀约详情</span><span class="modal-close" onclick="closeModal('walkDetail')">×</span></div>
+    <div class="modal-body">
+      <div style="font-size:15px;font-weight:600">周末西湖边遛遛</div>
+      <div class="muted" style="margin:6px 0 12px">🦮 豆豆（金毛）发起 · 📍 杭州西湖区 · 🕒 周六 16:00–18:00</div>
+      <div class="steps">
+        <div class="step done"><span class="num">✓</span>发起</div><div class="step-line"></div>
+        <div class="step done"><span class="num">✓</span>报名</div><div class="step-line"></div>
+        <div class="step current"><span class="num">3</span>确认组局</div><div class="step-line"></div>
+        <div class="step"><span class="num">4</span>签到履约</div>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="card-title">报名列表（2）</span></div>
+        <table>
+          <tr><th>宠物</th><th>报名时间</th><th>状态</th><th>操作</th></tr>
+          <tr><td>🐩 雪球（萨摩耶）</td><td>今天 10:02</td><td><span class="tag tag-orange">待确认</span></td>
+            <td><button class="btn btn-primary btn-sm">确认</button> <button class="btn btn-ghost btn-sm">忽略</button></td></tr>
+          <tr><td>🐕 Lucky（柯基）</td><td>今天 11:30</td><td><span class="tag tag-green">已确认</span></td><td><button class="btn btn-ghost btn-sm">撤回确认</button></td></tr>
+        </table>
+      </div>
+      <div class="notice notice-info">参与者签到前可随时撤回；发起人可随时取消邀约。</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger" onclick="closeModal('walkDetail')">取消邀约</button>
+      <button class="btn btn-ghost" onclick="closeModal('walkDetail')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 签到 模态框 -->
+<div class="mask" id="signModal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head"><span class="modal-title">签到</span><span class="modal-close" onclick="closeModal('signModal')">×</span></div>
+    <div class="modal-body">
+      <div class="notice notice-info">签到窗口：活动开始前 1 小时 至 开始后 1 小时。发起人与参与者均需签到。</div>
+      <div class="form-item" style="margin-bottom:0">
+        <label class="form-label">签到宠物</label>
+        <select class="select"><option>🐶 豆豆（金毛）</option></select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('signModal')">取消</button>
+      <button class="btn btn-primary" onclick="closeModal('signModal')">确认签到</button>
+    </div>
+  </div>
+</div>
+
+<!-- 后台宠物详情 模态框 -->
+<div class="mask" id="backendPetDetail">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">宠物档案（后台）· 豆豆</span><span class="modal-close" onclick="closeModal('backendPetDetail')">×</span></div>
+    <div class="modal-body">
+      <div class="notice notice-info">管理员可见全部字段（含私密）；仅供后台运营/风控查看。</div>
+      <div style="display:flex; gap:16px; align-items:center; margin-bottom:16px">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:32px">🐶</div>
+        <div><div style="font-size:16px;font-weight:600">豆豆 <span class="tag tag-blue">金毛</span></div>
+        <div class="muted" style="margin-top:4px">公 · 3岁 · 杭州西湖区</div></div>
+      </div>
+      <table>
+        <tr><th>字段</th><th>值</th><th>可见性</th></tr>
+        <tr><td>主人</td><td>张女士（zhangyy · 138****1234）</td><td><span class="tag tag-green">公开</span></td></tr>
+        <tr><td>一句话简介</td><td>一只会开门的暖男金毛</td><td><span class="tag tag-green">公开</span></td></tr>
+        <tr><td>体重</td><td>28 kg</td><td><span class="tag tag-green">公开</span></td></tr>
+        <tr><td>绝育/疫苗</td><td>已绝育 · 疫苗齐全</td><td><span class="tag tag-orange">私密</span></td></tr>
+        <tr><td>领养信息</td><td>领养自救助站（2022）</td><td><span class="tag tag-orange">私密</span></td></tr>
+      </table>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('backendPetDetail')">关闭</button></div>
+  </div>
+</div>
+
+<script>
+  // 导航切换
+  function switchPanel(name){
+    document.querySelectorAll('.side-item').forEach(i=>i.classList.toggle('active', i.dataset.panel===name));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+name));
+  }
+  // tab 切换
+  function switchTab(el, bodyId){
+    el.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+    el.parentElement.parentElement.querySelectorAll('.tab-body').forEach(b=>b.classList.remove('active'));
+    document.getElementById(bodyId).classList.add('active');
+  }
+  // 宠物切换器
+  function togglePetMenu(e){ e.stopPropagation(); document.getElementById('petMenu').classList.toggle('open'); }
+  document.addEventListener('click', ()=>document.getElementById('petMenu').classList.remove('open'));
+  function switchPet(name, emoji){ document.getElementById('curPetName').textContent=name; document.getElementById('petMenu').classList.remove('open'); }
+  // 模态框
+  function openModal(id, mode){
+    document.getElementById(id).classList.add('open');
+    if(id==='petModal' && mode==='new'){ document.getElementById('petModalTitle').textContent='添加宠物档案'; }
+    if(id==='petModal' && mode==='edit'){ document.getElementById('petModalTitle').textContent='编辑宠物档案'; }
+  }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+  // 种类联动品种
+  function onSpeciesChange(){
+    const v=document.getElementById('petSpecies').value;
+    document.getElementById('breedItem').style.display = (v==='猫'||v==='狗') ? 'block' : 'none';
+  }
+  // 必填校验（异常交互示意）
+  function chk(id){
+    const el=document.getElementById(id);
+    const err=document.getElementById(id+'Err');
+    el.classList.toggle('err', !el.value.trim());
+    err.style.display = el.value.trim() ? 'none' : 'block';
+  }
+  function validatePet(){
+    let ok=true;
+    ['petName'].forEach(id=>{ chk(id); if(!document.getElementById(id).value.trim()) ok=false; });
+    if(!document.getElementById('petSpecies').value){ alert('请选择种类（必填）'); ok=false; }
+    if(ok){ alert('原型示意：建档成功，进入宠物档案页'); closeModal('petModal'); }
+  }
+  // 点击遮罩关闭
+  document.querySelectorAll('.mask').forEach(m=>{
+    m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
+
+<!-- fabriq:ai-draft -->

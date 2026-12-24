@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-authorization-todo-controller-delete
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:01:09.456Z'
 ---
 
 # 待办事项 · 删除已存在的待办事项 · 权限规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 删除端点未实施认证与授权校验，任何能访问该端点的调用方都可以删除任意待办事项 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：业务对象为待办事项（Todo）：调用方按唯一标识删除一条已存在的待办事项时，删除端点未实施认证与授权校验，任何能访问该端点的调用方都可删除任意待办事项。该权限规则承载待办事项业务能力中「删除」操作的安全边界，直接派生自 behavior todo-controller-delete，domain_hint 为 domain:pets-management-service:todo（fact，behavior-signal），与 topic:todo 已收录的待办事项增删改查入口及业务不变量同属一个业务对象与决策边界，故归入 topic:todo；它与条目管理（topic:item）、认证与用户画像（topic:auth）的业务对象与决策边界无关，不散落到这些 sibling 主题。

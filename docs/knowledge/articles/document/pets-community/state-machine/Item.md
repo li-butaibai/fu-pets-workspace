@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - state-machine:Item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:09:49.591Z'
 ---
 
 # 条目管理 · 条目管理中的 Item 生命周期状态机 · 状态机
@@ -44,3 +44,8 @@ curation:
 ## 概览
 
 条目管理中的 Item 生命周期状态机
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：业务对象为条目（Item）：社区成员在浏览、新增、修改与删除条目时，条目内容沿创建→更新→删除的生命周期流转。该状态机承载条目管理的生命周期规则，与 topic:item 已收录的条目增删改查入口行为同属一个业务对象与决策边界，因此作为主目录归入「条目管理」，而不另立状态机技术目录，避免同一业务对象散落到多个平级主题。

@@ -20,10 +20,10 @@ analysis:
     - behavior:todo-controller-find-all
     - entry:todo-controller-find-all
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:11:48.649Z'
 ---
 
 # 待办事项 · 查询全部待办事项
@@ -133,3 +133,8 @@ flowchart LR
 
 - 行为模型：[[cdr:behavior/todo-controller-find-all]]
 - 入口：[[cdr:entry/todo-controller-find-all]]
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：待办事项（Todo）业务对象的全量查询分支：客户端调用方在需要浏览全部待办事项时触发查询， 系统返回所有待办事项的标题、完成状态与创建时间列表，该查询为只读操作。它与待办事项的创建、 更新、删除及按标识查询同属 topic:todo「待办事项」这一业务对象与决策边界，作为查询入口行为 归入该主题，不另立子目录，避免同一业务对象的多个 API 散落为平级孤岛；其与「按 id 查询」 的区别仅是返回集合（全量 vs 单条），边界不足以支撑独立主题。

@@ -1,0 +1,11 @@
+id: case-pet-02
+name: 认证：登录失败（错误凭证）
+type: api
+risk: medium
+owner: qa
+priority: P1
+expect:
+  status: 401
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:31:27.476Z'

@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-compensation-storage-get
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:39:56.363Z'
 ---
 
 # 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 补偿规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 条目已过期或数据无法解析时，从本地存储移除该条目并返回空，保持缓存自清洁 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：平台前端应用在本地缓存读取模块中读取带过期时间的持久化条目（主要为登录令牌 TOKEN_KEY / REFRESH_TOKEN_KEY）， 条目过期或数据损坏时自动移除该条目并返回空，保持缓存自清洁。该补偿规则直接由 behavior storage-get 派生， storage-get 属于 domain:pets-community:auth（支撑登录令牌读取与认证状态判断），与 topic:auth 的职责 （登录、令牌刷新、身份携带）一致，故归入 topic:auth；它与条目管理（topic:item）、待办事项（topic:todo） 的业务对象与决策边界无关，不散落到这些 sibling 主题。机器 domain_hint 因 pets-management-service 仓库 唯一落地域为 todo 而误标，此处按直接 behavior 领域归属归入 auth。

@@ -1,0 +1,13 @@
+id: case-rt-01
+name: 后端完整测试套件
+type: repo-test
+risk: high
+owner: qa
+command: mvn test
+cwd: repos/pets-management-service
+expect:
+  timeout_ms: 30000
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:43:52.298Z'
+priority: P0

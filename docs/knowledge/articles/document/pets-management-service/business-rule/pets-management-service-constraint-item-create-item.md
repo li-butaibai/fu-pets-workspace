@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-constraint-item-create-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:51:22.861Z'
 ---
 
 # 待办事项 · 提交条目信息 · 业务规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 创建条目以 POST /items 提交 ItemPayload 请求体，返回类型为 Item；业务校验与持久化均由后端完成，前端入口不改变提交数据 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：成员在宠物社区以提交条目信息触发条目创建时，前端以 POST /items 提交 ItemPayload 请求体、返回类型为 Item，业务校验与持久化均由后端完成、前端入口不改变提交数据——该约束规则承载条目管理（Item）能力中「创建条目」的提交边界，业务对象为条目，直接派生自 behavior item-create-item；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:item，与认证（topic:auth）、待办事项（topic:todo）的业务对象与决策边界无关。

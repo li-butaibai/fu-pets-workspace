@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-constraint-storage-get
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:08:21.436Z'
 ---
 
 # 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 业务规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 读取值必须为以 expiresAt 标注时效的信封结构，expiresAt 为空表示该条目永不过期 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：前端应用在本地缓存读取模块中读取带过期时间的持久化条目（主要为登录令牌 TOKEN_KEY / REFRESH_TOKEN_KEY），约束读取值必须是以 expiresAt 标注时效的信封结构、expiresAt 为空表示永不过期，为认证状态判断（accessToken 非空）提供可靠数据。该约束直接由 behavior storage-get 派生，storage-get 属于 domain:pets-community:auth（支撑登录令牌读取与认证状态判断），与 topic:auth 的职责（登录、令牌刷新、身份携带）一致，故归入 topic:auth；它与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关，不散落到这些 sibling 主题。机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，此处按直接 behavior 领域归属归入 auth。

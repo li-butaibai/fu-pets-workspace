@@ -20,10 +20,10 @@ analysis:
     - behavior:storage-get
     - entry:storage-get
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:07:54.438Z'
 ---
 
 # 认证与用户画像 · get
@@ -143,3 +143,8 @@ flowchart LR
 
 - 行为模型：[[cdr:behavior/storage-get]]
 - 入口：[[cdr:entry/storage-get]]
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：该入口的业务对象是本地持久化的认证凭据（登录令牌 TOKEN_KEY/REFRESH_TOKEN_KEY 等带过期时间的信封）。参与者是平台前端应用（本地缓存读取模块），在需要读取此前持久化的本地数据以判断登录态或读取用户偏好时触发。核心能力是按规范化 key 读取本地信封、校验时效并返回有效业务值（过期或损坏则清理并返回空），为 accessToken 非空等认证状态判断提供数据支撑。将其归入 topic:auth（认证与用户画像）而非新建目录，是因为它是对登录、令牌刷新能力的本地持久化读取支撑，属于同一认证业务域的支撑子职责，不构成独立业务能力；与 topic:item（条目 CRUD）和 topic:todo（待办事项 CRUD）的业务对象与触发场景均不同。

@@ -1,0 +1,11 @@
+id: case-pet-07
+name: REQ-1 建档昵称超长
+type: api
+risk: low
+owner: qa
+expect:
+  status: 400
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:41:17.506Z'
+priority: P2

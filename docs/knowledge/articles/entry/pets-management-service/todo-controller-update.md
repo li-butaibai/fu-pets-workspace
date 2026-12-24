@@ -20,10 +20,10 @@ analysis:
     - behavior:todo-controller-update
     - entry:todo-controller-update
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:28:44.634Z'
 ---
 
 # 待办事项 · 提交新的标题与完成状态
@@ -172,3 +172,8 @@ stateDiagram-v2
 
 - 行为模型：[[cdr:behavior/todo-controller-update]]
 - 入口：[[cdr:entry/todo-controller-update]]
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：待办事项（Todo）由客户端调用方在需要修改标题或完成状态（如将任务标记为完成或更正内容）时触发， 通过唯一标识整体替换标题与完成状态并持久化，成功后返回更新后的待办事项；它是待办事项增删改查能力中的 「更新」操作分支，与创建、查询、删除同属同一业务对象与决策边界，因此归入「待办事项」主题，不另立目录。

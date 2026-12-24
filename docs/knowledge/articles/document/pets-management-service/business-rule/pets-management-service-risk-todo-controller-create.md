@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-todo-controller-create
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T05:00:53.155Z'
 ---
 
 # 待办事项 · 提交待办事项标题 · 风险
@@ -55,3 +55,8 @@ curation:
 | --- | --- | --- |
 | 中 | 创建端点未实施认证与授权校验，任何能访问该端点的调用方都可创建任意待办事项，存在数据被滥用或污染的风险 | 引入认证与授权机制，并校验调用方对待办事项资源范围的创建权限 |
 | 低 | 请求体包含 completed 字段但创建用例只读取标题，调用方若期望创建已完成状态的待办事项会得到未完成结果，存在接口语义与调用方预期不一致的风险 | 在接口文档中明确该字段在创建时被忽略，或扩展创建用例以支持初始完成状态 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：业务对象为待办事项（Todo）：客户端调用方提交待办事项标题触发创建，该风险规则承载待办事项创建入口 「未认证/授权即创建」与「请求体 completed 字段在创建时被忽略」的风险与语义不一致边界。 归入 topic:todo，因为其 domain_hint 为 domain:pets-management-service:todo（fact 置信度）， 与 topic:todo 职责「承载待办事项业务能力的规则、生命周期与入口行为」一致， 且 topic:todo 的 domain_refs 已包含该领域；它与认证（topic:auth）、条目管理（topic:item）的 业务对象与决策边界无关，不散落到这些 sibling 主题。

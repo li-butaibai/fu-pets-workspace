@@ -1,0 +1,11 @@
+id: case-api-01
+name: REQ-1 建档成功（必填齐全）
+type: api
+risk: high
+owner: qa
+expect:
+  status: 201
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:45:28.569Z'
+priority: P0

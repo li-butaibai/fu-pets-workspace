@@ -1,0 +1,80 @@
+version: 3
+feature: pets-management
+updatedAt: '2026-12-24T08:30:06.853Z'
+stages:
+  - id: design
+    tasks:
+      - id: task-my0xjr5m
+        title: 调研：当前两个代码库的权限登录
+        level: coarse
+        status: done
+        kind: investigate
+        source: user
+        links: []
+        children: []
+        acceptance: 产出并更新 context/research/当前两个代码库的权限登录.md，给出关键结论与工程缺口
+        findings:
+          - >-
+            前端已内建完整 Bearer 双令牌 + RBAC 骨架，但后端 pets-management-service 零鉴权、无 /auth/* 接口、返回体为
+            ProblemDetail 与前端 {code,message,data} 契约不符；登录仅靠 MSW mock 跑通。
+        outputs:
+          - path: context/research/当前两个代码库的权限登录.md
+            kind: research-doc
+            summary: 当前两个代码库的权限登录
+        agentSessionId: 28bbed89-c0bd-4863-b18d-011136732b5d
+        createdAt: '2026-12-24T02:15:58.522Z'
+        createdBy: user
+      - id: task-my0y5bna
+        title: 调研：向业务方确认约遛邀约的完整生命周期异常闭环（取消/撤回/过期/爽约/组局后履约）
+        level: coarse
+        status: done
+        kind: investigate
+        source: user
+        links: []
+        children: []
+        acceptance: 产出并更新 context/research/向业务方确认约遛邀约的完整生命周期异常闭环取消撤回过期爽约组局后履约.md，给出关键结论与工程缺口
+        outputs:
+          - path: context/research/向业务方确认约遛邀约的完整生命周期异常闭环取消撤回过期爽约组局后履约.md
+            kind: research-doc
+            summary: 向业务方确认约遛邀约的完整生命周期异常闭环（取消/撤回/过期/爽约/组局后履约）
+        createdAt: '2026-12-24T02:32:44.854Z'
+        createdBy: user
+  - id: build
+    tasks:
+      - id: task-81455075-1
+        title: 编码实现（开发实现）
+        level: coarse
+        status: doing
+        kind: code
+        source: ai
+        links: []
+        children: []
+        acceptance: 代码变更关联任务与 revision，且满足设计中的验收条件
+        createdAt: '2026-12-24T08:14:55.075Z'
+        createdBy: ai
+      - id: task-81455075-2
+        title: 代码审阅（code-review）
+        level: coarse
+        status: todo
+        kind: review
+        source: ai
+        links: []
+        children: []
+        acceptance: Review 覆盖当前代码 revision，无未处理 blocking 项
+        createdAt: '2026-12-24T08:14:55.075Z'
+        createdBy: ai
+  - id: verify
+    tasks:
+      - id: task-83006853-1
+        title: 验证与验收（05-validation / 06-acceptance）
+        level: coarse
+        status: doing
+        kind: verify
+        source: ai
+        links: []
+        children: []
+        acceptance: 验证结果区分通过/失败/未执行/环境阻塞，并关联被测 revision
+        createdAt: '2026-12-24T08:30:06.853Z'
+        createdBy: ai
+  - id: close
+    tasks: []

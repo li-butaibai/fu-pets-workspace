@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-item-create-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:40:35.145Z'
 ---
 
 # 待办事项 · 提交条目信息 · 风险
@@ -55,3 +55,8 @@ curation:
 | --- | --- | --- |
 | 中 | 前端与后端对 ItemPayload 与 Item 的接口契约未在仓库中声明，字段不一致会导致创建失败或数据缺失 | 对照 pets-management-service 后端入口核对请求与响应字段，并补充契约定义 |
 | 低 | 条目创建的业务校验、持久化与最终结果都在后端，前端仅凭本入口无法确认条目是否真正落库 | 以接口返回结果与后续列表查询为准，避免把已返回 Item 当作已持久化的唯一依据 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：业务对象为条目（Item）：社区成员在前端提交条目信息触发条目创建时，本风险条目揭示「前端与后端对 ItemPayload/Item 的接口契约未在仓库声明、字段不一致会导致创建失败或数据缺失，且前端无法仅凭本入口 确认条目是否真正落库」的创建风险。该风险直接派生自 behavior item-create-item，与 topic:item 已收录的 条目增删改查入口行为及条目创建权限规则同属一个业务对象与决策边界，故作为「创建条目」能力的分支风险归入 「条目管理」；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，此处按直接 behavior 的领域归属（domain:pets-community:item）归入 topic:item，与认证（topic:auth）、待办事项 （topic:todo）的业务对象与决策边界无关。

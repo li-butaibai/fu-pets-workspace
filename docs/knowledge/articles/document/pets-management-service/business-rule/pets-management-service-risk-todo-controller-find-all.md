@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-todo-controller-find-all
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T06:04:07.222Z'
 ---
 
 # 待办事项 · 查询全部待办事项 · 风险
@@ -55,3 +55,8 @@ curation:
 | --- | --- | --- |
 | 高 | 查询端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可读取全部待办事项，存在信息泄露风险 | 引入认证与授权机制，并在查询前校验调用方权限 |
 | 中 | 查询无分页与数量上限，一次性加载全部待办事项，当数据量增大时可能导致响应变慢或占用较多内存 | 引入分页、数量上限或流式返回机制，控制单次返回的数据量 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：该文章承载「查询全部待办事项」入口的风险规则：客户端调用方查询全部待办事项时， 查询端点未实施认证授权导致信息泄露、无分页导致性能退化的风险。业务对象为待办事项（Todo）， 直接派生自待办事项域 behavior todo-controller-find-all（domain:pets-management-service:todo，fact）， 与 topic:todo 已收录的 Todo 五个 CRUD 入口同属一个业务对象与决策边界，故复用 topic:todo 而不另立主题； 它与认证与用户画像（topic:auth）、条目管理（topic:item）的业务对象与决策边界无关，不散落到这些 sibling 主题。

@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-compensation-auth-login
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:21:07.031Z'
 ---
 
 # 待办事项 · 提交账号密码 · 补偿规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 登录失败（业务码非 0、网络异常或请求取消）时不持久化任何令牌，保持未登录状态 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：业务对象为登录会话（访问令牌与刷新令牌）：平台用户（未登录访客）在宠物社区前端提交账号密码登录，登录失败（业务码非 0、网络异常或请求取消）时不持久化任何令牌、保持未登录状态，这是登录能力的补偿/回滚规则。 该规则直接派生自 behavior auth-login，与 topic:auth 已收录的权限规则 pets-management-service-authorization-auth-login 同属登录能力的规则边界，业务对象与决策边界一致；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:auth，与条目管理（topic:item）、待办事项（topic:todo）的业务对象和决策边界无关，故复用 topic:auth 而不新建目录。

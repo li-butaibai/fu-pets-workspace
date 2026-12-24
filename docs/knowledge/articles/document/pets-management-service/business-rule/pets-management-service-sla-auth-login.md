@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-sla-auth-login
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T06:24:28.362Z'
 ---
 
 # 待办事项 · 提交账号密码 · 时效规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 登录请求默认超时为 VITE_API_TIMEOUT（缺省 15000 毫秒），并受统一重试与指数退避策略约束 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：未登录访客在宠物社区前端提交账号密码触发登录时，登录请求默认超时为 VITE_API_TIMEOUT（缺省 15000 毫秒）并受统一重试与指数退避策略约束——该时效规则直接派生自 behavior auth-login（领域 domain:pets-community:auth），承载「认证与用户画像」业务能力中登录请求的时序与失败恢复边界，与 topic:auth 的职责（登录、令牌刷新、身份携带）一致，故归入 topic:auth；它与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关。机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，此处按直接 behavior 领域归属归入 auth。

@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-invariant-todo-controller-delete
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:26:15.214Z'
 ---
 
 # 待办事项 · 删除已存在的待办事项 · 业务不变量
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 删除在单个事务边界内完成，先确认目标存在再执行删除，保证不会出现半删除或删除不存在记录的状态 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：业务对象是待办事项（Todo）；调用方按唯一标识删除一条已存在的待办事项时，系统在单事务边界内先确认目标存在再执行删除并返回 204 无内容，保证不出现半删除或删除不存在记录的状态。该业务不变量承载「待办事项」删除操作的原子性与数据一致性边界，与 topic:todo 已收录的创建、查询、更新、删除入口行为同属一个业务对象与决策边界，因此归入「待办事项」；它与认证与用户画像（topic:auth）、条目管理（topic:item）的业务对象和决策边界无关，不散落到这些 sibling 主题。

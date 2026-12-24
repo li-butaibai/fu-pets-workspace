@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-auth-login
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:38:35.062Z'
 ---
 
 # 待办事项 · 提交账号密码 · 风险
@@ -56,3 +56,8 @@ curation:
 | 高 | 访问令牌与刷新令牌明文持久化在本地缓存（localStorage），可被同源前端脚本读取，存在 XSS 令牌泄露与账户冒用风险 | 改用 HttpOnly Cookie 承载令牌，或配合严格 CSP 与短期令牌降低暴露面 |
 | 中 | 仓库 README 快速开始写死演示账号 admin/123456，若上线未替换，存在默认口令风险 | 部署前强制替换或禁用默认演示凭证 |
 | 中 | 认证状态仅由前端本地访问令牌存在性判断（isAuthenticated），前端静态路由守卫可被绕过或篡改，真正的访问控制仍须由后端强制 | 后端对每个受保护接口执行令牌校验与授权，前端守卫仅作为体验优化 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：业务对象为登录会话与访问/刷新令牌：社区用户在宠物社区前端提交账号密码完成登录后，系统下发访问令牌与刷新令牌，本文承载该认证能力的安全风险（令牌明文持久化于 localStorage 的 XSS 暴露、写死演示口令、前端守卫可被绕过），直接派生自 auth-login 行为、业务域归属为 domain:pets-community:auth，与已归入 topic:auth 的权限规则（pets-management-service-authorization-auth-login）同属「认证与用户画像」能力的规则与风险侧面，故复用 topic:auth；机器 domain_hint 指向 todo 是 pets-management-service 仓库唯一落地域导致的误标，与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关。

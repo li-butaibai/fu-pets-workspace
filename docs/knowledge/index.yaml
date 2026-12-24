@@ -1,6 +1,6 @@
 schema_version: 2
-revision: 89
-generated_at: '2026-12-24T02:04:59.514Z'
+revision: 143
+generated_at: '2026-12-24T06:43:23.018Z'
 entries:
   - id: document:pets-community:repo-profile:pets-community
     kind: document
@@ -11,7 +11,7 @@ entries:
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:55:57.432Z'
     curation_status: curated
-    checked_at: '2026-12-24T01:30:54.110Z'
+    checked_at: '2026-12-24T06:43:22.995Z'
     primary_topic_id: topic:pets-community-platform-map
     path: docs/knowledge/articles/document/pets-community/repo-profile/pets-community.md
   - id: document:pets-management-service:cross-repo:cross-links
@@ -22,9 +22,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.476Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T06:37:39.057Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/cross-repo/cross-links.md
   - id: document:pets-management-service:business-rule:pets-management-service-sla-item-update-item
     kind: document
@@ -34,9 +34,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.468Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T06:29:55.617Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-sla-item-update-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-sla-auth-login
     kind: document
@@ -46,9 +46,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.460Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T06:24:28.362Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-sla-auth-login.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-update
     kind: document
@@ -58,9 +58,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.453Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T06:17:45.771Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-update.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-find-by-id
     kind: document
@@ -70,9 +70,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.448Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T06:12:32.314Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-find-by-id.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-find-all
     kind: document
@@ -82,9 +82,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.365Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T06:04:07.222Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-find-all.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-delete
     kind: document
@@ -94,9 +94,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.359Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T05:57:38.089Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-delete.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-create
     kind: document
@@ -106,9 +106,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.353Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T05:00:53.155Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-create.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-storage-get
     kind: document
@@ -118,9 +118,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.346Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:59:08.005Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-storage-get.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-item-update-item
     kind: document
@@ -130,9 +130,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.340Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:53:30.260Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-update-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-item-get-items
     kind: document
@@ -142,9 +142,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.333Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:49:35.617Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-get-items.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-item-delete-item
     kind: document
@@ -154,9 +154,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.326Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:43:29.381Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-delete-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-item-create-item
     kind: document
@@ -166,9 +166,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.320Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:40:35.145Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-create-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-auth-login
     kind: document
@@ -178,9 +178,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.315Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:38:35.062Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-auth-login.md
   - id: document:pets-management-service:business-rule:pets-management-service-risk-auth-fetch-profile
     kind: document
@@ -190,9 +190,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.310Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:35:39.158Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-auth-fetch-profile.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-update
     kind: document
@@ -202,9 +202,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.304Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:33:12.989Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-update.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-find-by-id
     kind: document
@@ -214,9 +214,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.298Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:30:51.673Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-find-by-id.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-find-all
     kind: document
@@ -226,9 +226,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.293Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:28:19.991Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-find-all.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-delete
     kind: document
@@ -238,9 +238,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.280Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:26:15.214Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-delete.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-create
     kind: document
@@ -250,9 +250,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.275Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:23:38.058Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-create.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-storage-get
     kind: document
@@ -262,9 +262,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.269Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:21:13.882Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-storage-get.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-item-update-item
     kind: document
@@ -274,9 +274,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.265Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:18:58.710Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-item-update-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-invariant-auth-login
     kind: document
@@ -286,9 +286,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.260Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:16:09.345Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-auth-login.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-todo-controller-update
     kind: document
@@ -298,9 +298,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.255Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:13:12.843Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-todo-controller-update.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-todo-controller-delete
     kind: document
@@ -310,9 +310,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.250Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:10:41.277Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-todo-controller-delete.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-storage-get
     kind: document
@@ -322,9 +322,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.246Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:08:21.436Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-storage-get.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-update-item
     kind: document
@@ -334,9 +334,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.241Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:02:38.050Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-update-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-get-items
     kind: document
@@ -346,9 +346,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.237Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T04:00:08.923Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-get-items.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-delete-item
     kind: document
@@ -358,9 +358,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.233Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:57:03.940Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-delete-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-create-item
     kind: document
@@ -370,9 +370,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.228Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:51:22.861Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-create-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-auth-login
     kind: document
@@ -382,9 +382,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.224Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:47:34.031Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-auth-login.md
   - id: document:pets-management-service:business-rule:pets-management-service-constraint-auth-fetch-profile
     kind: document
@@ -394,9 +394,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.219Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:44:03.011Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-auth-fetch-profile.md
   - id: document:pets-management-service:business-rule:pets-management-service-compensation-storage-get
     kind: document
@@ -406,9 +406,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.215Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:39:56.363Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-compensation-storage-get.md
   - id: document:pets-management-service:business-rule:pets-management-service-compensation-item-update-item
     kind: document
@@ -418,9 +418,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.211Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:24:30.813Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-compensation-item-update-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-compensation-auth-login
     kind: document
@@ -430,9 +430,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.207Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:21:07.031Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-compensation-auth-login.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-update
     kind: document
@@ -442,9 +442,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.204Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:15:06.560Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-update.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-find-by-id
     kind: document
@@ -454,9 +454,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.201Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:11:54.489Z'
+    primary_topic_id: topic:todo
     path: >-
       docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-find-by-id.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-find-all
@@ -467,9 +467,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.197Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:06:59.338Z'
+    primary_topic_id: topic:todo
     path: >-
       docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-find-all.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-delete
@@ -480,9 +480,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.193Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:01:09.456Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-delete.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-update-item
     kind: document
@@ -492,9 +492,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.190Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T03:04:09.626Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-update-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-get-items
     kind: document
@@ -504,9 +504,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.187Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:51:26.603Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-get-items.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-delete-item
     kind: document
@@ -516,9 +516,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.184Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:47:55.538Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-delete-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-create-item
     kind: document
@@ -528,9 +528,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.181Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:41:42.413Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-create-item.md
   - id: document:pets-management-service:business-rule:pets-management-service-authorization-auth-login
     kind: document
@@ -540,9 +540,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.179Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:37:41.470Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-auth-login.md
   - id: document:pets-management-service:state-machine:pets-management-service
     kind: document
@@ -552,9 +552,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:31.168Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:34:36.324Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/document/pets-management-service/state-machine/pets-management-service.md
   - id: document:pets-management-service:repo-profile:pets-management-service
     kind: document
@@ -565,7 +565,7 @@ entries:
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:52:30.433Z'
     curation_status: curated
-    checked_at: '2026-12-24T01:38:34.704Z'
+    checked_at: '2026-12-24T02:32:10.623Z'
     primary_topic_id: topic:pets-management-service-platform-map
     path: docs/knowledge/articles/document/pets-management-service/repo-profile/pets-management-service.md
   - id: entry:pets-management-service:todo-controller-update
@@ -576,9 +576,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:51:38.918Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:28:44.634Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/entry/pets-management-service/todo-controller-update.md
   - id: entry:pets-management-service:todo-controller-find-by-id
     kind: entry
@@ -588,9 +588,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:51:38.915Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:24:11.535Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/entry/pets-management-service/todo-controller-find-by-id.md
   - id: entry:pets-management-service:todo-controller-delete
     kind: entry
@@ -600,9 +600,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:51:38.912Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:21:07.870Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/entry/pets-management-service/todo-controller-delete.md
   - id: entry:pets-management-service:todo-controller-create
     kind: entry
@@ -613,7 +613,7 @@ entries:
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:51:38.910Z'
     curation_status: curated
-    checked_at: '2026-12-24T01:44:59.408Z'
+    checked_at: '2026-12-24T02:17:58.976Z'
     primary_topic_id: topic:todo
     path: docs/knowledge/articles/entry/pets-management-service/todo-controller-create.md
   - id: entry:pets-management-service:todo-controller-find-all
@@ -624,9 +624,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:51:38.906Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:11:48.649Z'
+    primary_topic_id: topic:todo
     path: docs/knowledge/articles/entry/pets-management-service/todo-controller-find-all.md
   - id: document:pets-community:state-machine:Item
     kind: document
@@ -636,9 +636,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:46:42.954Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:09:49.591Z'
+    primary_topic_id: topic:item
     path: docs/knowledge/articles/document/pets-community/state-machine/Item.md
   - id: entry:pets-community:storage-get
     kind: entry
@@ -648,9 +648,9 @@ entries:
     status: active
     analysis_status: analyzed
     analyzed_at: '2026-12-24T01:44:46.523Z'
-    curation_status: pending
-    checked_at: null
-    primary_topic_id: null
+    curation_status: curated
+    checked_at: '2026-12-24T02:07:54.438Z'
+    primary_topic_id: topic:auth
     path: docs/knowledge/articles/entry/pets-community/storage-get.md
   - id: entry:pets-community:item-get-items
     kind: entry
@@ -746,8 +746,8 @@ topics:
     origin: curator
     pinned: false
     draft: false
-    article_count: 2
-    subtree_article_count: 2
+    article_count: 15
+    subtree_article_count: 15
     updated_at: '2026-12-24T01:47:23.979Z'
     status: active
     merged_into: null
@@ -760,8 +760,8 @@ topics:
     origin: curator
     pinned: false
     draft: false
-    article_count: 4
-    subtree_article_count: 4
+    article_count: 20
+    subtree_article_count: 20
     updated_at: '2026-12-24T01:57:06.256Z'
     status: active
     merged_into: null
@@ -816,11 +816,11 @@ topics:
     origin: curator
     pinned: false
     draft: false
-    article_count: 1
-    subtree_article_count: 1
+    article_count: 23
+    subtree_article_count: 23
     updated_at: '2026-12-24T01:44:59.408Z'
     status: active
     merged_into: null
-inbox_count: 51
+inbox_count: 0
 archived_count: 0
 warnings: []

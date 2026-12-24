@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-authorization-auth-login
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:37:41.470Z'
 ---
 
 # 待办事项 · 提交账号密码 · 权限规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 本地已存在访问令牌时，请求拦截器自动为请求附加 Authorization: Bearer <accessToken> 头，用于后续受保护接口的身份携带 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：已登录用户在宠物社区前端提交账号密码完成登录后，系统下发访问令牌与刷新令牌，后续受保护请求由请求拦截器自动附加 Authorization: Bearer <accessToken> 头以证明身份——该规则承载「认证与用户画像」业务能力（登录、令牌刷新、身份携带），直接由 behavior auth-login 派生，其直接领域归属为 domain:pets-community:auth，与 topic:auth 的职责（登录、令牌刷新、当前用户画像获取）一致，故归入 topic:auth；它与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关，不散落到这些 sibling 主题。机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，此处按直接 behavior 领域归属归入 auth。

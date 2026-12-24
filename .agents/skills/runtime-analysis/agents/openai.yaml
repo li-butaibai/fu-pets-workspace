@@ -1,0 +1,3 @@
+interface:
+  display_name: "Runtime Analysis"
+  short_description: "从技术栈证据构建并试跑 Feature Runtime"

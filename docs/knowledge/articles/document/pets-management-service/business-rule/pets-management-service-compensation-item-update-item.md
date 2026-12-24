@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-compensation-item-update-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:24:30.813Z'
 ---
 
 # 待办事项 · 提交某一条目的更新内容 · 补偿规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 请求遇到 401 未授权时自动刷新访问令牌并重试一次，令牌刷新失败则拒绝本次更新 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：已登录用户在宠物社区提交某一条目的更新内容时，前端统一 HTTP 封装在请求遇到 401 未授权时自动刷新访问令牌并重试一次、令牌刷新失败则拒绝本次更新——这是条目管理（Item）能力中「更新条目」的补偿/失败处理规则，业务对象为条目，直接派生自 behavior item-update-item，与 topic:item 已收录的条目增删改查入口及其授权、补偿规则同属一个业务对象与决策边界，故归入「条目管理」；它与认证（topic:auth）的登录/令牌刷新主流程、待办事项（topic:todo）的业务对象均无关，不散落到这些 sibling 主题。机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:item。

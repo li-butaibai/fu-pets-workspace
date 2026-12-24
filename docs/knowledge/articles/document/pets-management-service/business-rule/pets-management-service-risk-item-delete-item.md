@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-item-delete-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:43:29.381Z'
 ---
 
 # 待办事项 · 删除指定条目 · 风险
@@ -54,3 +54,8 @@ curation:
 | 严重度 | 风险 | 控制建议 |
 | --- | --- | --- |
 | 中 | 删除的权限与所有权判定、软删除还是硬删除、关联数据影响均在后端，前端仅透传结果，无法向用户解释删除失败的业务原因 | 后端应在删除失败时返回明确错误码，前端据此给出可理解的提示 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：已登录用户在宠物社区删除指定条目时，删除的权限与所有权判定、软删除还是硬删除、关联数据影响均在后端，前端仅透传结果、无法向用户解释删除失败的业务原因——该风险规则承载条目管理（Item）能力中「删除条目」的失败与风险边界，业务对象为条目，直接派生自 behavior item-delete-item；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，此处按直接 behavior 领域归属归入 topic:item，与认证（topic:auth）、待办事项（topic:todo）的业务对象与决策边界无关。

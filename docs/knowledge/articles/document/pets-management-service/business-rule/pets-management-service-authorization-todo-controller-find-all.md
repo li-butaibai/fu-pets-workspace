@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-authorization-todo-controller-find-all
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:06:59.338Z'
 ---
 
 # 待办事项 · 查询全部待办事项 · 权限规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 查询端点未实施认证与授权校验，任何能访问该端点的调用方都可读取全部待办事项 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：待办事项（Todo）业务对象：调用方（任何能访问该查询端点的客户端）触发「查询全部待办事项」场景时，该端点未实施认证与授权校验、可读取全部待办事项——这是 Todo 查询能力的权限边界规则，直接派生自 pets-management-service 的 behavior todo-controller-find-all，其 domain_hint（domain:pets-management-service:todo，fact）与 topic:todo（待办事项）的职责一致，故归入该主题；它不涉及 pets-community 的条目管理（topic:item）或认证与用户画像（topic:auth）等 sibling，业务对象与决策边界无关。

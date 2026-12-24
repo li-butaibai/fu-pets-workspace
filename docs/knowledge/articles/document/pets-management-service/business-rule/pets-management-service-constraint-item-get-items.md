@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-constraint-item-get-items
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:00:08.923Z'
 ---
 
 # 待办事项 · 查询条目列表 · 业务规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 查询条目列表以 GET /items 提交 PageParams 分页参数，返回 PageResult<Item>；数据过滤、排序与分页均由后端完成，前端入口不改变或过滤返回数据 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：已认证成员在宠物社区按分页条件查询条目列表时，前端以 GET /items 提交 PageParams 分页参数， 由后端完成数据过滤、排序与分页并返回 PageResult<Item>——该约束规则的业务对象为条目（Item）， 承载条目管理「查询条目列表」的请求边界与数据职责，直接派生自 behavior item-get-items， 与 topic:item 已收录的条目增删改查入口行为同属一个业务对象与决策边界，故归入 topic:item； 机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属修正， 与认证（topic:auth）、待办事项（topic:todo）的业务对象与决策边界无关。

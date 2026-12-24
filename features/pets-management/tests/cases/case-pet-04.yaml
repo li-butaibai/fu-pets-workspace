@@ -1,0 +1,11 @@
+id: case-pet-04
+name: REQ-1 建档缺种类
+type: api
+risk: medium
+owner: qa
+expect:
+  status: 400
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:33:45.859Z'
+priority: P1

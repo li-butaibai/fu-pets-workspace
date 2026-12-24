@@ -1,0 +1,12 @@
+id: tc-pet-forbid
+name: 越权编辑他人宠物
+type: api
+risk: high
+owner: qa
+priority: P0
+expect:
+  status: 403
+  timeout_ms: 30000
+metadata:
+  generated_by: manual
+  generated_at: 2026-12-24T08:46:29.591Z

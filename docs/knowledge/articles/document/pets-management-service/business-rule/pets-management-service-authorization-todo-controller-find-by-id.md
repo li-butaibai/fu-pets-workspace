@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-authorization-todo-controller-find-by-id
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:11:54.489Z'
 ---
 
 # 待办事项 · 查询已存在的待办事项 · 权限规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 查询端点未实施认证与授权校验，任何能访问该端点的调用方都可以读取任意待办事项详情 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：该权限规则描述调用方（任何能访问查询端点的请求方）按唯一标识查询一条已存在的待办事项时的访问边界：查询端点未实施认证与授权校验，任何可访问该端点的调用方都能读取任意待办事项详情。 业务对象为待办事项（Todo），核心能力是待办事项查询的权限边界，直接派生自 behavior todo-controller-find-by-id，领域归属为 domain:pets-management-service:todo， 与 topic:todo 承载的待办事项创建、查询、更新与删除规则和入口行为一致，故归入 topic:todo。 它与 topic:item（pets-community 前端条目 Item 管理）及 topic:auth（认证与用户画像）的业务对象与决策边界不同，不应散落到这些 sibling 主题。

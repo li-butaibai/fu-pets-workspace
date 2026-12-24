@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-invariant-todo-controller-create
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:23:38.058Z'
 ---
 
 # 待办事项 · 提交待办事项标题 · 业务不变量
@@ -57,3 +57,8 @@ curation:
 | 2 | 待办事项的唯一标识由持久化层在保存时自动生成，调用方不能指定 |
 | 3 | 待办事项的创建时间由系统在创建时刻确定，调用方不能指定 |
 | 4 | 创建在单个事务边界内完成，写入失败时整体回滚，不会留下部分写入的记录 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：业务对象为待办事项（Todo），客户端调用方提交待办事项标题触发创建场景；该规则承载创建待办事项的四条业务不变量——初始完成状态固定为未完成、唯一标识与创建时间由系统生成、单事务内写入且失败整体回滚，是待办事项创建能力的关键规则边界。它与 topic:todo 已收录的待办事项查询/创建/更新/删除入口同属同一业务对象与决策边界，故归入「待办事项」；与条目管理（topic:item）、认证与用户画像（topic:auth）的业务对象无关，不散落到这些 sibling 主题。

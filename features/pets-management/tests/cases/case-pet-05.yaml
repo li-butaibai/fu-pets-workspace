@@ -1,0 +1,11 @@
+id: case-pet-05
+name: REQ-1 建档缺头像
+type: api
+risk: medium
+owner: qa
+expect:
+  status: 400
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:40:02.562Z'
+priority: P1

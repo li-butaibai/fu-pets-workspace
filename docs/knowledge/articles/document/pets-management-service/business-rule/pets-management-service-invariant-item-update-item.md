@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-invariant-item-update-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:18:58.710Z'
 ---
 
 # 待办事项 · 提交某一条目的更新内容 · 业务不变量
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 仅当后端返回统一响应码 code 为 0 时更新才视为成功，否则抛出业务错误并提示用户，不返回更新后的条目 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：已登录用户在宠物社区提交某一条目的更新内容时，后端整体替换该条目可编辑内容并返回更新后的条目，该不变量约束"仅当统一响应码 code 为 0 时更新才视为成功"——业务对象为条目（Item），直接派生自 behavior item-update-item，是条目管理（topic:item）更新分支的规则；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:item，与待办事项（topic:todo）、认证（topic:auth）的业务对象与决策边界无关。

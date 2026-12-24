@@ -1,0 +1,11 @@
+id: case-api-06
+name: 认证：获取画像
+type: api
+risk: medium
+owner: qa
+expect:
+  status: 200
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:48:22.211Z'
+priority: P1

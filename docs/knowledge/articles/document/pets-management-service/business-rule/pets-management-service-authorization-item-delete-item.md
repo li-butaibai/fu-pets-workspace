@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-authorization-item-delete-item
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:item
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T02:47:55.538Z'
 ---
 
 # 待办事项 · 删除指定条目 · 权限规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 条目删除的界面入口位于受保护页面，未登录用户会被前端路由守卫拦截，无法进入删除操作 |
+
+## 在产品中的位置
+
+- 所属目录：条目管理
+- 归类理由：已登录用户在宠物社区删除指定条目时，删除界面的入口位于受保护页面，未登录用户会被前端路由守卫拦截、无法进入删除操作——该权限规则承载条目管理（Item）能力中「删除条目」的身份与访问边界，业务对象为条目，直接派生自 behavior item-delete-item；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:item，与认证（topic:auth）、待办事项（topic:todo）的业务对象与决策边界无关。

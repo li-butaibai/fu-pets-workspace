@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-risk-auth-fetch-profile
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:35:39.158Z'
 ---
 
 # 待办事项 · 获取用户画像 · 风险
@@ -54,3 +54,8 @@ curation:
 | 严重度 | 风险 | 控制建议 |
 | --- | --- | --- |
 | 低 | 画像查询依赖后端认证服务与访问令牌有效性；若令牌刷新失败，前端无法取得用户画像，身份信息展示会失败或退化为未登录态 | 由统一 HTTP 封装的 401 刷新与错误监控插件兜底，并在界面层对画像获取失败提供降级展示 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：已登录用户在宠物社区前端发起当前用户画像获取时，画像查询依赖后端认证服务与访问令牌有效性，令牌刷新失败会导致身份信息展示失败或退化为未登录态——该风险承载「认证与用户画像」能力中「获取当前画像」的失败与降级边界，业务对象为用户画像与访问令牌，直接派生自 behavior auth-fetch-profile，与 topic:auth 的职责（登录、令牌刷新、当前用户画像获取）一致，故归入 topic:auth；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，此处按直接 behavior 领域归属（domain:pets-community:auth）归入 auth，与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关，不散落到这些 sibling 主题。

@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-authorization-todo-controller-update
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:15:06.560Z'
 ---
 
 # 待办事项 · 提交新的标题与完成状态 · 权限规则
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 更新端点未实施认证与授权校验，任何能访问该端点的调用方都可以修改任意待办事项 |
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：业务对象为待办事项（Todo）：调用方按唯一标识提交新的标题与完成状态以更新一条已存在的待办事项，该权限规则揭示「更新端点未实施认证与授权校验，任何能访问该端点的调用方都可修改任意待办事项」的权限边界风险。该规则直接派生自 behavior todo-controller-update，属于 topic:todo 已承载的待办事项增删改查能力中「更新」操作的分支权限规则，与认证与用户画像（topic:auth）、条目管理（topic:item）的业务对象和决策边界无关，故复用 topic:todo 而不新建目录。

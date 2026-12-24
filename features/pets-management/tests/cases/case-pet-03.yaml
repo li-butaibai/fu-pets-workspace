@@ -1,0 +1,11 @@
+id: case-pet-03
+name: 认证：未认证访问受保护接口
+type: api
+risk: high
+owner: qa
+expect:
+  status: 401
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:32:51.849Z'
+priority: P0

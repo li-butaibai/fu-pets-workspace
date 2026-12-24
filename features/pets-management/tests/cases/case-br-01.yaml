@@ -1,0 +1,13 @@
+id: case-br-01
+name: 宠物服务单元测试
+type: repo-test
+risk: medium
+owner: qa
+expect:
+  timeout_ms: 30000
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:43:52.548Z'
+priority: P1
+command: mvn test -Dtest=PetServiceTest
+cwd: repos/pets-management-service

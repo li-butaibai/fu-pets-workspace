@@ -1,0 +1,10 @@
+id: case-api-last
+name: 建档
+type: api
+risk: medium
+owner: TBD
+expect:
+  timeout_ms: 30000
+metadata:
+  generated_by: manual
+  generated_at: 2026-12-24T08:58:24.282Z

@@ -1,0 +1,11 @@
+id: case-api-final
+name: 宠物详情
+type: api
+risk: medium
+owner: qa
+expect:
+  status: 200
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:53:02.065Z'
+priority: P1

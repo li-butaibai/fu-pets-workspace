@@ -23,7 +23,7 @@ curation:
   status: curated
   primary_topic_id: topic:todo
   related_topic_ids: []
-  checked_at: '2026-12-24T01:44:59.408Z'
+  checked_at: '2026-12-24T02:17:58.976Z'
 ---
 
 # 待办事项 · 提交待办事项标题
@@ -173,3 +173,8 @@ stateDiagram-v2
 - 入口：[[cdr:entry/todo-controller-create]]
 
 > 主主题：topic:todo
+
+## 在产品中的位置
+
+- 所属目录：待办事项
+- 归类理由：业务对象 Todo：客户端调用方（系统使用者）在需要记录一条新的待办事项时，通过创建接口提交待办事项标题；系统校验标题非空且不超过 200 字符后，以未完成状态在单个事务内持久化并由数据库生成唯一标识，返回 201 创建结果。这是待办事项增删改查能力中的「创建」分支，与查询、更新、删除分支共享同一业务对象 Todo 与同一决策边界，因此归入 topic:todo 而不另立独立主题。

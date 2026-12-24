@@ -1,0 +1,11 @@
+id: case-pet-01
+name: 认证：登录成功
+type: api
+risk: high
+owner: qa
+expect:
+  status: 200
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:31:08.358Z'
+priority: P0

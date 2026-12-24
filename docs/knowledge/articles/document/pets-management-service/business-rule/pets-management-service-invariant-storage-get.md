@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-invariant-storage-get
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T04:21:13.882Z'
 ---
 
 # 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 业务不变量
@@ -54,3 +54,8 @@ curation:
 | # | 规则 |
 | --- | --- |
 | 1 | 返回给调用方的业务值一定来自未过期的信封，已过期条目绝不会被返回 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：平台前端应用在读取本地缓存（如登录令牌 TOKEN_KEY / REFRESH_TOKEN_KEY）时，storage-get 从带过期时间的信封取值并保证只返回未过期的业务值，该业务不变量支撑认证状态判断（accessToken 非空）所需的本地令牌读取；业务对象是认证会话的本地令牌缓存，直接派生自 behavior storage-get， 其领域归属为 domain:pets-community:auth，因此复用「认证与用户画像」（topic:auth），与条目管理、 待办事项的业务对象与决策边界无关。机器 domain_hint 因 pets-management-service 仓库唯一落地域 为 todo 而误标，按直接 behavior 领域归属归入 auth。

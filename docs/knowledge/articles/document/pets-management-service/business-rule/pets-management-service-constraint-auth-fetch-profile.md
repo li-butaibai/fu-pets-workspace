@@ -18,10 +18,10 @@ analysis:
   evidence_refs:
     - business-rule:pets-management-service-constraint-auth-fetch-profile
 curation:
-  status: pending
-  primary_topic_id: null
+  status: curated
+  primary_topic_id: topic:auth
   related_topic_ids: []
-  checked_at: null
+  checked_at: '2026-12-24T03:44:03.011Z'
 ---
 
 # 待办事项 · 获取用户画像 · 业务规则
@@ -55,3 +55,8 @@ curation:
 | --- | --- |
 | 1 | 画像查询以当前登录会话对应的用户为对象，前端不传入任意用户标识，返回的是登录者本人的画像 |
 | 2 | 画像请求必须经统一 HTTP 封装发起，以保留访问令牌携带、取消与 401 自动刷新语义 |
+
+## 在产品中的位置
+
+- 所属目录：认证与用户画像
+- 归类理由：已登录用户在宠物社区获取当前用户画像时，画像查询以当前登录会话为对象、前端不传入任意用户标识、返回登录者本人的画像，且请求必须经统一 HTTP 封装发起以保留访问令牌携带、取消与 401 自动刷新语义——该业务规则承载「认证与用户画像」能力中「获取当前用户画像」的边界，业务对象为用户画像（Profile/User），直接派生自 behavior auth-fetch-profile；机器 domain_hint 因 pets-management-service 仓库唯一落地域为 todo 而误标，按直接 behavior 领域归属归入 topic:auth，与条目管理（topic:item）、待办事项（topic:todo）的业务对象与决策边界无关。

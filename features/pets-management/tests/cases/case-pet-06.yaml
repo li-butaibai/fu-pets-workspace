@@ -1,0 +1,11 @@
+id: case-pet-06
+name: REQ-1 建档种类其他品种置空
+type: api
+risk: low
+owner: qa
+expect:
+  status: 201
+metadata:
+  generated_by: manual
+  generated_at: '2026-12-24T08:40:42.003Z'
+priority: P2

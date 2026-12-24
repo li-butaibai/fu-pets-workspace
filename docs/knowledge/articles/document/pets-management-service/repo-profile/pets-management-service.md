@@ -21,7 +21,7 @@ curation:
   status: curated
   primary_topic_id: topic:pets-management-service-platform-map
   related_topic_ids: []
-  checked_at: '2026-12-24T01:38:34.704Z'
+  checked_at: '2026-12-24T02:32:10.623Z'
 ---
 
 # pets-management-service · 代码库画像
@@ -259,3 +259,8 @@ _§01 定位、§03 领域描述、§04 流程摘要由 AI 辅助生成（🔍 �
 [^ref-17]: [pets-management-service/src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java:43](code:pets-management-service/src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java#L43)
 
 [^ref-18]: [pets-management-service/src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java:57](code:pets-management-service/src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java#L57)
+
+## 在产品中的位置
+
+- 所属目录：pets-management-service · 平台地图
+- 归类理由：业务对象是 pets-management-service 这一后端服务的平台/工程事实（技术栈、六边形分层、运行环境、 数据组件与分支策略）；参与者是后端工程师与架构师，场景是接手或了解该服务时先读它的工程画像， 核心能力是承载该仓库的工程事实而非具体业务能力。它应归入 topic:pets-management-service-platform-map， 因为该主题的职责正是「承载 pets-management-service 的平台/工程事实，不负责解释业务能力与接口行为」， 与本文章完全一致；业务域待办事项（todo）只作为 domain_refs 挂在平台地图上，由 topic:todo 负责 业务规则与生命周期，不与平台事实混放。与 sibling topic:pets-community-platform-map 的边界按仓库划分： 一个只承载 pets-management-service，一个只承载 pets-community。
