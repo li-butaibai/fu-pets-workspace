@@ -21,3 +21,6 @@
 
 ### 2026-12-24 07:30 — 文档已审阅
 已审阅「业务方案」(features/pets-management/docs/03-business-design.md)
+
+### 2026-12-24 07:42 — 文档已审阅
+已审阅「技术设计」(features/pets-management/docs/04-technical-design.md)
