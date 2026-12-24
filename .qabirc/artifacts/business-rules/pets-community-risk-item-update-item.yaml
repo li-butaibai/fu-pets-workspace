@@ -1,0 +1,22 @@
+id: pets-community-risk-item-update-item
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 已登录用户提交某一条目的更新内容后，该条目的存储内容被整体替换，并返回更新后的条目"
+applies_to: [pets-community]
+derived_from: [item-update-item]
+source: behavior
+generated_at: 2026-12-24T01:44:46.509Z
+risks:
+  - risk_id: item-update-item-risk-1
+    severity: medium
+    text: "[medium] 后端 API 契约未在本仓库声明（无 OpenAPI 或契约文件），前端仅按约定发送 PUT /items/{id} 与 {name, description}；若后端字段或路径变更，更新会失败或误写 → Mitigation: 与后端维护同一份接口契约，并在契约变更时同步前端的类型定义与调用"
+    mitigation: "与后端维护同一份接口契约，并在契约变更时同步前端的类型定义与调用"
+  - risk_id: item-update-item-risk-2
+    severity: medium
+    text: "[medium] 采用整体替换（PUT）语义且描述字段可选：若编辑界面未回填原描述，提交后该字段可能被替换为空，造成既有内容丢失 → Mitigation: 编辑界面回填全部现有字段，或在提交前合并未编辑的字段"
+    mitigation: "编辑界面回填全部现有字段，或在提交前合并未编辑的字段"
+  - risk_id: item-update-item-risk-3
+    severity: low
+    text: "[low] 访问令牌过期且自动刷新失败时，本次更新被直接拒绝，用户已填写的修改内容可能丢失 → Mitigation: 刷新失败时引导用户重新登录，并保留未提交的草稿内容"
+    mitigation: "刷新失败时引导用户重新登录，并保留未提交的草稿内容"

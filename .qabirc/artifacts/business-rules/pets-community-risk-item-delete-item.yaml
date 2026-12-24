@@ -1,0 +1,14 @@
+id: pets-community-risk-item-delete-item
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 已登录用户删除指定条目，目标条目从条目列表中移除"
+applies_to: [pets-community]
+derived_from: [item-delete-item]
+source: behavior
+generated_at: 2026-12-24T01:40:24.424Z
+risks:
+  - risk_id: item-delete-item-risk-1
+    severity: medium
+    text: "[medium] 删除的权限与所有权判定、软删除还是硬删除、关联数据影响均在后端，前端仅透传结果，无法向用户解释删除失败的业务原因 → Mitigation: 后端应在删除失败时返回明确错误码，前端据此给出可理解的提示"
+    mitigation: "后端应在删除失败时返回明确错误码，前端据此给出可理解的提示"

@@ -1,0 +1,26 @@
+entity: 用户登录会话
+repo: pets-community
+description: 宠物社区前端用户登录会话的状态机
+states:
+  - name: 未登录
+    type: initial
+    description: 用户尚未通过登录校验，本地未持久化访问令牌与刷新令牌
+  - name: 已登录
+    type: terminal
+    description: 登录成功，accessToken 与 refreshToken 已写入本地缓存，后续受保护请求自动携带访问令牌
+transitions:
+  - from: 未登录
+    to: 已登录
+    trigger: 用户提交账号密码，后端校验凭证并返回 code 为 0
+    guard: 后端返回体 code 为 0，且同时返回 accessToken 与 refreshToken
+    side_effects:
+      - 将 accessToken 写入本地缓存 TOKEN_KEY
+      - 将 refreshToken 写入本地缓存 REFRESH_TOKEN_KEY
+      - "认证状态置为已登录，后续请求自动附加 Authorization: Bearer 头"
+    derived_from:
+      - auth-login
+confidence:
+  level: high
+  kind: inference
+sources: []
+generated_at: "2026-12-24T01:46:42.226Z"

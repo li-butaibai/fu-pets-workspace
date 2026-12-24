@@ -1,0 +1,520 @@
+schema_version: 2
+repo: pets-management-service
+generated_at: "2026-12-24T01:27:20.053Z"
+language: java
+entry_candidates_count: 22
+test_commands:
+  - ./mvnw test
+  - "mvn checkstyle:check"
+manifest_files:
+  - pom.xml
+  - mvnw
+profile_revision:
+  schema_version: 1
+  generated_at: "2026-12-24T01:27:20.053Z"
+  source_fingerprint: sha256:6d885644c7072f1bbc78a4d0233761d9b085d98250f17e90954a3b1e387ffcbd
+  runtime_fingerprint: sha256:45ab9861b9173ec9c952061d5367be5783e3c578887a3dbab45b5c4cbf89a4f1
+  semantic_fingerprint: sha256:adb3e636f3f657a99ffc1e9b1b59bb5274d8b20c6d6c2e8649968c598f2fec4d
+  semantic_profile_fingerprint: sha256:1c3a49c2e918d9e7f406f358719da8e88003ef74a57d2ead17ca1bf41945e51b
+  semantic_profile_generated_at: "2026-12-24T01:29:15.462Z"
+  semantic_stale: true
+runtime:
+  schema_version: 1
+  generated_by: repo.profile.static
+  provided_by: repo_file
+  confidence: fact
+  toolchain:
+    required:
+      - id: jdk
+        kind: runtime
+        version: ">=21"
+        reason: "pom.xml 声明编译级别"
+        confidence: fact
+        sources:
+          - pom.xml
+      - id: mvnw
+        kind: wrapper
+        reason: "仓库自带 ./mvnw，无需全局 mvn"
+        confidence: fact
+        sources:
+          - mvnw
+      - id: docker
+        kind: container
+        reason: "仓库自带 compose.yaml 起中间件"
+        confidence: fact
+        sources:
+          - compose.yaml
+    optional:
+      - id: mysql
+        kind: client
+        reason: "核对 mysql 数据时使用"
+        confidence: inference
+        sources:
+          - compose.yaml
+          - src/main/resources/application.yml
+  prepare: []
+  build:
+    - id: build
+      kind: build
+      command: "./mvnw -q -DskipTests package"
+      timeout_ms: 1800000
+      confidence: inference
+      sources:
+        - pom.xml
+  test:
+    - id: unit-mvnw-test
+      kind: unit
+      command: "./mvnw test"
+      timeout_ms: 600000
+      confidence: fact
+      sources:
+        - pom.xml
+    - id: lint-mvn-checkstyle-check
+      kind: lint
+      command: "mvn checkstyle:check"
+      timeout_ms: 600000
+      confidence: inference
+      sources:
+        - pom.xml
+  start:
+    - id: app
+      kind: run
+      command: "./mvnw spring-boot:run"
+      timeout_ms: 600000
+      port: 8080
+      requires:
+        - mysql
+      health:
+        kind: http
+        url: http://127.0.0.1:8080/actuator/health
+        expect_status: 200
+        confidence: fact
+      confidence: inference
+      sources:
+        - pom.xml
+  stop:
+    kind: pgid
+    confidence: fact
+  middleware:
+    - id: mysql
+      kind: storage
+      host: localhost
+      port: 3306
+      database: "pets_management_service}"
+      confidence: fact
+      sources:
+        - compose.yaml
+        - src/main/resources/application.yml
+  config_sources:
+    - path: compose.yaml
+      format: compose
+      keys:
+        - services.mysql
+    - path: src/main/resources/application.yml
+      format: spring
+      keys:
+        - server.port
+        - spring.datasource.url
+  data_entrypoints:
+    - id: mysql-pets-management-service
+      kind: mysql
+      database: "pets_management_service}"
+      connect:
+        host: localhost
+        port: 3306
+        secret_ref: env:MYSQL_PASSWORD
+      how: "docker compose -f compose.yaml exec -T mysql mysql $MYSQL_USER -p$MYSQL_PASSWORD pets_management_service}"
+      confidence: fact
+      sources:
+        - compose.yaml
+        - src/main/resources/application.yml
+tree_sitter:
+  backend: native
+  files_parsed: 14
+  files_partial: 0
+  files_unsupported: 0
+  files_oversized: 0
+symbols:
+  total: 44
+  by_kind:
+    class: 13
+    interface: 1
+    method: 30
+modules:
+  - src
+entry_patterns:
+  total: 22
+  by_decorator:
+    Override: 5
+    Transactional: 5
+    ExceptionHandler: 2
+    GetMapping: 2
+    ResponseStatus: 2
+    SpringBootTest: 2
+    ActiveProfiles: 2
+    Test: 2
+    SpringBootApplication: 1
+    RestControllerAdvice: 1
+    Configuration: 1
+    Bean: 1
+    RestController: 1
+    RequestMapping: 1
+    PostMapping: 1
+dependencies:
+  detected:
+    - name: org.springframework
+      files: 7
+      kind: framework
+    - name: com.fu
+      files: 5
+      kind: library
+    - name: jakarta
+      files: 2
+      kind: framework
+    - name: org.junit
+      files: 2
+      kind: framework
+    - name: io.swagger
+      files: 1
+      kind: framework
+    - name: static
+      files: 1
+      kind: library
+content_insights:
+  readme:
+    path: README.md
+    word_count: 371
+    char_count: 2898
+    sections:
+      - "# pets-management-service"
+      - "## Stack"
+      - "## Prerequisites"
+      - "## Architecture"
+      - "## Start the database"
+      - "## Run the app"
+      - "## Endpoints"
+      - "## API docs (Swagger UI)"
+      - "## Tests"
+      - "## Configuration"
+      - "## Build"
+    excerpt: |
+      # pets-management-service
+      
+      A runnable Spring Boot 4 backend demonstrating **hexagonal architecture (ports & adapters) with DDD-lite** packaging: a sample `Todo` CRUD API, Flyway migrations, MySQL, OpenAPI docs, and Docker Compose.
+      
+      ## Stack
+      
+      - Java 21, Spring Boot 4.2.1, Maven
+      - Spring Web MVC, Validation, Actuator, Spring Data JPA
+      - MySQL 8.4 + Flyway
+      - SpringDoc OpenAPI (Swagger UI)
+      - Docker Compose
+      
+      ## Prerequisites
+      
+      - JDK 21
+      - Docker (for MySQL)
+      - The project ships with the Maven wrapper `./mvnw`, so Maven is optional
+      
+      ## Architecture
+      
+      Hexagonal (ports & adapters) with DDD-lite:
+      
+      ```
+      com.fu.pets
+      ├── PetsManagementServiceApplication.java
+      ├── config/                    # OpenAPI config
+      ├── common/web/                # GlobalExceptionHandler (ProblemDetail)
+      └── todo/
+          ├── domain/                # Todo aggregate, TodoNotFoundException
+          ├── application/
+          │   ├── port/in/           # TodoUseCase + commands
+          │   ├── port/out/          # TodoPort (driven port)
+          │   └── service/           # TodoService (use-case implementation)
+          └── adapter/
+              ├── in/web/            # TodoController + request/response DTOs
+              └── out/persistence/   # JPA entity, Spring Data repo, adapter
+      ```
+      
+      The domain layer has no framework dependencies; adapters translate between the domain and the outside world (REST, JPA).
+      
+  changelog: null
+  top_abstractions:
+    - name: PetsManagementServiceApplicationTests
+      kind: class
+      file: src/test/java/com/fu/pets/PetsManagementServiceApplicationTests.java
+      line: 7
+      member_count: 37
+    - name: PetsManagementServiceApplication
+      kind: class
+      file: src/main/java/com/fu/pets/PetsManagementServiceApplication.java
+      line: 6
+      member_count: 32
+    - name: GlobalExceptionHandler
+      kind: class
+      file: src/main/java/com/fu/pets/common/web/GlobalExceptionHandler.java
+      line: 14
+      member_count: 22
+    - name: TodoNotFoundException
+      kind: class
+      file: src/main/java/com/fu/pets/todo/domain/TodoNotFoundException.java
+      line: 3
+      member_count: 21
+    - name: CreateTodoCommand
+      kind: class
+      file: src/main/java/com/fu/pets/todo/application/port/in/CreateTodoCommand.java
+      line: 3
+      member_count: 17
+    - name: UpdateTodoCommand
+      kind: class
+      file: src/main/java/com/fu/pets/todo/application/port/in/UpdateTodoCommand.java
+      line: 3
+      member_count: 17
+    - name: TodoController
+      kind: class
+      file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+      line: 21
+      member_count: 14
+    - name: OpenApiConfig
+      kind: class
+      file: src/main/java/com/fu/pets/config/OpenApiConfig.java
+      line: 8
+      member_count: 13
+    - name: TodoResponse
+      kind: class
+      file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoResponse.java
+      line: 7
+      member_count: 12
+    - name: TodoRequest
+      kind: class
+      file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoRequest.java
+      line: 6
+      member_count: 11
+    - name: TodoUseCase
+      kind: interface
+      file: src/main/java/com/fu/pets/todo/application/port/in/TodoUseCase.java
+      line: 10
+      member_count: 11
+    - name: TodoService
+      kind: class
+      file: src/main/java/com/fu/pets/todo/application/service/TodoService.java
+      line: 14
+      member_count: 11
+    - name: TodoApiTest
+      kind: class
+      file: src/test/java/com/fu/pets/todo/TodoApiTest.java
+      line: 16
+      member_count: 11
+    - name: Todo
+      kind: class
+      file: src/main/java/com/fu/pets/todo/domain/Todo.java
+      line: 8
+      member_count: 4
+  architectural_layers:
+    controllers: 2
+    services: 4
+    repositories: 0
+    entities: 0
+    configs: 1
+    utilities: 0
+    tests: 2
+    docs: 0
+    other: 5
+  test_coverage:
+    test_files: 2
+    source_files: 12
+    ratio: 0.17
+  documentation:
+    markdown_files: 1
+    file_list:
+      - README.md
+  git_info:
+    head_commit: c85f79afbc40febc3c2d6d78182ef96e48324dcf
+    head_date: "2026-12-24T01:27:19.438Z"
+    branch: main
+    shallow: false
+  key_concepts:
+  - todo
+  - service
+  - pets
+  - management
+  - application
+  - exception
+  - api
+  - command
+  - org
+  - global
+  - handler
+  - open
+  - config
+  - controller
+  - request
+  - response
+  - create
+  - use
+  - case
+  - update
+  - not
+  - found
+  - tests
+  - springframework
+  - com
+  - jakarta
+  - junit
+  - swagger
+branching:
+  default_branch: main
+  has_history: false
+  policy_draft:
+    preset: github-flow
+    confidence: inference
+    requires_confirmation: true
+    generated_from: recommendation
+    policy:
+      version: 1
+      preset: github-flow
+      topology:
+        integrationBranch: main
+        branchPrefix: feature
+      mergeMethod: squash
+    unknowns: []
+    fields:
+      topology.integrationBranch:
+        value: main
+        status: inference
+        sources:
+          - recommendation:defaultBranch
+        reason: recommended for a repository without sufficient history
+      topology.branchPrefix:
+        value: feature
+        status: inference
+        sources:
+          - recommendation:namingConventions:feature/*
+        reason: recommended naming convention
+      mergeMethod:
+        value: squash
+        status: inference
+        sources:
+          - recommendation:mergeStrategy:squash-merge
+        reason: recommended merge strategy for a new repository
+
+tree_sitter_query: |
+  (method_declaration
+    (modifiers [(annotation (identifier) @anno) (marker_annotation (identifier) @anno)])
+    (#match? @anno "^(?:GetMapping|PostMapping|PutMapping|DeleteMapping|PatchMapping|RequestMapping|RabbitListener|KafkaListener|JmsListener|Scheduled|EventListener|TransactionalEventListener)$")
+    name: (identifier) @method-name) @target
+cognitive_profile:
+  purpose: 一个可运行的 Spring Boot 4 后端，以六边形架构（端口与适配器）加 DDD-lite 组织代码，交付基于 MySQL 持久化的 Todo 增删改查 REST API 与 Swagger UI 文档。
+  positioning: |-
+    面向后端工程师与架构师的示例基座：当前仅落地 Todo CRUD 以演示端口/适配器分层与 Flyway 迁移，尚未承载真实的宠物管理业务。它拥有 Todo 领域、REST 入口、MySQL 持久化和 OpenAPI 文档；不拥有宠物领域实体与流程、认证授权以及任何前端。
+  architecture_narrative: |-
+    单一可部署单元（构建模块 src）采用六边形分层：domain 层无框架依赖，application 层以 in/out 端口定义用例并由 TodoService 实现，adapter 层由 REST 控制器承接入站请求、由 JPA 适配器承接出站持久化。外部通过同步 HTTP 调用 /api/todos，数据经 Spring Data JPA 写入 MySQL，schema 由 Flyway 迁移维护。
+  architecture_style: monolith
+  frameworks:
+    - name: Spring Boot
+      version: 4.2.1
+      role: 应用框架与 starter 依赖版本统一管理
+      confidence: fact
+    - name: Spring Web MVC
+      version: unknown
+      role: REST 控制器与请求映射（spring-boot-starter-webmvc，版本由 parent 管理）
+      confidence: fact
+    - name: Spring Data JPA
+      version: unknown
+      role: 持久化与仓储抽象（spring-boot-starter-data-jpa）
+      confidence: fact
+    - name: Flyway
+      version: unknown
+      role: 数据库 schema 版本化迁移（flyway-mysql）
+      confidence: fact
+    - name: SpringDoc OpenAPI
+      version: 3.2.1
+      role: OpenAPI 文档与 Swagger UI 生成
+      confidence: fact
+    - name: Spring Boot Actuator
+      version: unknown
+      role: 健康检查与可观测端点（/actuator/health）
+      confidence: fact
+    - name: Spring Boot Docker Compose
+      version: unknown
+      role: 运行时自动启动 compose.yaml 中的 MySQL 容器
+      confidence: fact
+  dependencies:
+    summary:
+      - name: mysql
+        role: "存储中间件（MySQL 8.4，localhost:3306，库 pets_management_service）"
+      - name: jdk
+        role: "运行时 JDK >= 21（pom.xml 声明编译级别）"
+      - name: mvnw
+        role: 仓库自带 Maven Wrapper，构建与启动命令入口
+      - name: docker
+        role: 经 compose.yaml 启动 MySQL 容器
+  entry_patterns:
+    hints:
+      - type: api
+        pattern: "TodoController 通过 @GetMapping / @PostMapping / @PutMapping / @DeleteMapping 暴露 /api/todos 与 /api/todos/{id} 的 CRUD 接口"
+        bound_modules: [src]
+        confirmed_count: 5
+  cross_cutting:
+    - category: exception_handling
+      mechanism: "GlobalExceptionHandler 以 @RestControllerAdvice 与 @ExceptionHandler 统一将异常转换为 ProblemDetail 响应"
+      evidence: "src/main/java/com/fu/pets/common/web/GlobalExceptionHandler.java:14,17,25"
+    - category: transaction
+      mechanism: "TodoService 的写用例方法以 @Transactional 声明事务边界"
+      evidence: "src/main/java/com/fu/pets/todo/application/service/TodoService.java:23,29,36,42,52"
+    - category: observability
+      mechanism: 引入 Spring Boot Actuator 提供健康检查端点
+      evidence: spring-boot-starter-actuator 依赖，健康检查 URL /actuator/health
+  business_domains_detected:
+    - slug: todo
+      name_zh: 待办事项
+      description: 提供待办事项的创建、查询、更新与删除能力，是当前仓库唯一落地的业务领域，用于演示六边形分层。
+      core_entities: [Todo]
+      evidence: 包结构 com.fu.pets.todo、数据模型 todo 表（4 字段，主键 id）、TodoController 五个 CRUD 入口
+      confidence: fact
+  ci_cd_inference:
+    summary: "本地构建与测试命令齐备（./mvnw test、mvn checkstyle:check、./mvnw package），并具备 Dockerfile 与 compose.yaml 支撑容器化；但仓库未检测到任何 CI 流水线配置。"
+    pipeline_stages: [build, test, lint, package]
+    artifacts: [jar]
+    missing_stages: [CI 流水线（未发现 .github/workflows、.gitlab-ci.yml、Jenkinsfile），构建与测试缺少自动化门禁]
+    confidence: inference
+  branching_strategy:
+    model: unknown
+    summary: 仓库仅 3 次提交且无标签与合并记录，无法从证据确认实际协作模型；画像推荐的 github-flow（squash-merge、main 主干）仅为建议而非事实。
+    evidence: main 分支 3 次提交，无 tag/merge/CI 证据
+    confidence: unknown
+  guardrails:
+    - 不要在 domain 层引入任何框架依赖（Spring、JPA 注解等）——它是六边形架构的核心边界，框架污染会破坏端口与适配器隔离。
+    - "不要绕过 TodoService 直接修改 Todo 状态或持久层——写路径的用例语义与 @Transactional 事务边界由 TodoService 统一拥有。"
+    - 数据库 schema 变更必须通过 Flyway 迁移文件完成，不要直接手改 compose.yaml 中 MySQL 的表结构。
+    - 新增 HTTP 入口应放在 adapter/in 层并遵循 TodoController 的映射风格，避免在 application 或 domain 层出现 web 注解。
+    - 不要假设该服务已承载宠物管理业务——当前唯一落地领域是 Todo，宠物领域实体与流程尚未实现。
+  hotspots_and_risks:
+    - category: low-test-coverage
+      description: 测试文件与源码文件比为 0.17（2/12），且测试命令来自清单但未实际执行，回归保护薄弱。
+      evidence: test_files 2 / source_files 12，未执行过构建或测试
+    - category: missing-ci
+      description: 未检测到任何 CI 配置，构建、测试与镜像交付缺少自动化门禁，改动无法被持续验证。
+      evidence: delivery 扫描未发现 CI 配置文件
+    - category: unknown
+      description: 仓库名为 pets-management-service 但实现内容仅为 Todo 示例，真实宠物管理业务域、实体与规则尚未建立，按仓库名误判职责会导致需求落错位置。
+      evidence: README 自述 sample Todo CRUD，无 pet 领域包或实体
+  cognitive_gaps:
+    - category: unverified-runtime
+      description: "运行画像结论全部来自静态扫描，测试与构建命令未执行过，服务能否在 MySQL 就绪后正常启动并响应 /api/todos 尚未验证；下游应执行 ./mvnw test 与 ./mvnw spring-boot:run 并核对 /actuator/health。"
+    - category: ambiguous-boundary
+      description: 仓库名（pets-management-service）与实际实现（Todo CRUD 示例）不一致，真实的宠物管理业务边界、实体与流程缺失，需产品确认领域范围。
+    - category: missing-git-history
+      description: 仅 3 次提交、无标签与合并记录，无法确定实际协作分支模型与发布策略，需观察后续历史确认。
+  environment_summary:
+    environments: [local]
+    databases: [mysql]
+    services:
+      - name: pets-management-service
+        kind: service
+        port: 8080
+        repo: pets-management-service
+    notes: "服务端口 8080 与 MySQL（127.0.0.1:3306）来自 compose.yaml 与 src/main/resources/application.yml；启用 Spring Boot Docker Compose 后，应用在 Docker 可用时于启动阶段自动拉起 MySQL。"
+  profile_ai:
+    model: agent
+    generated_at: 2026-12-24T01:29:15.462Z

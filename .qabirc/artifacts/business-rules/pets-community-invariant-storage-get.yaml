@@ -1,0 +1,11 @@
+id: pets-community-invariant-storage-get
+repo: pets-community
+kind: business-rule
+rule_kind: invariant
+description: "前端应用从本地缓存读取带过期时间的条目，过期或损坏的条目被自动清除并视为未命中，返回空值"
+applies_to: [pets-community]
+derived_from: [storage-get]
+source: behavior
+generated_at: 2026-12-24T01:40:24.425Z
+items:
+  - text: "返回给调用方的业务值一定来自未过期的信封，已过期条目绝不会被返回"

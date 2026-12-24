@@ -1,0 +1,11 @@
+id: pets-management-service-constraint-auth-login
+repo: pets-management-service
+kind: business-rule
+rule_kind: constraint
+description: "用户在宠物社区前端提交账号密码后，后端校验凭证并返回访问令牌与刷新令牌，前端持久化令牌并进入已登录状态"
+applies_to: [pets-management-service]
+derived_from: [auth-login]
+source: behavior
+generated_at: 2026-12-24T01:38:35.342Z
+items:
+  - text: "登录凭证经统一 HTTP 封装以 POST /auth/login 提交；后端返回体 code 不为 0 视为登录失败，前端提示错误且不进入已登录状态"

@@ -1,0 +1,114 @@
+repo: pets-management-service
+generated_at: "2026-12-24T01:51:38.900Z"
+entry_count: 5
+entries:
+  - decorators:
+      - GetMapping
+    file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    httpMethod: GET
+    id: todo-controller-find-all
+    kind: entry
+    line: 31
+    method: findAll
+    path: /api/todos
+    repo: pets-management-service
+    sources:
+      - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+        line: 31
+        repo: pets-management-service
+    status: confirmed
+    summary: TodoController#findAll
+    symbol: TodoController#findAll
+    type: api
+    priority: medium
+    score: 85
+    behaviors:
+      - todo-controller-find-all
+  - decorators:
+      - GetMapping
+    file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    httpMethod: GET
+    id: todo-controller-find-by-id
+    kind: entry
+    line: 38
+    method: findById
+    path: /api/todos/{id}
+    repo: pets-management-service
+    sources:
+      - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+        line: 38
+        repo: pets-management-service
+    status: confirmed
+    summary: TodoController#findById
+    symbol: TodoController#findById
+    type: api
+    priority: medium
+    score: 85
+    behaviors:
+      - todo-controller-find-by-id
+  - decorators:
+      - PostMapping
+    file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    httpMethod: POST
+    id: todo-controller-create
+    kind: entry
+    line: 43
+    method: create
+    path: /api/todos
+    repo: pets-management-service
+    sources:
+      - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+        line: 43
+        repo: pets-management-service
+    status: confirmed
+    summary: TodoController#create
+    symbol: TodoController#create
+    type: api
+    priority: high
+    score: 245
+    behaviors:
+      - todo-controller-create
+  - decorators:
+      - PutMapping
+    file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    httpMethod: PUT
+    id: todo-controller-update
+    kind: entry
+    line: 50
+    method: update
+    path: /api/todos/{id}
+    repo: pets-management-service
+    sources:
+      - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+        line: 50
+        repo: pets-management-service
+    status: confirmed
+    summary: TodoController#update
+    symbol: TodoController#update
+    type: api
+    priority: high
+    score: 245
+    behaviors:
+      - todo-controller-update
+  - decorators:
+      - DeleteMapping
+    file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    httpMethod: DELETE
+    id: todo-controller-delete
+    kind: entry
+    line: 57
+    method: delete
+    path: /api/todos/{id}
+    repo: pets-management-service
+    sources:
+      - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+        line: 57
+        repo: pets-management-service
+    status: confirmed
+    summary: TodoController#delete
+    symbol: TodoController#delete
+    type: api
+    priority: high
+    score: 245
+    behaviors:
+      - todo-controller-delete

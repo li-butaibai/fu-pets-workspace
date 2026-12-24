@@ -1,0 +1,11 @@
+id: pets-management-service-authorization-todo-controller-find-all
+repo: pets-management-service
+kind: business-rule
+rule_kind: authorization
+description: "客户端调用方查询全部待办事项时，系统返回所有待办事项的标题、完成状态与创建时间等详情的列表"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-find-all]
+source: behavior
+generated_at: 2026-12-24T01:51:38.903Z
+items:
+  - text: "查询端点未实施认证与授权校验，任何能访问该端点的调用方都可读取全部待办事项"

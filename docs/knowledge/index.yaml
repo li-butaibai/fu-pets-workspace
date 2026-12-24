@@ -1,8 +1,826 @@
 schema_version: 2
-revision: 0
-generated_at: "2026-12-24T01:20:49.707Z"
-entries: []
-topics: []
-inbox_count: 0
+revision: 88
+generated_at: '2026-12-24T02:02:54.723Z'
+entries:
+  - id: document:pets-community:repo-profile:pets-community
+    kind: document
+    title: pets-community · 代码库画像
+    repo: pets-community
+    document_type: repo-profile
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:55:57.432Z'
+    curation_status: curated
+    checked_at: '2026-12-24T01:30:54.110Z'
+    primary_topic_id: topic:pets-community-platform-map
+    path: docs/knowledge/articles/document/pets-community/repo-profile/pets-community.md
+  - id: document:pets-management-service:cross-repo:cross-links
+    kind: document
+    title: 待办事项 · cross-links · 跨仓关系
+    repo: pets-management-service
+    document_type: cross-repo
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.476Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/cross-repo/cross-links.md
+  - id: document:pets-management-service:business-rule:pets-management-service-sla-item-update-item
+    kind: document
+    title: 待办事项 · 提交某一条目的更新内容 · 时效规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.468Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-sla-item-update-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-sla-auth-login
+    kind: document
+    title: 待办事项 · 提交账号密码 · 时效规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.460Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-sla-auth-login.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-update
+    kind: document
+    title: 待办事项 · 提交新的标题与完成状态 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.453Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-update.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-find-by-id
+    kind: document
+    title: 待办事项 · 查询已存在的待办事项 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.448Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-find-by-id.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-find-all
+    kind: document
+    title: 待办事项 · 查询全部待办事项 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.365Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-find-all.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-delete
+    kind: document
+    title: 待办事项 · 删除已存在的待办事项 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.359Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-delete.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-todo-controller-create
+    kind: document
+    title: 待办事项 · 提交待办事项标题 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.353Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-todo-controller-create.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-storage-get
+    kind: document
+    title: 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.346Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-storage-get.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-item-update-item
+    kind: document
+    title: 待办事项 · 提交某一条目的更新内容 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.340Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-update-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-item-get-items
+    kind: document
+    title: 待办事项 · 查询条目列表 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.333Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-get-items.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-item-delete-item
+    kind: document
+    title: 待办事项 · 删除指定条目 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.326Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-delete-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-item-create-item
+    kind: document
+    title: 待办事项 · 提交条目信息 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.320Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-item-create-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-auth-login
+    kind: document
+    title: 待办事项 · 提交账号密码 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.315Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-auth-login.md
+  - id: document:pets-management-service:business-rule:pets-management-service-risk-auth-fetch-profile
+    kind: document
+    title: 待办事项 · 获取用户画像 · 风险
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.310Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-risk-auth-fetch-profile.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-update
+    kind: document
+    title: 待办事项 · 提交新的标题与完成状态 · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.304Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-update.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-find-by-id
+    kind: document
+    title: 待办事项 · 查询已存在的待办事项 · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.298Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-find-by-id.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-find-all
+    kind: document
+    title: 待办事项 · 查询全部待办事项 · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.293Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-find-all.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-delete
+    kind: document
+    title: 待办事项 · 删除已存在的待办事项 · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.280Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-delete.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-todo-controller-create
+    kind: document
+    title: 待办事项 · 提交待办事项标题 · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.275Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-todo-controller-create.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-storage-get
+    kind: document
+    title: 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.269Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-storage-get.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-item-update-item
+    kind: document
+    title: 待办事项 · 提交某一条目的更新内容 · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.265Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-item-update-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-invariant-auth-login
+    kind: document
+    title: 待办事项 · 提交账号密码 · 业务不变量
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.260Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-invariant-auth-login.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-todo-controller-update
+    kind: document
+    title: 待办事项 · 提交新的标题与完成状态 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.255Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-todo-controller-update.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-todo-controller-delete
+    kind: document
+    title: 待办事项 · 删除已存在的待办事项 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.250Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-todo-controller-delete.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-storage-get
+    kind: document
+    title: 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.246Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-storage-get.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-update-item
+    kind: document
+    title: 待办事项 · 提交某一条目的更新内容 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.241Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-update-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-get-items
+    kind: document
+    title: 待办事项 · 查询条目列表 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.237Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-get-items.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-delete-item
+    kind: document
+    title: 待办事项 · 删除指定条目 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.233Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-delete-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-item-create-item
+    kind: document
+    title: 待办事项 · 提交条目信息 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.228Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-item-create-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-auth-login
+    kind: document
+    title: 待办事项 · 提交账号密码 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.224Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-auth-login.md
+  - id: document:pets-management-service:business-rule:pets-management-service-constraint-auth-fetch-profile
+    kind: document
+    title: 待办事项 · 获取用户画像 · 业务规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.219Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-constraint-auth-fetch-profile.md
+  - id: document:pets-management-service:business-rule:pets-management-service-compensation-storage-get
+    kind: document
+    title: 待办事项 · 前端应用从本地缓存读取带过期时间的条目，过期或… · 补偿规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.215Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-compensation-storage-get.md
+  - id: document:pets-management-service:business-rule:pets-management-service-compensation-item-update-item
+    kind: document
+    title: 待办事项 · 提交某一条目的更新内容 · 补偿规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.211Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-compensation-item-update-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-compensation-auth-login
+    kind: document
+    title: 待办事项 · 提交账号密码 · 补偿规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.207Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-compensation-auth-login.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-update
+    kind: document
+    title: 待办事项 · 提交新的标题与完成状态 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.204Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-update.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-find-by-id
+    kind: document
+    title: 待办事项 · 查询已存在的待办事项 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.201Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: >-
+      docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-find-by-id.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-find-all
+    kind: document
+    title: 待办事项 · 查询全部待办事项 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.197Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: >-
+      docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-find-all.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-todo-controller-delete
+    kind: document
+    title: 待办事项 · 删除已存在的待办事项 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.193Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-todo-controller-delete.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-update-item
+    kind: document
+    title: 待办事项 · 提交某一条目的更新内容 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.190Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-update-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-get-items
+    kind: document
+    title: 待办事项 · 查询条目列表 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.187Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-get-items.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-delete-item
+    kind: document
+    title: 待办事项 · 删除指定条目 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.184Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-delete-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-item-create-item
+    kind: document
+    title: 待办事项 · 提交条目信息 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.181Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-item-create-item.md
+  - id: document:pets-management-service:business-rule:pets-management-service-authorization-auth-login
+    kind: document
+    title: 待办事项 · 提交账号密码 · 权限规则
+    repo: pets-management-service
+    document_type: business-rule
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.179Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/business-rule/pets-management-service-authorization-auth-login.md
+  - id: document:pets-management-service:state-machine:pets-management-service
+    kind: document
+    title: 待办事项 · pets-management-service · 状态机
+    repo: pets-management-service
+    document_type: state-machine
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:31.168Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-management-service/state-machine/pets-management-service.md
+  - id: document:pets-management-service:repo-profile:pets-management-service
+    kind: document
+    title: pets-management-service · 代码库画像
+    repo: pets-management-service
+    document_type: repo-profile
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:52:30.433Z'
+    curation_status: curated
+    checked_at: '2026-12-24T01:38:34.704Z'
+    primary_topic_id: topic:pets-management-service-platform-map
+    path: docs/knowledge/articles/document/pets-management-service/repo-profile/pets-management-service.md
+  - id: entry:pets-management-service:todo-controller-update
+    kind: entry
+    title: 待办事项 · 提交新的标题与完成状态
+    repo: pets-management-service
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:51:38.918Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/entry/pets-management-service/todo-controller-update.md
+  - id: entry:pets-management-service:todo-controller-find-by-id
+    kind: entry
+    title: 待办事项 · 查询已存在的待办事项
+    repo: pets-management-service
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:51:38.915Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/entry/pets-management-service/todo-controller-find-by-id.md
+  - id: entry:pets-management-service:todo-controller-delete
+    kind: entry
+    title: 待办事项 · 删除已存在的待办事项
+    repo: pets-management-service
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:51:38.912Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/entry/pets-management-service/todo-controller-delete.md
+  - id: entry:pets-management-service:todo-controller-create
+    kind: entry
+    title: 待办事项 · 提交待办事项标题
+    repo: pets-management-service
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:51:38.910Z'
+    curation_status: curated
+    checked_at: '2026-12-24T01:44:59.408Z'
+    primary_topic_id: topic:todo
+    path: docs/knowledge/articles/entry/pets-management-service/todo-controller-create.md
+  - id: entry:pets-management-service:todo-controller-find-all
+    kind: entry
+    title: 待办事项 · 查询全部待办事项
+    repo: pets-management-service
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:51:38.906Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/entry/pets-management-service/todo-controller-find-all.md
+  - id: document:pets-community:state-machine:Item
+    kind: document
+    title: 条目管理 · 条目管理中的 Item 生命周期状态机 · 状态机
+    repo: pets-community
+    document_type: state-machine
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:46:42.954Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/document/pets-community/state-machine/Item.md
+  - id: entry:pets-community:storage-get
+    kind: entry
+    title: 认证与用户画像 · get
+    repo: pets-community
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:44:46.523Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/entry/pets-community/storage-get.md
+  - id: entry:pets-community:item-get-items
+    kind: entry
+    title: 条目管理 · 查询条目列表
+    repo: pets-community
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:44:46.521Z'
+    curation_status: pending
+    checked_at: null
+    primary_topic_id: null
+    path: docs/knowledge/articles/entry/pets-community/item-get-items.md
+  - id: entry:pets-community:item-delete-item
+    kind: entry
+    title: 条目管理 · 删除指定条目
+    repo: pets-community
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:44:46.519Z'
+    curation_status: curated
+    checked_at: '2026-12-24T02:02:54.714Z'
+    primary_topic_id: topic:item
+    path: docs/knowledge/articles/entry/pets-community/item-delete-item.md
+  - id: entry:pets-community:item-create-item
+    kind: entry
+    title: 条目管理 · 提交条目信息
+    repo: pets-community
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:44:46.518Z'
+    curation_status: curated
+    checked_at: '2026-12-24T02:01:19.818Z'
+    primary_topic_id: topic:item
+    path: docs/knowledge/articles/entry/pets-community/item-create-item.md
+  - id: entry:pets-community:auth-login
+    kind: entry
+    title: 认证与用户画像 · 提交账号密码
+    repo: pets-community
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:44:46.516Z'
+    curation_status: curated
+    checked_at: '2026-12-24T01:58:55.346Z'
+    primary_topic_id: topic:auth
+    path: docs/knowledge/articles/entry/pets-community/auth-login.md
+  - id: entry:pets-community:item-update-item
+    kind: entry
+    title: 条目管理 · 提交某一条目的更新内容
+    repo: pets-community
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:44:46.514Z'
+    curation_status: curated
+    checked_at: '2026-12-24T01:57:06.256Z'
+    primary_topic_id: topic:item
+    path: docs/knowledge/articles/entry/pets-community/item-update-item.md
+  - id: entry:pets-community:auth-fetch-profile
+    kind: entry
+    title: 认证与用户画像 · 获取用户画像
+    repo: pets-community
+    entry_type: api
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:44:46.512Z'
+    curation_status: curated
+    checked_at: '2026-12-24T01:47:23.979Z'
+    primary_topic_id: topic:auth
+    path: docs/knowledge/articles/entry/pets-community/auth-fetch-profile.md
+  - id: document:workspace:product-environments:overview
+    kind: document
+    title: fu-pets-workspace · 产品环境与访问信息
+    repo: workspace
+    document_type: product-environments
+    status: active
+    analysis_status: analyzed
+    analyzed_at: '2026-12-24T01:27:55.059Z'
+    curation_status: curated
+    checked_at: '2026-12-24T01:33:22.386Z'
+    primary_topic_id: topic:product-environments
+    path: docs/knowledge/articles/document/workspace/product-environments/overview.md
+topics:
+  - id: topic:auth
+    title: 认证与用户画像
+    root: business
+    parent_id: null
+    maturity: forming
+    confidence: low
+    origin: curator
+    pinned: false
+    draft: false
+    article_count: 2
+    subtree_article_count: 2
+    updated_at: '2026-12-24T01:47:23.979Z'
+    status: active
+    merged_into: null
+  - id: topic:item
+    title: 条目管理
+    root: business
+    parent_id: null
+    maturity: forming
+    confidence: low
+    origin: curator
+    pinned: false
+    draft: false
+    article_count: 3
+    subtree_article_count: 3
+    updated_at: '2026-12-24T01:57:06.256Z'
+    status: active
+    merged_into: null
+  - id: topic:pets-community-platform-map
+    title: pets-community · 平台地图
+    root: technical
+    parent_id: null
+    maturity: forming
+    confidence: low
+    origin: curator
+    pinned: false
+    draft: false
+    article_count: 1
+    subtree_article_count: 1
+    updated_at: '2026-12-24T01:30:54.110Z'
+    status: active
+    merged_into: null
+  - id: topic:pets-management-service-platform-map
+    title: pets-management-service · 平台地图
+    root: technical
+    parent_id: null
+    maturity: forming
+    confidence: low
+    origin: curator
+    pinned: false
+    draft: false
+    article_count: 1
+    subtree_article_count: 1
+    updated_at: '2026-12-24T01:38:34.705Z'
+    status: active
+    merged_into: null
+  - id: topic:product-environments
+    title: 产品环境与访问信息
+    root: technical
+    parent_id: null
+    maturity: forming
+    confidence: low
+    origin: curator
+    pinned: false
+    draft: false
+    article_count: 1
+    subtree_article_count: 1
+    updated_at: '2026-12-24T01:33:22.386Z'
+    status: active
+    merged_into: null
+  - id: topic:todo
+    title: 待办事项
+    root: business
+    parent_id: null
+    maturity: forming
+    confidence: low
+    origin: curator
+    pinned: false
+    draft: false
+    article_count: 1
+    subtree_article_count: 1
+    updated_at: '2026-12-24T01:44:59.408Z'
+    status: active
+    merged_into: null
+inbox_count: 52
 archived_count: 0
 warnings: []

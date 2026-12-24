@@ -1,0 +1,15 @@
+schema_version: 1
+kind: data-model
+repo: pets-community
+generated_at: '2026-12-24T01:27:54.119Z'
+source_fingerprint: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+coverage:
+  status: no_model
+  files_scanned: 48
+  files_with_evidence: 0
+  dialects: []
+entities: []
+relationships: []
+unknowns:
+  - kind: no_model_sources
+    message: 当前扫描未发现 DDL、migration、ORM 模型、Mapper XML 或 SQLAlchemy 模型声明。

@@ -1,0 +1,18 @@
+id: pets-management-service-risk-item-create-item
+repo: pets-management-service
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 成员提交条目信息后，前端调用条目创建接口，成功后返回新建的条目"
+applies_to: [pets-management-service]
+derived_from: [item-create-item]
+source: behavior
+generated_at: 2026-12-24T01:38:35.343Z
+risks:
+  - risk_id: item-create-item-risk-1
+    severity: medium
+    text: "[medium] 前端与后端对 ItemPayload 与 Item 的接口契约未在仓库中声明，字段不一致会导致创建失败或数据缺失 → Mitigation: 对照 pets-management-service 后端入口核对请求与响应字段，并补充契约定义"
+    mitigation: "对照 pets-management-service 后端入口核对请求与响应字段，并补充契约定义"
+  - risk_id: item-create-item-risk-2
+    severity: low
+    text: "[low] 条目创建的业务校验、持久化与最终结果都在后端，前端仅凭本入口无法确认条目是否真正落库 → Mitigation: 以接口返回结果与后续列表查询为准，避免把已返回 Item 当作已持久化的唯一依据"
+    mitigation: "以接口返回结果与后续列表查询为准，避免把已返回 Item 当作已持久化的唯一依据"

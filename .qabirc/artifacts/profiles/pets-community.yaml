@@ -1,0 +1,613 @@
+schema_version: 2
+repo: pets-community
+generated_at: "2026-12-24T01:27:49.029Z"
+language: typescript
+entry_candidates_count: 0
+test_commands:
+  - "npm run test:unit"
+  - "npm run test:e2e"
+  - "npm run test:coverage"
+  - npm run lint
+  - npm run typecheck
+manifest_files:
+  - package.json
+profile_revision:
+  schema_version: 1
+  generated_at: "2026-12-24T01:27:49.029Z"
+  source_fingerprint: sha256:2a14c58a6793eeb1a8f64e777befe72e2eb8a87e65a89d7c60a73a925c920eac
+  runtime_fingerprint: sha256:9a970c14781fe65cb6ac221f35b2085ee59a06cb7b5cfa3996bc193b424bc6da
+  semantic_fingerprint: sha256:68166dfd7cfaac09b733976345b67474946f6db8e64cc8e640930bed87124496
+  semantic_profile_fingerprint: sha256:0deb55da5153aba44cb83b5454ed44fc32103f5b9527bf9620c1a3d0b99fcb92
+  semantic_profile_generated_at: "2026-12-24T01:30:51.207Z"
+  semantic_stale: true
+runtime:
+  schema_version: 1
+  generated_by: repo.profile.static
+  provided_by: generated
+  confidence: fact
+  toolchain:
+    required:
+      - id: node
+        kind: runtime
+        reason: "package.json 存在"
+        confidence: inference
+        sources:
+          - package.json
+      - id: npm
+        kind: package_manager
+        reason: "由 package-lock.json 判定"
+        confidence: fact
+        sources:
+          - package-lock.json
+    optional: []
+  prepare:
+    - id: deps
+      kind: deps
+      command: "npm install"
+      timeout_ms: 900000
+      confidence: fact
+      sources:
+        - package-lock.json
+  build:
+    - id: build
+      kind: build
+      command: "npm run build"
+      timeout_ms: 900000
+      confidence: fact
+      sources:
+        - package.json:scripts.build
+  test:
+    - id: unit-test-unit
+      kind: unit
+      command: "npm run test:unit"
+      timeout_ms: 600000
+      confidence: fact
+      sources:
+        - package.json:scripts.test:unit
+    - id: e2e-test-e2e
+      kind: e2e
+      command: "npm run test:e2e"
+      timeout_ms: 900000
+      confidence: fact
+      sources:
+        - package.json:scripts.test:e2e
+    - id: coverage-test-coverage
+      kind: coverage
+      command: "npm run test:coverage"
+      timeout_ms: 600000
+      confidence: fact
+      sources:
+        - package.json:scripts.test:coverage
+    - id: lint-lint
+      kind: lint
+      command: "npm run lint"
+      timeout_ms: 600000
+      confidence: fact
+      sources:
+        - package.json:scripts.lint
+    - id: typecheck-typecheck
+      kind: typecheck
+      command: "npm run typecheck"
+      timeout_ms: 600000
+      confidence: fact
+      sources:
+        - package.json:scripts.typecheck
+  start:
+    - id: app
+      kind: run
+      command: "npm run dev"
+      timeout_ms: 300000
+      confidence: fact
+      sources:
+        - package.json:scripts.dev
+  stop:
+    kind: pgid
+    confidence: fact
+  middleware: []
+  config_sources: []
+  data_entrypoints: []
+tree_sitter:
+  backend: native
+  files_parsed: 48
+  files_partial: 0
+  files_unsupported: 0
+  files_oversized: 0
+symbols:
+  total: 122
+  by_kind:
+    class: 2
+    interface: 19
+    method: 15
+    function: 74
+    module: 12
+modules:
+  - docker
+  - docs
+  - e2e
+  - public
+  - src
+  - types
+dependencies:
+  detected:
+    - name: "@"
+      files: 14
+      kind: library
+    - name: vue
+      files: 12
+      kind: framework
+    - name: pinia
+      files: 7
+      kind: library
+    - name: vue-router
+      files: 5
+      kind: framework
+    - name: vitest
+      files: 4
+      kind: library
+    - name: axios
+      files: 4
+      kind: library
+    - name: "@playwright"
+      files: 2
+      kind: library
+    - name: element-plus
+      files: 2
+      kind: library
+    - name: msw
+      files: 2
+      kind: library
+    - name: vitepress
+      files: 1
+      kind: library
+    - name: "@eslint"
+      files: 1
+      kind: library
+    - name: typescript-eslint
+      files: 1
+      kind: library
+    - name: eslint-plugin-vue
+      files: 1
+      kind: library
+    - name: eslint-config-prettier
+      files: 1
+      kind: library
+    - name: globals
+      files: 1
+      kind: library
+    - name: "@vue"
+      files: 1
+      kind: library
+    - name: zod
+      files: 1
+      kind: library
+    - name: vite
+      files: 1
+      kind: library
+    - name: "@vitejs"
+      files: 1
+      kind: library
+    - name: unplugin-vue-components
+      files: 1
+      kind: library
+content_insights:
+  readme:
+    path: README.md
+    word_count: 403
+    char_count: 3098
+    sections:
+      - "# Pets Community"
+      - "## 技术栈"
+      - "## 环境要求"
+      - "## 快速开始"
+      - "## 脚本"
+      - "## 环境变量"
+      - "## 目录结构"
+      - "## 提交规范"
+      - "## Docker 部署"
+    excerpt: |
+      # Pets Community
+      
+      基于 **Vue 3 + TypeScript + Vite** 的前端工程模板，内置路由权限、Pinia、Axios 封装、MSW Mock、质量门禁、测试与容器化部署。
+      
+      ## 技术栈
+      
+      | 分类   | 选型                                                        |
+      | ------ | ----------------------------------------------------------- |
+      | 框架   | Vue 3 (`<script setup lang="ts">`) + TypeScript (strict)    |
+      | 构建   | Vite                                                        |
+      | 状态   | Pinia                                                       |
+      | 路由   | Vue Router（前端静态权限 + keep-alive）                     |
+      | UI     | Element Plus（按需组件 + 全量样式）                         |
+      | CSS    | Tailwind CSS + SCSS                                         |
+      | HTTP   | Axios（重试 / 取消 / 401 刷新）                             |
+      | Mock   | MSW                                                         |
+      | 校验   | Zod + VeeValidate                                           |
+      | 测试   | Vitest + @vue/test-utils + Playwright                       |
+      | 文档   | VitePress                                                   |
+      
+      ## 环境要求
+      
+      - Node.js >= 20.19（推荐 22 LTS）
+      - npm >= 10
+      
+      ## 快速开始
+      
+      ```bash
+      npm install
+      npx msw init public/ --save   # 首次需要：生成 MSW Service Worker
+      npm run dev
+      ```
+      
+      默认启动地址 http://localhost:5173 ，演示账号 `admin / 123456`。
+      
+      ## 脚本
+      
+      | 命令                     | 说明                        |
+      | ------------------------ | --------------------------- |
+      | `npm run dev`            | 启动开发服务器              |
+  changelog: null
+  top_abstractions:
+    - name: clearStoredActiveClientIds
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 270
+      member_count: 26
+    - name: InternalAxiosRequestConfig
+      kind: interface
+      file: src/utils/http/index.ts
+      line: 16
+      member_count: 26
+    - name: readStoredActiveClientIds
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 233
+      member_count: 25
+    - name: cancelAllPendingRequests
+      kind: function
+      file: src/utils/http/cancel.ts
+      line: 28
+      member_count: 24
+    - name: resolveNavigationClient
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 419
+      member_count: 23
+    - name: restoreActiveClientIds
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 211
+      member_count: 22
+    - name: storeActiveClientIds
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 250
+      member_count: 20
+    - name: writeActiveClientIds
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 256
+      member_count: 20
+    - name: setupErrorMonitoring
+      kind: function
+      file: src/plugins/monitor.ts
+      line: 24
+      member_count: 20
+    - name: UnauthorizedHandler
+      kind: module
+      file: src/utils/http/refresh.ts
+      line: 2
+      member_count: 19
+    - name: refreshAccessToken
+      kind: function
+      file: src/stores/auth.ts
+      line: 28
+      member_count: 18
+    - name: AxiosRequestConfig
+      kind: interface
+      file: src/utils/http/index.ts
+      line: 11
+      member_count: 18
+    - name: resolveMainClient
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 379
+      member_count: 17
+    - name: setupRouterGuards
+      kind: function
+      file: src/router/guards.ts
+      line: 8
+      member_count: 17
+    - name: serializeRequest
+      kind: function
+      file: public/mockServiceWorker.js
+      line: 678
+      member_count: 16
+    - name: removeCachedView
+      kind: function
+      file: src/stores/tabsView.ts
+      line: 13
+      member_count: 16
+    - name: fetchUserProfile
+      kind: function
+      file: src/stores/user.ts
+      line: 12
+      member_count: 16
+    - name: isRefreshRequest
+      kind: function
+      file: src/utils/http/index.ts
+      line: 81
+      member_count: 16
+    - name: isRetryableError
+      kind: function
+      file: src/utils/http/retry.ts
+      line: 5
+      member_count: 16
+    - name: sleepWithBackoff
+      kind: function
+      file: src/utils/http/retry.ts
+      line: 22
+      member_count: 16
+  architectural_layers:
+    controllers: 4
+    services: 0
+    repositories: 0
+    entities: 0
+    configs: 4
+    utilities: 8
+    tests: 4
+    docs: 0
+    other: 28
+  test_coverage:
+    test_files: 4
+    source_files: 44
+    ratio: 0.09
+  documentation:
+    markdown_files: 4
+    file_list:
+      - CONTRIBUTING.md
+      - README.md
+      - docs/components/base-table.md
+      - docs/index.md
+  git_info:
+    head_commit: 13853f6c6522c83c647261a3244d5f66a2a398ef
+    head_date: "2026-12-24T01:27:47.788Z"
+    branch: main
+    shallow: false
+  key_concepts:
+  - vue
+  - eslint
+  - login
+  - item
+  - meta
+  - axios
+  - config
+  - payload
+  - result
+  - request
+  - storage
+  - page
+  - user
+  - profile
+  - use
+  - table
+  - options
+  - record
+  - body
+  - monitor
+  - context
+  - route
+  - feedback
+  - service
+  - internal
+  - http
+  - error
+  - envelope
+  - ttl
+  - env
+branching:
+  default_branch: main
+  has_history: false
+  policy_draft:
+    preset: github-flow
+    confidence: inference
+    requires_confirmation: true
+    generated_from: recommendation
+    policy:
+      version: 1
+      preset: github-flow
+      topology:
+        integrationBranch: main
+        branchPrefix: feature
+      mergeMethod: squash
+    unknowns: []
+    fields:
+      topology.integrationBranch:
+        value: main
+        status: inference
+        sources:
+          - recommendation:defaultBranch
+        reason: recommended for a repository without sufficient history
+      topology.branchPrefix:
+        value: feature
+        status: inference
+        sources:
+          - recommendation:namingConventions:feature/*
+        reason: recommended naming convention
+      mergeMethod:
+        value: squash
+        status: inference
+        sources:
+          - recommendation:mergeStrategy:squash-merge
+        reason: recommended merge strategy for a new repository
+
+tree_sitter_query: |
+  (function_declaration name: (identifier) @method-name) @target
+  (method_definition name: (property_identifier) @method-name) @target
+  (call_expression
+    function: (member_expression
+      object: (identifier) @router
+      property: (property_identifier) @method-name)
+    arguments: (arguments . (string) @path)
+    (#match? @method-name "^(get|post|put|patch|delete|options|head|all|use)$")
+    (#match? @router "^(router|app|server|api|[a-z][a-zA-Z0-9]*(Router|Controller|App|Server|Api))$")) @target
+cognitive_profile:
+  purpose: "这是一个基于 Vue 3 + TypeScript + Vite 的宠物社区前端工程模板，提供登录、用户画像、条目增删改查等界面与完整工程化质量门禁，交付可运行的前端单页应用（默认 http://localhost:5173）。"
+  positioning: |-
+    面向前端工程师与 AI coding agent 的工程起点：它拥有前端展示层、路由权限、状态管理、HTTP 客户端封装与 MSW Mock，并提供测试、Lint、类型检查与 Docker 容器化交付。它不拥有服务端业务逻辑、数据持久化与数据库，后端由 pets-management-service（8080）提供，前端仅通过 VITE_API_BASE_URL 调用其 API。
+  architecture_narrative: |-
+    单页应用：视图层（src/views 与 src/components）依赖 Vue Router 路由与权限守卫、Pinia 全局状态，经 src/api 客户端函数与 src/utils/http 的 Axios 封装（重试、取消、401 刷新）访问后端，开发与测试阶段可由 MSW 在浏览器侧拦截 Mock。依赖方向为视图、路由与状态、store、api 客户端、axios 与 Mock，与后端通过 HTTP 异步通信，无服务端渲染或消息队列。
+  architecture_style: monolith
+  frameworks:
+    - name: Vue
+      version: ^3.5.48
+      role: 前端框架，script setup + TypeScript 组件
+      confidence: fact
+    - name: Vite
+      version: ^8.4.5
+      role: 构建工具与开发服务器
+      confidence: fact
+    - name: TypeScript
+      version: ^6.0.3
+      role: 类型系统与静态检查
+      confidence: fact
+    - name: Pinia
+      version: ^4.1.1
+      role: 全局状态管理
+      confidence: fact
+    - name: Vue Router
+      version: ^5.7.6
+      role: 前端路由与权限守卫
+      confidence: fact
+    - name: Element Plus
+      version: ^2.14.10
+      role: UI 组件库
+      confidence: fact
+    - name: Axios
+      version: ^1.23.0
+      role: HTTP 客户端
+      confidence: fact
+    - name: MSW
+      version: ^3.0.13
+      role: 浏览器侧接口 Mock
+      confidence: fact
+    - name: Zod
+      version: ^3.25.76
+      role: schema 校验
+      confidence: fact
+    - name: VeeValidate
+      version: ^4.15.1
+      role: 表单校验
+      confidence: fact
+    - name: Vitest
+      version: ^5.1.2
+      role: 单元测试
+      confidence: fact
+    - name: "@playwright/test"
+      version: ^1.66.1
+      role: E2E 测试
+      confidence: fact
+    - name: VitePress
+      version: ^1.6.4
+      role: 文档站点
+      confidence: fact
+    - name: Tailwind CSS
+      version: ^4.3.5
+      role: 原子化 CSS 与 SCSS 样式
+      confidence: fact
+  dependencies:
+    summary:
+      - name: node
+        role: 运行时工具链，要求 Node.js 20.19 及以上
+      - name: npm
+        role: 包管理器，要求 10 及以上
+      - name: docker
+        role: 容器化交付，仓库含 Dockerfile
+      - name: pets-management-service
+        role: 后端 HTTP API 依赖，经 VITE_API_BASE_URL 调用
+  entry_patterns:
+    hints:
+      - type: api
+        pattern: src/api 下模块级导出的 HTTP 客户端函数（auth 的 login/fetchProfile，item 的 getItems/createItem/updateItem/deleteItem）及 src/utils/storage.ts 的本地存储封装 get
+        bound_modules: [src]
+        confirmed_count: 7
+  cross_cutting:
+    - category: authorization
+      mechanism: Vue Router 前端静态权限与路由守卫，未登录访问受保护页会被拦截
+      evidence: src/router/guards.ts (setupRouterGuards)
+    - category: auth
+      mechanism: 登录令牌管理，401 时自动刷新 access token
+      evidence: src/stores/auth.ts (refreshAccessToken), src/utils/http/refresh.ts (UnauthorizedHandler)
+    - category: exception_handling
+      mechanism: Axios 请求重试、取消与 401 刷新统一封装
+      evidence: src/utils/http/index.ts, src/utils/http/cancel.ts, src/utils/http/retry.ts
+    - category: validation
+      mechanism: Zod schema 与 VeeValidate 表单校验
+      evidence: "依赖 @vee-validate/zod 与 vee-validate"
+    - category: observability
+      mechanism: 前端错误监控插件
+      evidence: src/plugins/monitor.ts (setupErrorMonitoring)
+  business_domains_detected:
+    - slug: auth
+      name_zh: 认证与用户画像
+      description: 提供登录、令牌刷新与当前用户画像获取的前端能力。
+      core_entities: [User, Profile]
+      evidence: src/api/auth.ts (login, fetchProfile), src/stores/auth.ts, src/stores/user.ts, src/views/auth/LoginView.vue
+      confidence: inference
+    - slug: item
+      name_zh: 条目管理
+      description: 提供条目列表与增删改查的前端界面与 API 客户端调用。
+      core_entities: [Item]
+      evidence: src/api/item.ts (getItems/createItem/updateItem/deleteItem), src/views/items/ItemsView.vue, src/components/common/BaseTable.vue
+      confidence: inference
+  ci_cd_inference:
+    summary: "仓库具备完整的本地质量门禁（typecheck、lint、stylelint、test:unit、test:e2e）与 Dockerfile 容器化，但未检测到任何 CI 流水线配置，质量门禁与镜像构建未自动化。"
+    pipeline_stages: [build, typecheck, lint, unit-test, e2e-test, docker-image]
+    artifacts: [static-dist, docker-image]
+    missing_stages: [ci-pipeline, automated-deploy]
+    confidence: inference
+  branching_strategy:
+    model: unknown
+    summary: 仅观察到默认分支 main 与 2 次提交，无 tag、合并或 CI 证据，无法可靠推断协作模型；画像推荐的 github-flow 属推断建议而非事实。
+    evidence: 默认分支 main；提交 2 次（2026-12-24）；无 tag/合并记录；无 CI 配置
+    confidence: unknown
+  guardrails:
+    - 不要手改 public/mockServiceWorker.js，它是 MSW 生成的产物；Mock 行为改在 src/mocks/handlers.ts，避免生成文件被覆盖时丢失改动。
+    - 前端 HTTP 调用统一走 src/api 导出的函数与 src/utils/http 的 Axios 封装，不要绕过封装直接实例化 axios 调用后端，否则丢失重试、取消与 401 刷新语义。
+    - 受保护页面的鉴权由 src/router/guards.ts 统一处理，不要在各组件内自行判断登录态，避免权限逻辑分散。
+    - 后端地址必须通过 VITE_API_BASE_URL 环境变量注入（.env 系列文件），不要硬编码 URL，避免环境切换出错。
+    - 本仓库只拥有前端展示与交互，不拥有服务端业务规则与数据持久化；涉及后端规则或数据库的改动应归属 pets-management-service。
+  hotspots_and_risks:
+    - category: low-test-coverage
+      description: "测试文件仅 4 个、源文件 44 个（覆盖率 9%），且 test:unit 与 test:e2e 从未执行，HTTP 封装与路由守卫等核心逻辑缺乏回归保障。"
+      evidence: test files 4/44, ratio 0.09
+    - category: missing-ci
+      description: 未检测到任何 CI 配置（无 .github/workflows、.gitlab-ci.yml、Jenkinsfile），typecheck、lint 与测试只能本地执行，无法在合并前强制质量门禁。
+      evidence: "delivery signal: CI config none detected"
+    - category: security
+      description: README 快速开始中写死演示账号 admin / 123456，若模板直接上线而未替换默认凭证，存在默认口令风险。
+      evidence: README 快速开始：演示账号 admin / 123456
+    - category: churn
+      description: public/mockServiceWorker.js 为生成产物却出现在提交热点，手改会导致与 MSW 配置漂移。
+      evidence: "hotspots: public/mockServiceWorker.js x1"
+  cognitive_gaps:
+    - category: missing-contract
+      description: 前端调用的后端 API 契约未在仓库声明（无 openapi、proto、graphql），实际接口路径与请求响应字段需对照 pets-management-service 后端入口核对。
+    - category: missing-git-history
+      description: 提交历史仅 2 次且无 tag、合并记录，无法确认真实的分支协作与发布模型，需从团队流程或后续 CI 证据确认。
+    - category: unverified-runtime
+      description: "单元与 E2E 测试从未执行，9% 覆盖率与可运行性均为扫描推断，需实际运行 npm run test:unit 与 test:e2e 验证。"
+    - category: ambiguous-boundary
+      description: item 领域仅有 CRUD 入口与视图证据，无法确认其是否对应宠物相关实体及业务规则，业务语义尚未建立。
+  environment_summary:
+    environments: [local, dev, test, stage, prod]
+    config_centers: [env-file (.env), env-file (.env.development), env-file (.env.test), env-file (.env.staging), env-file (.env.production)]
+    services:
+      - name: pets-community
+        kind: frontend
+        port: 5173
+        repo: pets-community
+    topology: ["pets-community -> 127.0.0.1 (http, external)"]
+    notes: 后端 API 基址由 VITE_API_BASE_URL 按环境注入，通过 .env 系列文件切换；本地开发可指向本地后端或由 MSW Mock 提供接口。
+  profile_ai:
+    model: agent
+    generated_at: 2026-12-24T01:30:51.207Z

@@ -1,0 +1,74 @@
+id: storage-get
+repo: pets-community
+kind: behavior
+summary: 前端应用从本地缓存读取带过期时间的条目，过期或损坏的条目被自动清除并视为未命中，返回空值
+description: 当前端应用需要读取持久化到本地的数据时，本地缓存模块按规范化后的 key 取出原始值：若条目不存在则直接返回空；若存在，则解析带过期时间的信封并校验其时效。未过期时返回信封内的业务值；已过期或数据无法解析时，模块清除该条目并返回空。该能力保证调用方（如登录态判断、用户偏好读取）始终拿到未过期且可用的本地数据。
+actor: 平台前端应用（本地缓存读取模块）
+business_scenario: 应用需要读取此前持久化的本地数据（如登录令牌、用户偏好）时使用；条目过期或数据损坏时自动清理并返回空，保证调用方只拿到有效数据。
+preconditions:
+  - 底层本地存储（localStorage）可用，且目标 key 已由写入方以信封结构持久化
+  - 传入的 key 可经规范化得到实际的底层存储 key
+postconditions:
+  - 返回未过期信封内的业务值，或返回空值表示未命中、已过期或数据损坏
+  - 已过期或损坏的条目被从底层存储移除
+business_rules:
+  - "constraint: 读取值必须为以 expiresAt 标注时效的信封结构，expiresAt 为空表示该条目永不过期"
+  - "invariant: 返回给调用方的业务值一定来自未过期的信封，已过期条目绝不会被返回"
+  - "compensation: 条目已过期或数据无法解析时，从本地存储移除该条目并返回空，保持缓存自清洁"
+workflow:
+  - step: 1
+    action: 读取本地缓存条目
+    detail: 以规范化后的 key 从底层本地存储取出原始值；若该 key 不存在，直接视为未命中并返回空
+  - step: 2
+    action: 解析并校验条目时效
+    detail: 将原始值解析为带过期时间的信封，检查其过期时间；若已过期或解析失败，则清除该条目并返回空
+  - step: 3
+    action: 返回有效业务值
+    detail: 对未过期条目返回信封内的业务值，供调用方继续后续业务（如判断登录态、读取用户偏好）
+risks:
+  - severity: low
+    description: 数据解析失败与过期共用同一条清除并返回空的路径，调用方无法区分未命中、已过期与数据损坏，本地数据可能被静默清除
+    mitigation: 对解析失败与过期分别记录或上报，仅确认损坏时才执行清除，避免误删业务数据
+confidence:
+  level: high
+  kind: fact
+  evidence_type: derived_from_behavior
+derived_from:
+  - storage-get
+inputs:
+  - name: key
+    type: string
+    description: 缓存条目的业务 key，读取时经 buildKey 规范化为底层存储 key
+outputs:
+  - type: "T | null"
+    description: 未过期信封内的业务值；未命中、已过期或解析失败时返回 null
+error_handling:
+  exceptions:
+    - 底层存储无对应条目（getItem 返回 null）时返回 null，不做清除
+    - 信封解析失败（JSON.parse 抛错）时移除该条目并返回 null
+    - 信封过期时间非空且早于当前时间时移除该条目并返回 null
+  rollback: 无回滚语义；失败与过期路径统一清除条目并返回空值
+writes:
+  - table: 本地存储条目（以 buildKey(key) 定位）
+    operation: remove
+    description: 条目过期或解析失败时从底层存储移除对应 key
+calls:
+  - target: "TtlStorage#buildKey"
+    target_repo: pets-community
+    type: function
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-community
+      path: src/utils/storage.ts
+      line: 14
+      symbol: buildKey
+sources:
+  - file: src/utils/storage.ts
+    line: 30
+    repo: pets-community
+domain_signals:
+  - slug: auth
+    confidence: inference
+    reason: 支撑登录令牌等本地缓存值（TOKEN_KEY/REFRESH_TOKEN_KEY）的读取，为认证状态判断（accessToken 非空）提供数据
+generated_at: "2026-12-24T01:37:54.913Z"

@@ -1,0 +1,11 @@
+id: pets-community-authorization-item-delete-item
+repo: pets-community
+kind: business-rule
+rule_kind: authorization
+description: "已登录用户删除指定条目，目标条目从条目列表中移除"
+applies_to: [pets-community]
+derived_from: [item-delete-item]
+source: behavior
+generated_at: 2026-12-24T01:40:24.424Z
+items:
+  - text: "条目删除的界面入口位于受保护页面，未登录用户会被前端路由守卫拦截，无法进入删除操作"

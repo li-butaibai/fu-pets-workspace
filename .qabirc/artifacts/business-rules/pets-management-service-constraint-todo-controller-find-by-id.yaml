@@ -1,0 +1,9 @@
+id: pets-management-service-constraint-todo-controller-find-by-id
+repo: pets-management-service
+kind: business-rule
+rule_kind: constraint
+description: "todo-controller-find-by-id 参数校验"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-find-by-id]
+source: annotation
+generated_at: 2026-12-24T01:38:35.347Z

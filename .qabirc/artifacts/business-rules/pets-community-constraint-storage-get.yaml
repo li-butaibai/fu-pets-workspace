@@ -1,0 +1,11 @@
+id: pets-community-constraint-storage-get
+repo: pets-community
+kind: business-rule
+rule_kind: constraint
+description: "前端应用从本地缓存读取带过期时间的条目，过期或损坏的条目被自动清除并视为未命中，返回空值"
+applies_to: [pets-community]
+derived_from: [storage-get]
+source: behavior
+generated_at: 2026-12-24T01:40:24.425Z
+items:
+  - text: "读取值必须为以 expiresAt 标注时效的信封结构，expiresAt 为空表示该条目永不过期"

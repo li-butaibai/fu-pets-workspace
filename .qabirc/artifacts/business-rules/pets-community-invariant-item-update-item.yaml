@@ -1,0 +1,11 @@
+id: pets-community-invariant-item-update-item
+repo: pets-community
+kind: business-rule
+rule_kind: invariant
+description: "已登录用户提交某一条目的更新内容后，该条目的存储内容被整体替换，并返回更新后的条目"
+applies_to: [pets-community]
+derived_from: [item-update-item]
+source: behavior
+generated_at: 2026-12-24T01:44:46.508Z
+items:
+  - text: "仅当后端返回统一响应码 code 为 0 时更新才视为成功，否则抛出业务错误并提示用户，不返回更新后的条目"

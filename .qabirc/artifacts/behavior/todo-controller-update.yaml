@@ -1,0 +1,141 @@
+id: todo-controller-update
+repo: pets-management-service
+kind: behavior
+summary: 调用方按唯一标识提交新的标题与完成状态，更新一条已存在的待办事项，成功后返回更新后的待办事项
+description: 调用方通过待办事项的唯一标识发起更新请求，提交新的标题与完成状态。系统先按标识确认待办事项存在：若不存在，更新被拒绝并返回资源不存在（404）错误；若存在，系统在单个事务内将该待办事项的标题与完成状态替换为请求中的新值并持久化，成功后返回更新后的待办事项。该能力是待办事项增删改查能力中的更新操作，用于修改待办事项的内容或完成状态。
+actor: 客户端调用方（系统使用者）
+business_scenario: 用户需要修改一条待办事项的标题或完成状态（如将任务标记为完成或更正内容）时，通过更新接口按唯一标识提交新值
+preconditions:
+  - 目标待办事项已存在，且调用方持有其唯一标识
+postconditions:
+  - 指定唯一标识对应待办事项的标题与完成状态已更新为请求中的新值并持久化
+  - 成功响应返回更新后的待办事项（包含唯一标识、标题、完成状态与创建时间）
+business_rules:
+  - "constraint: 更新目标必须先存在——按标识查找不到待办事项时，更新被拒绝并返回 404 资源不存在，不会新建记录"
+  - "constraint: 标题为必填项且长度不超过 200 字符——不满足时请求被拒绝并返回 400，待办事项保持不变"
+  - "constraint: 完成状态字段缺省（未传）时按「未完成」处理——仅更新标题而不显式传 completed 会把该待办事项标记为未完成"
+  - "invariant: 更新采用整体替换语义，标题与完成状态均被设置为请求中的新值，其余属性（唯一标识、创建时间）保持不变"
+  - "invariant: 查找、更新与保存在单个事务边界内完成，保证不会出现半更新状态"
+  - "authorization: 更新端点未实施认证与授权校验，任何能访问该端点的调用方都可以修改任意待办事项"
+state_transition:
+  from_state: 已存在（原标题、原完成状态）
+  to_state: 已更新（新标题、新完成状态）
+  entity: Todo
+workflow:
+  - step: 1
+    action: 指定更新目标
+    detail: 调用方通过唯一标识指定要更新的待办事项，并在请求体中提交新的标题与完成状态
+  - step: 2
+    action: 校验输入
+    detail: 系统校验标题非空且不超过 200 字符；不满足则拒绝请求并返回 400
+  - step: 3
+    action: 确认目标存在
+    detail: 系统按唯一标识查找待办事项；若不存在则拒绝更新并返回 404 资源不存在
+  - step: 4
+    action: 应用更新
+    detail: 在事务内将标题与完成状态替换为请求中的新值并持久化
+  - step: 5
+    action: 返回更新结果
+    detail: 成功后返回更新后的待办事项
+risks:
+  - severity: high
+    description: 更新端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可修改任意待办事项，存在越权篡改数据的风险
+    mitigation: 引入认证与授权机制，并在更新前校验调用方对目标待办事项的归属权
+  - severity: medium
+    description: 完成状态字段缺省时被静默按「未完成」处理，仅更新标题而不显式传 completed 会把已完成的待办事项重置为未完成
+    mitigation: 采用局部更新（PATCH）语义或要求客户端显式传 completed，避免缺省字段被静默改写
+  - severity: medium
+    description: 待办事项实体未定义版本号或并发控制，多个调用方并发更新同一待办事项时可能互相覆盖，造成丢失更新
+    mitigation: "引入乐观锁（@Version）或条件更新，检测并拒绝基于过期版本的更新"
+confidence:
+  level: high
+  kind: fact
+  evidence_type: derived_from_behavior
+derived_from:
+  - todo-controller-update
+inputs:
+  - name: id
+    type: Long（路径参数）
+    description: 待更新待办事项的唯一标识
+  - name: title
+    type: String（请求体字段）
+    description: 待办事项的新标题，必填且不超过 200 字符
+  - name: completed
+    type: Boolean（请求体字段，可空）
+    description: 待办事项的新完成状态；缺省时视为未完成
+outputs:
+  - type: TodoResponse (HTTP 200 OK)
+    description: 更新成功，返回更新后的待办事项
+  - type: ProblemDetail (HTTP 404)
+    description: 待办事项不存在时返回的资源不存在错误响应
+  - type: ProblemDetail (HTTP 400)
+    description: 输入校验失败（标题为空或超过 200 字符）时返回的请求错误响应
+error_handling:
+  exceptions:
+    - TodoNotFoundException —— 目标待办事项不存在时抛出，由全局异常处理转换为 HTTP 404 ProblemDetail
+    - MethodArgumentNotValidException —— 标题为空或超过 200 字符时由 Bean Validation 抛出，由全局异常处理转换为 HTTP 400 ProblemDetail
+  rollback: "更新在 @Transactional 事务边界内执行；按标识查找不到待办事项时抛出 TodoNotFoundException 并返回 404，不发生任何写入"
+writes:
+  - table: todo
+    operation: update
+    description: 更新指定唯一标识对应待办事项的标题与完成状态
+calls:
+  - target: "TodoService#update"
+    target_repo: pets-management-service
+    type: spring-bean
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-management-service
+      path: src/main/java/com/fu/pets/todo/application/service/TodoService.java
+      line: 44
+      symbol: "TodoService#update"
+  - target: "TodoPersistenceAdapter#findById"
+    target_repo: pets-management-service
+    type: spring-bean
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-management-service
+      path: src/main/java/com/fu/pets/todo/adapter/out/persistence/TodoPersistenceAdapter.java
+      line: 26
+      symbol: "TodoPersistenceAdapter#findById"
+  - target: "TodoPersistenceAdapter#save"
+    target_repo: pets-management-service
+    type: spring-bean
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-management-service
+      path: src/main/java/com/fu/pets/todo/adapter/out/persistence/TodoPersistenceAdapter.java
+      line: 20
+      symbol: "TodoPersistenceAdapter#save"
+  - target: "TodoResponse#from"
+    target_repo: pets-management-service
+    type: static-method
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-management-service
+      path: src/main/java/com/fu/pets/todo/adapter/in/web/TodoResponse.java
+      line: 9
+      symbol: "TodoResponse#from"
+external_services: []
+sources:
+  - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    line: 50
+    repo: pets-management-service
+  - file: src/main/java/com/fu/pets/todo/application/service/TodoService.java
+    line: 44
+    repo: pets-management-service
+  - file: src/main/java/com/fu/pets/todo/adapter/out/persistence/TodoPersistenceAdapter.java
+    line: 20
+    repo: pets-management-service
+  - file: src/main/java/com/fu/pets/common/web/GlobalExceptionHandler.java
+    line: 25
+    repo: pets-management-service
+domain_signals:
+  - slug: todo
+    confidence: inference
+    reason: 更新 todo 表中的待办事项记录，操作 Todo 领域对象
+generated_at: "2026-12-24T01:38:35.099Z"

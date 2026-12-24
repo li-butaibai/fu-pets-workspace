@@ -1,0 +1,84 @@
+id: item-create-item
+repo: pets-community
+kind: behavior
+summary: 成员提交条目信息后，前端调用条目创建接口，成功后返回新建的条目
+description: 当成员需要新增一条条目时，前端将条目信息作为请求体提交给条目创建接口，由后端完成业务校验与持久化后返回新建的条目。请求统一经由前端 HTTP 封装发出，从而具备令牌携带、401 自动刷新、重试与取消等统一处理；本入口自身不改变提交数据，也不裁决条目字段是否合法，业务约束与最终落库结果均由后端决定。
+actor: 已认证成员（前端应用用户）
+business_scenario: 成员在条目管理界面新增一条条目时使用本能力，用于把填写的条目信息提交给后端并取得新建条目。
+preconditions:
+  - 成员已登录并持有有效访问令牌
+  - 调用方已准备好 ItemPayload 请求体（条目字段的最终校验由后端执行）
+postconditions:
+  - 前端获得后端返回的 Item 对象，可供界面展示新建条目
+  - 条目创建请求已按统一 HTTP 封装（令牌、重试、取消、401 刷新）发出
+business_rules:
+  - "constraint: 创建条目以 POST /items 提交 ItemPayload 请求体，返回类型为 Item；业务校验与持久化均由后端完成，前端入口不改变提交数据"
+  - "authorization: 创建条目需以已登录身份发起请求，令牌失效时由统一 HTTP 封装触发 401 刷新流程，而非直接放弃请求"
+state_transition:
+  from_state: 未创建
+  to_state: 已创建
+  entity: Item
+workflow:
+  - step: 1
+    action: 提交条目信息
+    detail: 前端调用方将条目数据（ItemPayload）作为创建请求的请求体提交
+  - step: 2
+    action: 发出创建请求
+    detail: 请求经由统一 HTTP 封装以 POST 方式发送到 /items 接口，并处理令牌、重试与 401 刷新
+  - step: 3
+    action: 返回新建条目
+    detail: 请求成功后返回新建的 Item 对象，供界面展示
+risks:
+  - severity: medium
+    description: 前端与后端对 ItemPayload 与 Item 的接口契约未在仓库中声明，字段不一致会导致创建失败或数据缺失
+    mitigation: 对照 pets-management-service 后端入口核对请求与响应字段，并补充契约定义
+  - severity: low
+    description: 条目创建的业务校验、持久化与最终结果都在后端，前端仅凭本入口无法确认条目是否真正落库
+    mitigation: 以接口返回结果与后续列表查询为准，避免把已返回 Item 当作已持久化的唯一依据
+confidence:
+  level: medium
+  kind: inference
+  evidence_type: derived_from_behavior
+derived_from:
+  - item-create-item
+inputs:
+  - name: payload
+    type: ItemPayload
+    description: 待创建的条目信息，作为 POST 请求体提交
+outputs:
+  - type: "Promise<Item>"
+    description: 后端创建成功后返回的条目对象
+events: []
+error_handling:
+  exceptions:
+  rollback: 无本地回滚；失败由统一 HTTP 封装处理（重试、取消、401 令牌刷新），异常向上抛给调用方
+writes: []
+calls:
+  - target: request（前端 HTTP 封装）
+    target_repo: pets-community
+    type: http
+    protocol: in-process
+    locator:
+      kind: unresolved
+      reason: 证据包未提供 request 封装符号的源码与行号；据仓库画像为 src/utils/http 的 Axios 封装
+external_services:
+  - name: pets-management-service
+    kind: http
+    description: 条目管理后端服务，接收前端 POST /items 创建条目的请求；基址由 VITE_API_BASE_URL 按环境注入
+    confidence: inference
+    sources:
+      - file: src/api/item.ts
+        line: 9
+        repo: pets-community
+sources:
+  - file: src/api/item.ts
+    line: 8
+    repo: pets-community
+  - file: src/api/item.ts
+    line: 9
+    repo: pets-community
+domain_signals:
+  - slug: item
+    confidence: inference
+    reason: 调用 POST /items 接口，属于条目管理领域（item）
+generated_at: "2026-12-24T01:35:00.237Z"

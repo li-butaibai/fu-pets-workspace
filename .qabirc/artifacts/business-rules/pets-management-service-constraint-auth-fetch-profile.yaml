@@ -1,0 +1,12 @@
+id: pets-management-service-constraint-auth-fetch-profile
+repo: pets-management-service
+kind: business-rule
+rule_kind: constraint
+description: "已登录用户获取当前用户画像，前端据此展示个人资料与身份信息"
+applies_to: [pets-management-service]
+derived_from: [auth-fetch-profile]
+source: behavior
+generated_at: 2026-12-24T01:43:36.880Z
+items:
+  - text: "画像查询以当前登录会话对应的用户为对象，前端不传入任意用户标识，返回的是登录者本人的画像"
+  - text: "画像请求必须经统一 HTTP 封装发起，以保留访问令牌携带、取消与 401 自动刷新语义"

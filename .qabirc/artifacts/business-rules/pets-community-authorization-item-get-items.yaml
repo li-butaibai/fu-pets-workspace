@@ -1,0 +1,11 @@
+id: pets-community-authorization-item-get-items
+repo: pets-community
+kind: business-rule
+rule_kind: authorization
+description: "已认证成员按分页条件查询条目列表，后端返回分页的条目集合供界面展示"
+applies_to: [pets-community]
+derived_from: [item-get-items]
+source: behavior
+generated_at: 2026-12-24T01:40:24.425Z
+items:
+  - text: "查询条目列表需以已登录身份发起请求，令牌失效时由统一 HTTP 封装触发 401 刷新流程，而非直接放弃请求"

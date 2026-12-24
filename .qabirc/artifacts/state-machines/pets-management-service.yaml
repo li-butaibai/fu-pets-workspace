@@ -1,0 +1,5 @@
+id: pets-management-service
+kind: absent
+reason: "待办事项的这些行为均为纯 CRUD 端点（创建、查询、更新、删除），未体现显式的生命周期状态或状态机转换。completed 布尔字段（未完成/已完成）仅作为 update 操作中整体替换的普通字段存在，没有独立的状态转换入口、守卫、事件或副作用；数据模型实体也仅标注主键 id，无 status/state 列。因此不应据此发明状态机。"
+repo: pets-management-service
+generated_at: 2026-12-24T01:52:30.234Z

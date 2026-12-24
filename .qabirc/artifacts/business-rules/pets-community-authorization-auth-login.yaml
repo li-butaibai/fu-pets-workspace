@@ -1,0 +1,11 @@
+id: pets-community-authorization-auth-login
+repo: pets-community
+kind: business-rule
+rule_kind: authorization
+description: "用户在宠物社区前端提交账号密码后，后端校验凭证并返回访问令牌与刷新令牌，前端持久化令牌并进入已登录状态"
+applies_to: [pets-community]
+derived_from: [auth-login]
+source: behavior
+generated_at: 2026-12-24T01:40:24.422Z
+items:
+  - text: "本地已存在访问令牌时，请求拦截器自动为请求附加 Authorization: Bearer <accessToken> 头，用于后续受保护接口的身份携带"

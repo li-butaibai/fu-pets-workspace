@@ -1,0 +1,124 @@
+id: auth-login
+repo: pets-community
+kind: behavior
+summary: 用户在宠物社区前端提交账号密码后，后端校验凭证并返回访问令牌与刷新令牌，前端持久化令牌并进入已登录状态
+description: 用户在宠物社区前端输入账号与密码并提交登录。前端将凭证发送到后端认证接口；后端校验凭证，成功时返回访问令牌与刷新令牌，前端将两个令牌保存到本地缓存并标记为已登录，后续受保护请求自动携带访问令牌以证明身份。若后端校验失败、网络异常或请求取消，前端提示错误且不保存任何令牌，用户保持未登录状态。
+actor: 平台用户（未登录访客）
+business_scenario: 用户希望访问宠物社区的受保护功能（如个人画像、条目管理）时，通过登录界面提交账号密码完成身份认证。
+preconditions:
+  - 用户持有后端认可的账号与密码凭证
+  - 后端认证接口经 VITE_API_BASE_URL 注入的基址可达
+  - 后端登录接口遵循统一返回体约定，code 为 0 表示成功
+postconditions:
+  - 前端收到后端返回的 accessToken 与 refreshToken
+  - accessToken 与 refreshToken 持久化到本地缓存，应用进入已登录状态
+  - 后续请求自动携带 Bearer accessToken 以证明身份
+business_rules:
+  - "constraint: 登录凭证经统一 HTTP 封装以 POST /auth/login 提交；后端返回体 code 不为 0 视为登录失败，前端提示错误且不进入已登录状态"
+  - "invariant: 登录成功后 accessToken 与 refreshToken 必须同时写入本地缓存，认证状态以 accessToken 是否非空为准"
+  - "authorization: 本地已存在访问令牌时，请求拦截器自动为请求附加 Authorization: Bearer <accessToken> 头，用于后续受保护接口的身份携带"
+  - "sla: 登录请求默认超时为 VITE_API_TIMEOUT（缺省 15000 毫秒），并受统一重试与指数退避策略约束"
+  - "compensation: 登录失败（业务码非 0、网络异常或请求取消）时不持久化任何令牌，保持未登录状态"
+state_transition:
+  from_state: 未登录
+  to_state: 已登录
+  entity: 用户登录会话
+workflow:
+  - step: 1
+    action: 提交登录凭证
+    detail: 用户输入账号与密码，前端将其组装为登录凭证负载
+  - step: 2
+    action: 发起登录请求
+    detail: 经统一 HTTP 封装以 POST /auth/login 发送到后端，请求基址由 VITE_API_BASE_URL 按环境注入
+  - step: 3
+    action: 后端校验凭证
+    detail: 后端校验账号与密码，成功时返回 code 为 0 及访问令牌与刷新令牌，失败时返回非 0 业务码
+  - step: 4
+    action: 持久化令牌
+    detail: 前端将访问令牌与刷新令牌同时写入本地缓存，认证状态置为已登录
+  - step: 5
+    action: 进入已登录态
+    detail: 应用标记已登录，后续受保护请求自动携带访问令牌，用户可访问受保护页面
+risks:
+  - severity: high
+    description: 访问令牌与刷新令牌明文持久化在本地缓存（localStorage），可被同源前端脚本读取，存在 XSS 令牌泄露与账户冒用风险
+    mitigation: 改用 HttpOnly Cookie 承载令牌，或配合严格 CSP 与短期令牌降低暴露面
+  - severity: medium
+    description: 仓库 README 快速开始写死演示账号 admin/123456，若上线未替换，存在默认口令风险
+    mitigation: 部署前强制替换或禁用默认演示凭证
+  - severity: medium
+    description: 认证状态仅由前端本地访问令牌存在性判断（isAuthenticated），前端静态路由守卫可被绕过或篡改，真正的访问控制仍须由后端强制
+    mitigation: 后端对每个受保护接口执行令牌校验与授权，前端守卫仅作为体验优化
+confidence:
+  level: high
+  kind: fact
+  evidence_type: derived_from_behavior
+derived_from:
+  - auth-login
+inputs:
+  - name: payload
+    type: LoginPayload
+    description: 登录凭证负载；具体字段未在本仓库源码中定义，推断包含账号与密码，与演示账号 admin/123456 一致
+outputs:
+  - type: LoginResult
+    description: 登录结果，包含 accessToken 与 refreshToken，由 setTokens(result.accessToken, result.refreshToken) 证实
+error_handling:
+  exceptions:
+    - 后端返回体 code 不为 0 时，统一请求封装抛出 AppHttpError 并通过反馈组件提示错误信息
+    - 网络异常或超时（默认 15000 毫秒）时归一化为 AppHttpError 并提示，不写入令牌
+    - 请求被取消（ERR_CANCELED）时返回 AppHttpError(-1, 请求已取消)
+  rollback: 登录失败时不写入令牌，认证状态保持未登录
+writes:
+  - table: TOKEN_KEY
+    operation: set
+    description: 将访问令牌写入本地缓存（localCache，底层为 localStorage）
+  - table: REFRESH_TOKEN_KEY
+    operation: set
+    description: 将刷新令牌写入本地缓存（localCache，底层为 localStorage）
+calls:
+  - target: request
+    target_repo: pets-community
+    type: http
+    protocol: http
+    locator:
+      kind: code
+      repo: pets-community
+      path: src/utils/http/index.ts
+      line: 101
+      symbol: request
+      qualified_name: request
+  - target: setTokens
+    target_repo: pets-community
+    type: function
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-community
+      path: src/stores/auth.ts
+      line: 16
+      symbol: setTokens
+external_services:
+  - name: pets-management-service
+    kind: http
+    host: 127.0.0.1
+    description: 登录接口的后端服务，前端通过 VITE_API_BASE_URL 注入的基址调用 POST /auth/login
+    confidence: fact
+    sources:
+      - file: src/utils/http/index.ts
+        line: 35
+        repo: pets-community
+sources:
+  - file: src/api/auth.ts
+    line: 4
+    repo: pets-community
+  - file: src/stores/auth.ts
+    line: 16
+    repo: pets-community
+  - file: src/utils/http/index.ts
+    line: 101
+    repo: pets-community
+domain_signals:
+  - slug: auth
+    confidence: inference
+    reason: 登录入口，成功后写入 accessToken 与 refreshToken 令牌，属于认证与用户画像领域
+generated_at: "2026-12-24T01:35:25.036Z"

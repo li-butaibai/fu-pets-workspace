@@ -1,0 +1,11 @@
+id: pets-community-constraint-item-delete-item
+repo: pets-community
+kind: business-rule
+rule_kind: constraint
+description: "已登录用户删除指定条目，目标条目从条目列表中移除"
+applies_to: [pets-community]
+derived_from: [item-delete-item]
+source: behavior
+generated_at: 2026-12-24T01:40:24.423Z
+items:
+  - text: "删除以条目唯一标识 id 定位目标，请求发送至 /items/{id}，删除成功时后端返回空响应体"

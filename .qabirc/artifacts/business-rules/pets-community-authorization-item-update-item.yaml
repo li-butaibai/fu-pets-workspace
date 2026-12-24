@@ -1,0 +1,11 @@
+id: pets-community-authorization-item-update-item
+repo: pets-community
+kind: business-rule
+rule_kind: authorization
+description: "已登录用户提交某一条目的更新内容后，该条目的存储内容被整体替换，并返回更新后的条目"
+applies_to: [pets-community]
+derived_from: [item-update-item]
+source: behavior
+generated_at: 2026-12-24T01:44:46.508Z
+items:
+  - text: "只有已登录用户才能发起条目更新：请求会自动携带 Bearer 访问令牌，未登录访问受保护页面由路由守卫统一拦截"

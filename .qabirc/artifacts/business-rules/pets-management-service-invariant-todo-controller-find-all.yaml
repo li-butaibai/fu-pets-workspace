@@ -1,0 +1,11 @@
+id: pets-management-service-invariant-todo-controller-find-all
+repo: pets-management-service
+kind: business-rule
+rule_kind: invariant
+description: "客户端调用方查询全部待办事项时，系统返回所有待办事项的标题、完成状态与创建时间等详情的列表"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-find-all]
+source: behavior
+generated_at: 2026-12-24T01:51:38.903Z
+items:
+  - text: "查询为只读操作，不修改待办事项的任何持久化数据"

@@ -1,0 +1,43 @@
+entity: Item
+repo: pets-community
+description: 条目管理中的 Item 生命周期状态机
+states:
+  - name: 未创建
+    type: initial
+    description: 条目尚未提交创建，后端无对应 Item 记录
+  - name: 已创建
+    type: intermediate
+    description: 条目已创建并存在，可被列表查询与更新
+  - name: 已删除
+    type: terminal
+    description: 条目已被删除，从条目列表中移除
+transitions:
+  - from: 未创建
+    to: 已创建
+    trigger: 成员提交条目信息并发起创建请求
+    guard: 成员已登录并持有有效访问令牌，后端完成校验与持久化
+    side_effects:
+      - 后端返回新建的 Item 对象供界面展示
+    derived_from:
+      - item-create-item
+  - from: 已创建
+    to: 已创建
+    trigger: 用户提交某一条目的更新内容
+    guard: 目标条目存在，name 为必填项，后端返回 code 为 0
+    side_effects:
+      - 后端整体替换该条目的可编辑内容并返回更新后的条目
+    derived_from:
+      - item-update-item
+  - from: 已创建
+    to: 已删除
+    trigger: 用户对目标条目发起删除请求
+    guard: 用户已登录且持有条目唯一标识 id
+    side_effects:
+      - 后端处理删除并返回空响应体，条目从列表中移除
+    derived_from:
+      - item-delete-item
+confidence:
+  level: medium
+  kind: inference
+sources: []
+generated_at: "2026-12-24T01:46:42.319Z"

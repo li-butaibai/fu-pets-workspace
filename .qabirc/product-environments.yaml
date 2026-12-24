@@ -1,0 +1,363 @@
+schemaVersion: 2
+productName: fu-pets-workspace
+updatedAt: '2026-12-24T01:27:55.057Z'
+publishedArticleId: document:workspace:product-environments:overview
+scan:
+  scannedAt: '2026-12-24T01:27:55.057Z'
+  repos:
+    pets-management-service:
+      repo: pets-management-service
+      scannedAt: '2026-12-24T01:27:20.659Z'
+      fileCount: 19
+      services:
+        - id: pets-management-service
+          name: pets-management-service
+          repo: pets-management-service
+          kind: service
+          aliases:
+            - pets-management-service
+          defaultPort: 8080
+          confidence: fact
+          source: scan
+          sources:
+            - repo: pets-management-service
+              path: pom.xml
+            - repo: pets-management-service
+              path: src/main/resources/application.yml
+      environments:
+        - id: local
+          name: 本地 (Local)
+          tier: local
+          agentSecretAccess: ask
+          accessLinks:
+            - id: compose:pets-management-service:mysql
+              label: mysql (mysql)
+              type: database
+              subtype: mysql
+              address:
+                host: 127.0.0.1
+                port: 3306
+              secretRefs: []
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-management-service
+                  path: compose.yaml
+                  line: 2
+                  snippet: 'service: mysql'
+            - id: pets-management-service:server
+              label: pets-management-service 服务端口
+              type: api
+              address:
+                url: http://localhost:8080
+              secretRefs: []
+              serviceId: pets-management-service
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-management-service
+                  path: src/main/resources/application.yml
+                  line: 18
+                  snippet: server.port=8080
+          serviceUrls: {}
+          variables: {}
+          source: scan
+          sources:
+            - repo: pets-management-service
+              path: compose.yaml
+              line: 2
+              snippet: 'service: mysql'
+            - repo: pets-management-service
+              path: src/main/resources/application.yml
+              line: 18
+              snippet: server.port=8080
+      topologyEdges: []
+    pets-community:
+      repo: pets-community
+      scannedAt: '2026-12-24T01:27:54.929Z'
+      fileCount: 58
+      services:
+        - id: pets-community
+          name: pets-community
+          repo: pets-community
+          kind: frontend
+          aliases:
+            - pets-community
+          defaultPort: 5173
+          confidence: fact
+          source: scan
+          sources:
+            - repo: pets-community
+              path: package.json
+      environments:
+        - id: local
+          name: 本地 (Local)
+          tier: local
+          agentSecretAccess: ask
+          accessLinks:
+            - id: env-file:local:pets-community
+              label: pets-community (.env)
+              type: config-center
+              subtype: env-file
+              address:
+                url: .env
+              secretRefs: []
+              serviceId: pets-community
+              attributes:
+                dataIds: .env
+                managedKeys: VITE_APP_TITLE,VITE_API_TIMEOUT,VITE_USE_MOCK,VITE_CDN_URL,VITE_SENTRY_DSN
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env
+            - id: pets-community:server
+              label: pets-community 服务端口
+              type: web
+              address:
+                url: http://localhost:5173
+              secretRefs: []
+              serviceId: pets-community
+              confidence: inference
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .
+          serviceUrls: {}
+          variables: {}
+          source: scan
+          sources:
+            - repo: pets-community
+              path: .
+            - repo: pets-community
+              path: .env
+        - id: dev
+          name: 开发 (Dev)
+          tier: non-prod
+          agentSecretAccess: ask
+          accessLinks:
+            - id: env-file:dev:pets-community
+              label: pets-community (.env.development)
+              type: config-center
+              subtype: env-file
+              address:
+                url: .env.development
+              secretRefs: []
+              serviceId: pets-community
+              attributes:
+                dataIds: .env.development
+                managedKeys: VITE_API_BASE_URL,VITE_USE_MOCK,VITE_SOURCEMAP,VITE_DROP_CONSOLE
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.development
+            - id: pets-community:vite_api_base_url
+              label: pets-community (VITE_API_BASE_URL)
+              type: api
+              address:
+                url: /api
+              secretRefs: []
+              serviceId: pets-community
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.development
+                  line: 2
+                  snippet: VITE_API_BASE_URL=/api
+          serviceUrls: {}
+          variables: {}
+          source: scan
+          sources:
+            - repo: pets-community
+              path: package.json
+              line: 7
+              snippet: 'dev: vite'
+            - repo: pets-community
+              path: package.json
+              line: 8
+              snippet: 'dev:staging: vite --mode staging'
+            - repo: pets-community
+              path: package.json
+              line: 22
+              snippet: 'docs:dev: vitepress dev docs'
+            - repo: pets-community
+              path: .env.development
+              line: 2
+              snippet: VITE_API_BASE_URL=/api
+            - repo: pets-community
+              path: .env.development
+        - id: test
+          name: 测试 (Test)
+          tier: non-prod
+          agentSecretAccess: ask
+          accessLinks:
+            - id: env-file:test:pets-community
+              label: pets-community (.env.test)
+              type: config-center
+              subtype: env-file
+              address:
+                url: .env.test
+              secretRefs: []
+              serviceId: pets-community
+              attributes:
+                dataIds: .env.test
+                managedKeys: VITE_API_BASE_URL,VITE_USE_MOCK,VITE_SOURCEMAP,VITE_DROP_CONSOLE
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.test
+            - id: pets-community:vite_api_base_url
+              label: pets-community (VITE_API_BASE_URL)
+              type: api
+              address:
+                url: https://test-api.example.com
+                domain: test-api.example.com
+              secretRefs: []
+              serviceId: pets-community
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.test
+                  line: 2
+                  snippet: VITE_API_BASE_URL=https://test-api.example.com
+          serviceUrls: {}
+          variables: {}
+          source: scan
+          sources:
+            - repo: pets-community
+              path: package.json
+              line: 10
+              snippet: 'build:test: vue-tsc -b && vite build --mode test'
+            - repo: pets-community
+              path: .env.test
+              line: 2
+              snippet: VITE_API_BASE_URL=https://test-api.example.com
+            - repo: pets-community
+              path: .env.test
+        - id: stage
+          name: 预发 (Stage)
+          tier: non-prod
+          agentSecretAccess: ask
+          accessLinks:
+            - id: env-file:stage:pets-community
+              label: pets-community (.env.staging)
+              type: config-center
+              subtype: env-file
+              address:
+                url: .env.staging
+              secretRefs: []
+              serviceId: pets-community
+              attributes:
+                dataIds: .env.staging
+                managedKeys: VITE_API_BASE_URL,VITE_USE_MOCK,VITE_SOURCEMAP,VITE_DROP_CONSOLE
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.staging
+            - id: pets-community:vite_api_base_url
+              label: pets-community (VITE_API_BASE_URL)
+              type: api
+              address:
+                url: https://staging-api.example.com
+                domain: staging-api.example.com
+              secretRefs: []
+              serviceId: pets-community
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.staging
+                  line: 2
+                  snippet: VITE_API_BASE_URL=https://staging-api.example.com
+          serviceUrls: {}
+          variables: {}
+          source: scan
+          sources:
+            - repo: pets-community
+              path: package.json
+              line: 8
+              snippet: 'dev:staging: vite --mode staging'
+            - repo: pets-community
+              path: package.json
+              line: 11
+              snippet: 'build:staging: vue-tsc -b && vite build --mode staging'
+            - repo: pets-community
+              path: .env.staging
+              line: 2
+              snippet: VITE_API_BASE_URL=https://staging-api.example.com
+            - repo: pets-community
+              path: .env.staging
+        - id: prod
+          name: 生产 (Prod)
+          tier: prod
+          agentSecretAccess: deny
+          accessLinks:
+            - id: env-file:prod:pets-community
+              label: pets-community (.env.production)
+              type: config-center
+              subtype: env-file
+              address:
+                url: .env.production
+              secretRefs: []
+              serviceId: pets-community
+              attributes:
+                dataIds: .env.production
+                managedKeys: VITE_API_BASE_URL,VITE_USE_MOCK,VITE_SOURCEMAP,VITE_DROP_CONSOLE
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.production
+            - id: pets-community:vite_api_base_url
+              label: pets-community (VITE_API_BASE_URL)
+              type: api
+              address:
+                url: https://api.example.com
+                domain: api.example.com
+              secretRefs: []
+              serviceId: pets-community
+              confidence: fact
+              source: scan
+              sources:
+                - repo: pets-community
+                  path: .env.production
+                  line: 2
+                  snippet: VITE_API_BASE_URL=https://api.example.com
+          serviceUrls: {}
+          variables: {}
+          source: scan
+          sources:
+            - repo: pets-community
+              path: .env.production
+              line: 2
+              snippet: VITE_API_BASE_URL=https://api.example.com
+            - repo: pets-community
+              path: .env.production
+      topologyEdges:
+        - id: pets-community->127.0.0.1:http
+          fromService: pets-community
+          toService: 127.0.0.1
+          external: true
+          protocol: http
+          confidence: inference
+          source: scan
+          sources:
+            - repo: pets-community
+              path: playwright.config.ts
+              line: 10
+              snippet: http://127.0.0.1:4173
+            - repo: pets-community
+              path: playwright.config.ts
+              line: 21
+              snippet: http://127.0.0.1:4173
+overrides:
+  services: []
+  environments: []
+  topologyEdges: []
+  dismissed: []
+  edits: {}

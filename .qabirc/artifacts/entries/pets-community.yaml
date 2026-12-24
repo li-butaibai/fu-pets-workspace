@@ -1,0 +1,137 @@
+repo: pets-community
+generated_at: "2026-12-24T01:44:46.506Z"
+entry_count: 7
+entries:
+  - decorators: []
+    file: src/api/auth.ts
+    id: auth-login
+    kind: entry
+    line: 4
+    method: login
+    repo: pets-community
+    sources:
+      - file: src/api/auth.ts
+        line: 4
+        repo: pets-community
+    status: confirmed
+    summary: login
+    symbol: login
+    type: api
+    priority: high
+    score: 140
+    behaviors:
+      - auth-login
+  - decorators: []
+    file: src/api/auth.ts
+    id: auth-fetch-profile
+    kind: entry
+    line: 8
+    method: fetchProfile
+    repo: pets-community
+    sources:
+      - file: src/api/auth.ts
+        line: 8
+        repo: pets-community
+    status: confirmed
+    summary: fetchProfile
+    symbol: fetchProfile
+    type: api
+    priority: medium
+    score: 80
+    behaviors:
+      - auth-fetch-profile
+  - decorators: []
+    file: src/api/item.ts
+    id: item-get-items
+    kind: entry
+    line: 4
+    method: getItems
+    repo: pets-community
+    sources:
+      - file: src/api/item.ts
+        line: 4
+        repo: pets-community
+    status: confirmed
+    summary: getItems
+    symbol: getItems
+    type: api
+    priority: medium
+    score: 80
+    behaviors:
+      - item-get-items
+  - decorators: []
+    file: src/api/item.ts
+    id: item-create-item
+    kind: entry
+    line: 8
+    method: createItem
+    repo: pets-community
+    sources:
+      - file: src/api/item.ts
+        line: 8
+        repo: pets-community
+    status: confirmed
+    summary: createItem
+    symbol: createItem
+    type: api
+    priority: high
+    score: 240
+    behaviors:
+      - item-create-item
+  - decorators: []
+    file: src/api/item.ts
+    id: item-update-item
+    kind: entry
+    line: 12
+    method: updateItem
+    repo: pets-community
+    sources:
+      - file: src/api/item.ts
+        line: 12
+        repo: pets-community
+    status: confirmed
+    summary: updateItem
+    symbol: updateItem
+    type: api
+    priority: high
+    score: 240
+    behaviors:
+      - item-update-item
+  - decorators: []
+    file: src/api/item.ts
+    id: item-delete-item
+    kind: entry
+    line: 16
+    method: deleteItem
+    repo: pets-community
+    sources:
+      - file: src/api/item.ts
+        line: 16
+        repo: pets-community
+    status: confirmed
+    summary: deleteItem
+    symbol: deleteItem
+    type: api
+    priority: high
+    score: 240
+    behaviors:
+      - item-delete-item
+  - decorators: []
+    file: src/utils/storage.ts
+    id: storage-get
+    kind: entry
+    line: 30
+    method: get
+    repo: pets-community
+    sources:
+      - file: src/utils/storage.ts
+        line: 30
+        repo: pets-community
+    status: confirmed
+    summary: get
+    symbol: get
+    type: api
+    priority: low
+    score: 40
+    behaviors:
+      - storage-get

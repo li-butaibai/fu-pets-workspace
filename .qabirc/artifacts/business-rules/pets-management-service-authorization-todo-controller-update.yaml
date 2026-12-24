@@ -1,0 +1,11 @@
+id: pets-management-service-authorization-todo-controller-update
+repo: pets-management-service
+kind: business-rule
+rule_kind: authorization
+description: "调用方按唯一标识提交新的标题与完成状态，更新一条已存在的待办事项，成功后返回更新后的待办事项"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-update]
+source: behavior
+generated_at: 2026-12-24T01:38:35.346Z
+items:
+  - text: "更新端点未实施认证与授权校验，任何能访问该端点的调用方都可以修改任意待办事项"

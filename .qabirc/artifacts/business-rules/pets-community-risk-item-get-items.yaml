@@ -1,0 +1,18 @@
+id: pets-community-risk-item-get-items
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 已认证成员按分页条件查询条目列表，后端返回分页的条目集合供界面展示"
+applies_to: [pets-community]
+derived_from: [item-get-items]
+source: behavior
+generated_at: 2026-12-24T01:40:24.425Z
+risks:
+  - risk_id: item-get-items-risk-1
+    severity: medium
+    text: "[medium] 前端与后端对 PageParams 与 PageResult 的接口契约未在仓库中声明，分页字段或条目字段不一致会导致列表展示错乱或数据缺失 → Mitigation: 对照 pets-management-service 后端入口核对分页查询与响应字段，并补充契约定义"
+    mitigation: "对照 pets-management-service 后端入口核对分页查询与响应字段，并补充契约定义"
+  - risk_id: item-get-items-risk-2
+    severity: low
+    text: "[low] 条目列表的过滤、排序、分页与最终结果都在后端，前端仅凭本入口无法确认数据口径与总条数是否准确 → Mitigation: 以接口返回的 PageResult 及后续详情、创建操作结果为准，避免把单次列表返回当作唯一数据依据"
+    mitigation: "以接口返回的 PageResult 及后续详情、创建操作结果为准，避免把单次列表返回当作唯一数据依据"

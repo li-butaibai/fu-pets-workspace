@@ -1,0 +1,18 @@
+id: pets-community-risk-todo-controller-delete
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 调用方按唯一标识删除一条已存在的待办事项，成功后该待办事项被移除并返回 204 无内容"
+applies_to: [pets-community]
+derived_from: [todo-controller-delete]
+source: behavior
+generated_at: 2026-12-24T01:40:24.427Z
+risks:
+  - risk_id: todo-controller-delete-risk-1
+    severity: high
+    text: "[high] 删除端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可删除任意待办事项，存在越权删除数据的风险 → Mitigation: 引入认证与授权机制，并在删除前校验调用方对目标待办事项的归属权"
+    mitigation: "引入认证与授权机制，并在删除前校验调用方对目标待办事项的归属权"
+  - risk_id: todo-controller-delete-risk-2
+    severity: medium
+    text: "[medium] 删除为物理删除，无软删除或回收站机制，误删后数据不可恢复 → Mitigation: 考虑软删除（标记删除）或引入审计日志与回收站，或对删除操作增加二次确认"
+    mitigation: "考虑软删除（标记删除）或引入审计日志与回收站，或对删除操作增加二次确认"

@@ -1,0 +1,11 @@
+id: pets-management-service-sla-item-update-item
+repo: pets-management-service
+kind: business-rule
+rule_kind: sla
+description: "已登录用户提交某一条目的更新内容后，该条目的存储内容被整体替换，并返回更新后的条目"
+applies_to: [pets-management-service]
+derived_from: [item-update-item]
+source: behavior
+generated_at: 2026-12-24T01:48:38.982Z
+items:
+  - text: "请求失败时按退避策略自动重试；单次请求超时默认 15 秒（由 VITE_API_TIMEOUT 环境变量配置）"

@@ -1,0 +1,101 @@
+id: todo-controller-find-by-id
+repo: pets-management-service
+kind: behavior
+summary: 调用方按唯一标识查询一条已存在的待办事项，成功后返回该待办事项的标题、完成状态与创建时间等详情
+description: 调用方通过待办事项的唯一标识发起查询请求。系统按标识在持久化存储中查找待办事项：若不存在，查询被拒绝并返回资源不存在（404）错误；若存在，则将该待办事项的标题、完成状态与创建时间等详情返回给调用方。该能力是待办事项增删改查能力中的查询单条详情操作，属于只读查询，不会修改任何持久化数据。
+actor: 客户端调用方（系统使用者）
+business_scenario: 用户需要查看某一条待办事项的完整详情时，通过查询接口按待办事项唯一标识获取该待办事项的当前内容与状态
+preconditions:
+  - 调用方持有目标待办事项的唯一标识
+postconditions:
+  - 存在时返回该待办事项的标题、完成状态与创建时间等详情
+  - 待办事项数据不发生任何变更，查询为只读操作
+business_rules:
+  - "constraint: 查询目标必须存在——按标识查找不到待办事项时，查询被拒绝并返回 404 资源不存在，不会返回空响应"
+  - "invariant: 查询为只读操作，不修改待办事项的任何持久化数据"
+  - "authorization: 查询端点未实施认证与授权校验，任何能访问该端点的调用方都可以读取任意待办事项详情"
+workflow:
+  - step: 1
+    action: 指定查询目标
+    detail: 调用方通过待办事项唯一标识指定要查询的待办事项
+  - step: 2
+    action: 按标识查找待办事项
+    detail: 系统按唯一标识在持久化存储中查找待办事项；若不存在则拒绝查询并返回 404 资源不存在
+  - step: 3
+    action: 返回待办事项详情
+    detail: 存在时返回该待办事项的标题、完成状态与创建时间等详情
+risks:
+  - severity: high
+    description: 查询端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可读取任意待办事项详情，存在越权读取与信息泄露的风险
+    mitigation: 引入认证与授权机制，并在查询前校验调用方对目标待办事项的归属权
+confidence:
+  level: high
+  kind: fact
+  evidence_type: derived_from_behavior
+derived_from:
+  - todo-controller-find-by-id
+inputs:
+  - name: id
+    type: Long（路径参数）
+    description: 待查询待办事项的唯一标识
+outputs:
+  - type: TodoResponse (HTTP 200)
+    description: 查询成功，返回待办事项详情（id、title、completed、createdAt）
+  - type: ProblemDetail (HTTP 404)
+    description: 待办事项不存在时返回的资源不存在错误响应
+error_handling:
+  exceptions:
+    - TodoNotFoundException —— 目标待办事项不存在时抛出，由全局异常处理转换为 HTTP 404 ProblemDetail
+  rollback: 查询为只读操作，不发生任何写入，无需回滚
+calls:
+  - target: "TodoService#findById"
+    target_repo: pets-management-service
+    type: spring-bean
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-management-service
+      path: src/main/java/com/fu/pets/todo/application/service/TodoService.java
+      line: 31
+      symbol: "TodoService#findById"
+      qualified_name: com.fu.pets.todo.application.service.TodoService.findById
+  - target: "TodoPort#findById"
+    target_repo: pets-management-service
+    type: spring-bean
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-management-service
+      path: src/main/java/com/fu/pets/todo/application/service/TodoService.java
+      line: 32
+      symbol: "TodoPort#findById"
+      qualified_name: com.fu.pets.todo.application.port.out.TodoPort.findById
+  - target: "TodoResponse#from"
+    target_repo: pets-management-service
+    type: static-method
+    protocol: in-process
+    locator:
+      kind: code
+      repo: pets-management-service
+      path: src/main/java/com/fu/pets/todo/adapter/in/web/TodoResponse.java
+      line: 9
+      symbol: "TodoResponse#from"
+external_services: []
+sources:
+  - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    line: 38
+    repo: pets-management-service
+  - file: src/main/java/com/fu/pets/todo/application/service/TodoService.java
+    line: 31
+    repo: pets-management-service
+  - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoResponse.java
+    line: 9
+    repo: pets-management-service
+  - file: src/main/java/com/fu/pets/common/web/GlobalExceptionHandler.java
+    line: 17
+    repo: pets-management-service
+domain_signals:
+  - slug: todo
+    confidence: inference
+    reason: 按唯一标识查询 todo 表中的待办事项记录，操作 Todo 领域对象
+generated_at: "2026-12-24T01:46:38.895Z"

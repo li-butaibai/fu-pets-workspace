@@ -1,0 +1,11 @@
+id: pets-management-service-constraint-item-get-items
+repo: pets-management-service
+kind: business-rule
+rule_kind: constraint
+description: "已认证成员按分页条件查询条目列表，后端返回分页的条目集合供界面展示"
+applies_to: [pets-management-service]
+derived_from: [item-get-items]
+source: behavior
+generated_at: 2026-12-24T01:38:35.344Z
+items:
+  - text: "查询条目列表以 GET /items 提交 PageParams 分页参数，返回 PageResult<Item>；数据过滤、排序与分页均由后端完成，前端入口不改变或过滤返回数据"

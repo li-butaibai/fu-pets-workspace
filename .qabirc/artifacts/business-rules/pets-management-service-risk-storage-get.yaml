@@ -1,0 +1,14 @@
+id: pets-management-service-risk-storage-get
+repo: pets-management-service
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 前端应用从本地缓存读取带过期时间的条目，过期或损坏的条目被自动清除并视为未命中，返回空值"
+applies_to: [pets-management-service]
+derived_from: [storage-get]
+source: behavior
+generated_at: 2026-12-24T01:38:35.345Z
+risks:
+  - risk_id: storage-get-risk-1
+    severity: low
+    text: "[low] 数据解析失败与过期共用同一条清除并返回空的路径，调用方无法区分未命中、已过期与数据损坏，本地数据可能被静默清除 → Mitigation: 对解析失败与过期分别记录或上报，仅确认损坏时才执行清除，避免误删业务数据"
+    mitigation: "对解析失败与过期分别记录或上报，仅确认损坏时才执行清除，避免误删业务数据"

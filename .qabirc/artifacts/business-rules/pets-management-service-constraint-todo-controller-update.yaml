@@ -1,0 +1,13 @@
+id: pets-management-service-constraint-todo-controller-update
+repo: pets-management-service
+kind: business-rule
+rule_kind: constraint
+description: "调用方按唯一标识提交新的标题与完成状态，更新一条已存在的待办事项，成功后返回更新后的待办事项"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-update]
+source: behavior
+generated_at: 2026-12-24T01:38:35.346Z
+items:
+  - text: "更新目标必须先存在——按标识查找不到待办事项时，更新被拒绝并返回 404 资源不存在，不会新建记录"
+  - text: "标题为必填项且长度不超过 200 字符——不满足时请求被拒绝并返回 400，待办事项保持不变"
+  - text: "完成状态字段缺省（未传）时按「未完成」处理——仅更新标题而不显式传 completed 会把该待办事项标记为未完成"

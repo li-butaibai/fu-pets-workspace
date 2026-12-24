@@ -1,0 +1,18 @@
+id: pets-management-service-risk-todo-controller-find-all
+repo: pets-management-service
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 客户端调用方查询全部待办事项时，系统返回所有待办事项的标题、完成状态与创建时间等详情的列表"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-find-all]
+source: behavior
+generated_at: 2026-12-24T01:51:38.903Z
+risks:
+  - risk_id: todo-controller-find-all-risk-1
+    severity: high
+    text: "[high] 查询端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可读取全部待办事项，存在信息泄露风险 → Mitigation: 引入认证与授权机制，并在查询前校验调用方权限"
+    mitigation: "引入认证与授权机制，并在查询前校验调用方权限"
+  - risk_id: todo-controller-find-all-risk-2
+    severity: medium
+    text: "[medium] 查询无分页与数量上限，一次性加载全部待办事项，当数据量增大时可能导致响应变慢或占用较多内存 → Mitigation: 引入分页、数量上限或流式返回机制，控制单次返回的数据量"
+    mitigation: "引入分页、数量上限或流式返回机制，控制单次返回的数据量"

@@ -1,0 +1,14 @@
+id: pets-management-service-invariant-todo-controller-create
+repo: pets-management-service
+kind: business-rule
+rule_kind: invariant
+description: "客户端调用方提交待办事项标题后，系统创建一条未完成的待办事项记录并返回其唯一标识与创建信息"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-create]
+source: behavior
+generated_at: 2026-12-24T01:43:36.881Z
+items:
+  - text: "新创建的待办事项初始完成状态固定为未完成，请求体中的 completed 字段在创建时被忽略"
+  - text: "待办事项的唯一标识由持久化层在保存时自动生成，调用方不能指定"
+  - text: "待办事项的创建时间由系统在创建时刻确定，调用方不能指定"
+  - text: "创建在单个事务边界内完成，写入失败时整体回滚，不会留下部分写入的记录"

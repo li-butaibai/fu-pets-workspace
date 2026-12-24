@@ -1,0 +1,11 @@
+id: pets-community-constraint-todo-controller-create
+repo: pets-community
+kind: business-rule
+rule_kind: constraint
+description: "客户端调用方提交待办事项标题后，系统创建一条未完成的待办事项记录并返回其唯一标识与创建信息"
+applies_to: [pets-community]
+derived_from: [todo-controller-create]
+source: behavior
+generated_at: 2026-12-24T01:44:46.509Z
+items:
+  - text: "待办事项标题必须非空且不超过 200 字符，校验失败时创建被拒绝并返回 400 请求无效，不会创建任何记录"

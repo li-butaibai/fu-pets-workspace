@@ -1,0 +1,22 @@
+id: pets-community-risk-todo-controller-update
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 调用方按唯一标识提交新的标题与完成状态，更新一条已存在的待办事项，成功后返回更新后的待办事项"
+applies_to: [pets-community]
+derived_from: [todo-controller-update]
+source: behavior
+generated_at: 2026-12-24T01:40:24.427Z
+risks:
+  - risk_id: todo-controller-update-risk-1
+    severity: high
+    text: "[high] 更新端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可修改任意待办事项，存在越权篡改数据的风险 → Mitigation: 引入认证与授权机制，并在更新前校验调用方对目标待办事项的归属权"
+    mitigation: "引入认证与授权机制，并在更新前校验调用方对目标待办事项的归属权"
+  - risk_id: todo-controller-update-risk-2
+    severity: medium
+    text: "[medium] 完成状态字段缺省时被静默按「未完成」处理，仅更新标题而不显式传 completed 会把已完成的待办事项重置为未完成 → Mitigation: 采用局部更新（PATCH）语义或要求客户端显式传 completed，避免缺省字段被静默改写"
+    mitigation: "采用局部更新（PATCH）语义或要求客户端显式传 completed，避免缺省字段被静默改写"
+  - risk_id: todo-controller-update-risk-3
+    severity: medium
+    text: "[medium] 待办事项实体未定义版本号或并发控制，多个调用方并发更新同一待办事项时可能互相覆盖，造成丢失更新 → Mitigation: 引入乐观锁（@Version）或条件更新，检测并拒绝基于过期版本的更新"
+    mitigation: "引入乐观锁（@Version）或条件更新，检测并拒绝基于过期版本的更新"

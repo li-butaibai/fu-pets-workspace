@@ -1,0 +1,11 @@
+id: pets-management-service-compensation-auth-login
+repo: pets-management-service
+kind: business-rule
+rule_kind: compensation
+description: "用户在宠物社区前端提交账号密码后，后端校验凭证并返回访问令牌与刷新令牌，前端持久化令牌并进入已登录状态"
+applies_to: [pets-management-service]
+derived_from: [auth-login]
+source: behavior
+generated_at: 2026-12-24T01:38:35.342Z
+items:
+  - text: "登录失败（业务码非 0、网络异常或请求取消）时不持久化任何令牌，保持未登录状态"

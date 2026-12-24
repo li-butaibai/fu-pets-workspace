@@ -1,0 +1,18 @@
+id: pets-community-risk-todo-controller-create
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 客户端调用方提交待办事项标题后，系统创建一条未完成的待办事项记录并返回其唯一标识与创建信息"
+applies_to: [pets-community]
+derived_from: [todo-controller-create]
+source: behavior
+generated_at: 2026-12-24T01:44:46.509Z
+risks:
+  - risk_id: todo-controller-create-risk-1
+    severity: medium
+    text: "[medium] 创建端点未实施认证与授权校验，任何能访问该端点的调用方都可创建任意待办事项，存在数据被滥用或污染的风险 → Mitigation: 引入认证与授权机制，并校验调用方对待办事项资源范围的创建权限"
+    mitigation: "引入认证与授权机制，并校验调用方对待办事项资源范围的创建权限"
+  - risk_id: todo-controller-create-risk-2
+    severity: low
+    text: "[low] 请求体包含 completed 字段但创建用例只读取标题，调用方若期望创建已完成状态的待办事项会得到未完成结果，存在接口语义与调用方预期不一致的风险 → Mitigation: 在接口文档中明确该字段在创建时被忽略，或扩展创建用例以支持初始完成状态"
+    mitigation: "在接口文档中明确该字段在创建时被忽略，或扩展创建用例以支持初始完成状态"

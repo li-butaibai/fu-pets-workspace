@@ -1,0 +1,11 @@
+id: pets-community-authorization-item-create-item
+repo: pets-community
+kind: business-rule
+rule_kind: authorization
+description: "成员提交条目信息后，前端调用条目创建接口，成功后返回新建的条目"
+applies_to: [pets-community]
+derived_from: [item-create-item]
+source: behavior
+generated_at: 2026-12-24T01:40:24.423Z
+items:
+  - text: "创建条目需以已登录身份发起请求，令牌失效时由统一 HTTP 封装触发 401 刷新流程，而非直接放弃请求"

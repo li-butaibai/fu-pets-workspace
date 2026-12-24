@@ -1,0 +1,11 @@
+id: pets-management-service-authorization-todo-controller-delete
+repo: pets-management-service
+kind: business-rule
+rule_kind: authorization
+description: "调用方按唯一标识删除一条已存在的待办事项，成功后该待办事项被移除并返回 204 无内容"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-delete]
+source: behavior
+generated_at: 2026-12-24T01:38:35.345Z
+items:
+  - text: "删除端点未实施认证与授权校验，任何能访问该端点的调用方都可以删除任意待办事项"

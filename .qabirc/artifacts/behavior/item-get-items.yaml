@@ -1,0 +1,80 @@
+id: item-get-items
+repo: pets-community
+kind: behavior
+summary: 已认证成员按分页条件查询条目列表，后端返回分页的条目集合供界面展示
+description: 当成员需要在条目管理界面浏览条目时，前端将分页查询条件作为查询参数提交给条目列表查询接口，由后端完成数据过滤、排序与分页后返回分页的条目集合。请求统一经由前端 HTTP 封装发出，从而具备令牌携带、401 自动刷新、重试与取消等统一处理；本入口自身不改变查询条件，也不裁决返回条目是否符合筛选口径，数据范围与最终结果均由后端决定。
+actor: 已认证成员（前端应用用户）
+business_scenario: 成员在条目管理界面浏览或检索条目列表时使用本能力，用于把分页查询条件提交给后端并取得分页条目数据。
+preconditions:
+  - 成员已登录并持有有效访问令牌
+  - 调用方已准备好 PageParams 分页查询参数（筛选、排序与分页的最终口径由后端执行）
+postconditions:
+  - "前端获得后端返回的分页条目集合（PageResult<Item>），可供界面展示条目列表"
+  - 条目列表查询请求已按统一 HTTP 封装（令牌、重试、取消、401 刷新）发出
+business_rules:
+  - "constraint: 查询条目列表以 GET /items 提交 PageParams 分页参数，返回 PageResult<Item>；数据过滤、排序与分页均由后端完成，前端入口不改变或过滤返回数据"
+  - "authorization: 查询条目列表需以已登录身份发起请求，令牌失效时由统一 HTTP 封装触发 401 刷新流程，而非直接放弃请求"
+workflow:
+  - step: 1
+    action: 提交分页查询条件
+    detail: 前端调用方将分页查询参数（PageParams）作为列表查询请求的查询条件提交
+  - step: 2
+    action: 发出列表查询请求
+    detail: 请求经由统一 HTTP 封装以 GET 方式发送到 /items 接口，并处理令牌、重试、取消与 401 刷新
+  - step: 3
+    action: 返回分页条目列表
+    detail: "请求成功后返回分页条目集合（PageResult<Item>），供界面展示"
+risks:
+  - severity: medium
+    description: 前端与后端对 PageParams 与 PageResult 的接口契约未在仓库中声明，分页字段或条目字段不一致会导致列表展示错乱或数据缺失
+    mitigation: 对照 pets-management-service 后端入口核对分页查询与响应字段，并补充契约定义
+  - severity: low
+    description: 条目列表的过滤、排序、分页与最终结果都在后端，前端仅凭本入口无法确认数据口径与总条数是否准确
+    mitigation: 以接口返回的 PageResult 及后续详情、创建操作结果为准，避免把单次列表返回当作唯一数据依据
+confidence:
+  level: medium
+  kind: inference
+  evidence_type: derived_from_behavior
+derived_from:
+  - item-get-items
+inputs:
+  - name: params
+    type: PageParams
+    description: 条目列表的分页查询参数，作为 GET 请求的查询字符串提交
+outputs:
+  - type: "Promise<PageResult<Item>>"
+    description: 后端返回的分页条目集合
+events: []
+error_handling:
+  exceptions:
+  rollback: 无本地回滚；失败由统一 HTTP 封装处理（重试、取消、401 令牌刷新），异常向上抛给调用方
+writes: []
+calls:
+  - target: request（前端 HTTP 封装）
+    target_repo: pets-community
+    type: http
+    protocol: in-process
+    locator:
+      kind: unresolved
+      reason: 证据包未提供 request 封装符号的源码与行号；据仓库画像为 src/utils/http 的 Axios 封装
+external_services:
+  - name: pets-management-service
+    kind: http
+    description: 条目管理后端服务，接收前端 GET /items 分页查询条目的请求；基址由 VITE_API_BASE_URL 按环境注入
+    confidence: inference
+    sources:
+      - file: src/api/item.ts
+        line: 5
+        repo: pets-community
+sources:
+  - file: src/api/item.ts
+    line: 4
+    repo: pets-community
+  - file: src/api/item.ts
+    line: 5
+    repo: pets-community
+domain_signals:
+  - slug: item
+    confidence: inference
+    reason: 调用 GET /items 接口，属于条目管理领域（item）
+generated_at: "2026-12-24T01:37:39.105Z"

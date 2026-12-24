@@ -1,0 +1,11 @@
+id: pets-community-compensation-storage-get
+repo: pets-community
+kind: business-rule
+rule_kind: compensation
+description: "前端应用从本地缓存读取带过期时间的条目，过期或损坏的条目被自动清除并视为未命中，返回空值"
+applies_to: [pets-community]
+derived_from: [storage-get]
+source: behavior
+generated_at: 2026-12-24T01:40:24.426Z
+items:
+  - text: "条目已过期或数据无法解析时，从本地存储移除该条目并返回空，保持缓存自清洁"

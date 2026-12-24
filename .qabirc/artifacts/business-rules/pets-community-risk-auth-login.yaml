@@ -1,0 +1,22 @@
+id: pets-community-risk-auth-login
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 用户在宠物社区前端提交账号密码后，后端校验凭证并返回访问令牌与刷新令牌，前端持久化令牌并进入已登录状态"
+applies_to: [pets-community]
+derived_from: [auth-login]
+source: behavior
+generated_at: 2026-12-24T01:40:24.422Z
+risks:
+  - risk_id: auth-login-risk-1
+    severity: high
+    text: "[high] 访问令牌与刷新令牌明文持久化在本地缓存（localStorage），可被同源前端脚本读取，存在 XSS 令牌泄露与账户冒用风险 → Mitigation: 改用 HttpOnly Cookie 承载令牌，或配合严格 CSP 与短期令牌降低暴露面"
+    mitigation: "改用 HttpOnly Cookie 承载令牌，或配合严格 CSP 与短期令牌降低暴露面"
+  - risk_id: auth-login-risk-2
+    severity: medium
+    text: "[medium] 仓库 README 快速开始写死演示账号 admin/123456，若上线未替换，存在默认口令风险 → Mitigation: 部署前强制替换或禁用默认演示凭证"
+    mitigation: "部署前强制替换或禁用默认演示凭证"
+  - risk_id: auth-login-risk-3
+    severity: medium
+    text: "[medium] 认证状态仅由前端本地访问令牌存在性判断（isAuthenticated），前端静态路由守卫可被绕过或篡改，真正的访问控制仍须由后端强制 → Mitigation: 后端对每个受保护接口执行令牌校验与授权，前端守卫仅作为体验优化"
+    mitigation: "后端对每个受保护接口执行令牌校验与授权，前端守卫仅作为体验优化"

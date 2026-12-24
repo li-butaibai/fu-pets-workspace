@@ -1,0 +1,14 @@
+id: pets-management-service-risk-todo-controller-find-by-id
+repo: pets-management-service
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 调用方按唯一标识查询一条已存在的待办事项，成功后返回该待办事项的标题、完成状态与创建时间等详情"
+applies_to: [pets-management-service]
+derived_from: [todo-controller-find-by-id]
+source: behavior
+generated_at: 2026-12-24T01:48:38.983Z
+risks:
+  - risk_id: todo-controller-find-by-id-risk-1
+    severity: high
+    text: "[high] 查询端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可读取任意待办事项详情，存在越权读取与信息泄露的风险 → Mitigation: 引入认证与授权机制，并在查询前校验调用方对目标待办事项的归属权"
+    mitigation: "引入认证与授权机制，并在查询前校验调用方对目标待办事项的归属权"

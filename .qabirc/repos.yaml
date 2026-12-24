@@ -1,2 +1,13 @@
 version: '0.3'
-repos: []
+repos:
+  - name: pets-community
+    path: repos/pets-community
+    url: git@github.com:li-butaibai/pets-community.git
+    management: clone
+    added-at: '2026-12-24T01:27:48.293Z'
+    source: declared
+  - name: pets-management-service
+    path: repos/pets-management-service
+    url: git@github.com:li-butaibai/pets-management-service.git
+    management: clone
+    source: declared

@@ -1,0 +1,14 @@
+id: pets-community-risk-auth-fetch-profile
+repo: pets-community
+kind: business-rule
+rule_kind: risk
+description: "Risk analysis for 已登录用户获取当前用户画像，前端据此展示个人资料与身份信息"
+applies_to: [pets-community]
+derived_from: [auth-fetch-profile]
+source: behavior
+generated_at: 2026-12-24T01:44:46.507Z
+risks:
+  - risk_id: auth-fetch-profile-risk-1
+    severity: low
+    text: "[low] 画像查询依赖后端认证服务与访问令牌有效性；若令牌刷新失败，前端无法取得用户画像，身份信息展示会失败或退化为未登录态 → Mitigation: 由统一 HTTP 封装的 401 刷新与错误监控插件兜底，并在界面层对画像获取失败提供降级展示"
+    mitigation: "由统一 HTTP 封装的 401 刷新与错误监控插件兜底，并在界面层对画像获取失败提供降级展示"

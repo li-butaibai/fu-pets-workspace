@@ -1,0 +1,65 @@
+schema_version: 1
+kind: data-model
+repo: pets-management-service
+generated_at: '2026-12-24T01:27:20.597Z'
+source_fingerprint: sha256:ceb56a9fdd1f36af512c89d08bad388abef0ebabfc224773b7c9125848b1d58e
+coverage:
+  status: extracted
+  files_scanned: 16
+  files_with_evidence: 1
+  dialects:
+    - sql
+entities:
+  - id: todo
+    name: todo
+    table: todo
+    kind: table
+    fields:
+      - name: id
+        type: BIGINT AUTO_INCREMENT
+        sources:
+          - file: src/main/resources/db/migration/V1__init_todo.sql
+            line: 2
+        confidence: fact
+        primary_key: true
+        unique: false
+      - name: title
+        type: VARCHAR(200)
+        sources:
+          - file: src/main/resources/db/migration/V1__init_todo.sql
+            line: 3
+        confidence: fact
+        primary_key: false
+        nullable: false
+        unique: false
+      - name: completed
+        type: BOOLEAN
+        sources:
+          - file: src/main/resources/db/migration/V1__init_todo.sql
+            line: 4
+        confidence: fact
+        primary_key: false
+        nullable: false
+        unique: false
+        default: 'FALSE'
+      - name: created_at
+        type: DATETIME(6)
+        sources:
+          - file: src/main/resources/db/migration/V1__init_todo.sql
+            line: 5
+        confidence: fact
+        primary_key: false
+        nullable: false
+        unique: false
+        default: CURRENT_TIMESTAMP(6)
+    relationships: []
+    primary_key:
+      - id
+    unique_constraints: []
+    indexes: []
+    sources:
+      - file: src/main/resources/db/migration/V1__init_todo.sql
+        line: 1
+    confidence: fact
+relationships: []
+unknowns: []

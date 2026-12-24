@@ -1,0 +1,71 @@
+id: todo-controller-find-all
+repo: pets-management-service
+kind: behavior
+summary: 客户端调用方查询全部待办事项时，系统返回所有待办事项的标题、完成状态与创建时间等详情的列表
+description: 调用方通过查询接口发起全量查询请求，系统从持久化存储读取全部待办事项，并将每条待办事项的标题、完成状态与创建时间等详情组装为列表返回。该查询为只读操作，不修改任何待办事项数据；调用方无法指定过滤、排序或分页条件，返回内容与顺序由系统按存储中的全部记录决定。
+actor: 客户端调用方（系统使用者）
+business_scenario: 用户需要浏览全部待办事项时，通过查询接口一次性获取所有待办事项的当前内容与状态
+preconditions:
+  - 调用方可访问该查询端点
+postconditions:
+  - 返回包含全部待办事项详情的列表
+  - 待办事项数据不发生任何变更，查询为只读操作
+business_rules:
+  - "invariant: 查询为只读操作，不修改待办事项的任何持久化数据"
+  - "constraint: 该查询不接受任何过滤、排序或分页参数，调用方无法指定返回集合的内容、顺序或数量"
+  - "constraint: 当不存在任何待办事项时，返回空列表而非错误响应"
+  - "authorization: 查询端点未实施认证与授权校验，任何能访问该端点的调用方都可读取全部待办事项"
+workflow:
+  - step: 1
+    action: 发起待办事项全量查询
+    detail: 调用方通过查询接口请求获取全部待办事项，不携带任何过滤、排序或分页条件
+  - step: 2
+    action: 读取全部待办事项
+    detail: 系统从持久化存储读取所有待办事项记录
+  - step: 3
+    action: 组装并返回待办事项列表
+    detail: 将每个待办事项转换为包含标题、完成状态与创建时间等详情的响应并组成列表返回；若不存在待办事项则返回空列表
+risks:
+  - severity: high
+    description: 查询端点未实施任何认证、授权或归属校验，任何能访问该端点的调用方都可读取全部待办事项，存在信息泄露风险
+    mitigation: 引入认证与授权机制，并在查询前校验调用方权限
+  - severity: medium
+    description: 查询无分页与数量上限，一次性加载全部待办事项，当数据量增大时可能导致响应变慢或占用较多内存
+    mitigation: 引入分页、数量上限或流式返回机制，控制单次返回的数据量
+confidence:
+  level: medium
+  kind: inference
+  evidence_type: derived_from_behavior
+derived_from:
+  - todo-controller-find-all
+inputs: []
+outputs:
+  - type: "List<TodoResponse> (HTTP 200)"
+    description: 查询成功，返回全部待办事项列表，每项包含 id、title、completed、createdAt 详情；不存在待办事项时返回空列表
+error_handling:
+  exceptions:
+  rollback: 查询为只读操作，不发生写入，无需回滚；执行期间的未预期异常由全局异常处理统一转换为 ProblemDetail 响应
+calls:
+  - target: "TodoService#findAll"
+    target_repo: pets-management-service
+    type: spring-bean
+    protocol: in-process
+    locator:
+      kind: unresolved
+      reason: 下游目标未在生成上下文或仓库源码中唯一定位
+  - target: "TodoResponse#from"
+    target_repo: pets-management-service
+    type: static-method
+    protocol: in-process
+    locator:
+      kind: unresolved
+      reason: 下游目标未在生成上下文或仓库源码中唯一定位
+domain_signals:
+  - slug: todo
+    confidence: inference
+    reason: 查询待办事项列表并返回 TodoResponse 集合，属于待办事项（todo）领域
+sources:
+  - file: src/main/java/com/fu/pets/todo/adapter/in/web/TodoController.java
+    line: 31
+    repo: pets-management-service
+generated_at: "2026-12-24T01:51:38.786Z"

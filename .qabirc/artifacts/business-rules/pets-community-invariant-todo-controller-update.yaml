@@ -1,0 +1,12 @@
+id: pets-community-invariant-todo-controller-update
+repo: pets-community
+kind: business-rule
+rule_kind: invariant
+description: "调用方按唯一标识提交新的标题与完成状态，更新一条已存在的待办事项，成功后返回更新后的待办事项"
+applies_to: [pets-community]
+derived_from: [todo-controller-update]
+source: behavior
+generated_at: 2026-12-24T01:40:24.427Z
+items:
+  - text: "更新采用整体替换语义，标题与完成状态均被设置为请求中的新值，其余属性（唯一标识、创建时间）保持不变"
+  - text: "查找、更新与保存在单个事务边界内完成，保证不会出现半更新状态"

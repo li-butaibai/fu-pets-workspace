@@ -1,0 +1,11 @@
+id: pets-community-constraint-item-update-item
+repo: pets-community
+kind: business-rule
+rule_kind: constraint
+description: "已登录用户提交某一条目的更新内容后，该条目的存储内容被整体替换，并返回更新后的条目"
+applies_to: [pets-community]
+derived_from: [item-update-item]
+source: behavior
+generated_at: 2026-12-24T01:44:46.508Z
+items:
+  - text: "更新以条目标识（id）定位目标条目，采用整体替换（PUT）语义：名称（name）为必填项，描述（description）为可选项，提交的字段整体替换该条目的可编辑内容"
