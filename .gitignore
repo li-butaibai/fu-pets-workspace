@@ -1,0 +1,35 @@
+# >>> Qabirc workspace managed ignore rules >>>
+
+### Qabirc workspace — runtime state (machine-local, not checked in)
+.qabirc/runtime/
+.qabirc/cognitive/
+.qabirc/agent/conversations/
+
+### Repo content (managed via submodule + worktree, not tracked here)
+repos/
+features/*/repos/
+features/*/.qabirc/
+features/*/runtime/
+.claude/skills/
+features/*/.claude/skills/
+
+### Feature verification data (regenerable / machine-local, not checked in)
+features/*/data/generated/
+features/*/scripts/**/*.local.*
+features/*/data/mock/**/*.secret.*
+
+### Dev artifacts and local secrets
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+### IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+# <<< Qabirc workspace managed ignore rules <<<

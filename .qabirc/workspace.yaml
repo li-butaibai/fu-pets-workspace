@@ -1,0 +1,21 @@
+## Config
+
+version: 0.3
+knowledge_schema: 2
+workspace:
+  name: fu-pets-workspace
+  root: .
+  default_branch: main
+  locale: zh-CN
+  repos_file: .qabirc/repos.yaml
+repos:
+  root_dir: repos
+  managed_repos: []
+quality_gates:
+  guardrail_mode: report
+  required_reports: [feature-progress, validation-report]
+# Confirmed workspace artifacts are committed locally in the background.
+# Runtime and machine-local state is excluded; pushing remains manual.
+git:
+  auto_commit:
+    enabled: true

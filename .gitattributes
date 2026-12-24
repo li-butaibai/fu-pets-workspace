@@ -1,0 +1,25 @@
+# Auto-detect text files
+* text=auto
+
+# Source code — LF normalized
+*.ts text diff=typescript
+*.tsx text diff=typescript
+*.js text
+*.jsx text
+*.mjs text
+*.json text
+*.yaml text
+*.yml text
+*.md text
+*.css text
+*.html text
+
+# Binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+*.woff binary
+*.woff2 binary

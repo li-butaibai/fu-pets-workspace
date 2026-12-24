@@ -1,0 +1,129 @@
+"#": Qabirc Workspace 目标结构定义 — 声明式目录契约
+"##": AI agent 可参考此文件，将非结构化目录调整为此结构。
+"###": 版本化。版本变更时本文件自动更新。
+version: 3
+workspace:
+  name: Qabirc Workspace
+  description: Qabirc 工作区的标准目录契约。满足此结构的目录可被 Qabirc APP 完整打开。
+required_directories:
+  .agents:
+    skills: null
+  .qabirc:
+    schemas: null
+    rules: null
+    workflows: null
+    capabilities: null
+    runtime:
+      audit: null
+      cognitive: null
+    artifacts:
+      profiles: null
+      entries: null
+      behavior: null
+      state-machines: null
+      domains: null
+      business-rules: null
+      usecases: null
+      flows: null
+      capabilities: null
+      cross-repo: null
+  docs:
+    knowledge:
+      articles:
+        document: null
+        entry: null
+        memory: null
+        topic: null
+      sources: null
+  features: null
+  repos: null
+required_files:
+  - path: .agents/skills/README.md
+    description: Workspace Skills directory guide; this file is not itself a skill
+    check: exists_and_nonempty
+  - path: .agents/skills.lock.yaml
+    description: Installed Agent Skills provenance, version and digest lock
+    check: exists_and_valid_yaml
+  - path: .qabirc/workspace.yaml
+    description: 工作空间入口元信息（name/root/default_branch/locale/repos_file 等）
+    check: exists_and_valid_yaml
+  - path: AGENTS.md
+    description: 工作区根 AGENTS.md — AI Agent 入口文档（自动加载，必须含 KNOWLEDGE BOUNDARY header）
+    check: contains_knowledge_boundary_header
+  - path: docs/agents.md
+    description: docs 树内的工作区纪律（与根 AGENTS.md 同源生成，逐字节相同；必须含 KNOWLEDGE BOUNDARY header）
+    check: contains_knowledge_boundary_header
+  - path: docs/index.md
+    description: 工作空间文档首页（Knowledge Library v2 导航 + 维护者标签表）
+    check: exists_and_nonempty
+  - path: docs/knowledge/index.yaml
+    description: 知识库 v2 索引（可重建投影）
+    check: exists_and_valid_yaml
+  - path: .qabirc/capabilities/skills.md
+    description: Capability Pack「Skills 与交付方法」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/knowledge.md
+    description: Capability Pack「知识与定位」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/feature-admin.md
+    description: Capability Pack「Feature 管理与目标」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/docs.md
+    description: Capability Pack「文档交付」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/settings.md
+    description: Capability Pack「工作区设置」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/memory.md
+    description: Capability Pack「记忆与决策」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/tasks.md
+    description: Capability Pack「任务台账」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/stage.md
+    description: Capability Pack「阶段推进」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/validation.md
+    description: Capability Pack「验证用例与执行」的生成式使用说明
+    check: exists_and_nonempty
+  - path: .qabirc/capabilities/runtime.md
+    description: Capability Pack「运行时与测试床」的生成式使用说明
+    check: exists_and_nonempty
+invariants:
+  - id: knowledge-boundary-header
+    description: AGENTS.md 与 features/*/context/runtime-context.md 必须含 KNOWLEDGE BOUNDARY HTML 注释块
+    severity: error
+  - id: dual-dimension-enforcement
+    description: Feature 维度不能写 .qabirc/artifacts/ 或 .qabirc/；知识写入统一走 Knowledge Library（由 engine-client dimension-rules.ts 强制）
+    severity: error
+  - id: stage-dag-order
+    description: Feature 活动阶段可显式自由切换；门禁只提示交付风险并记录理由，Close 仍走独立流水线（ADR-0052）
+    severity: error
+  - id: evidence-three-tier
+    description: CDR evidence 必须包含 fact / inference / unknown 三级，缺一不可
+    severity: error
+  - id: cdr-target-repo
+    description: behavior.calls[].target_repo 必填（跨仓视图依赖此字段）
+    severity: error
+  - id: runtime-context-header
+    description: features/*/context/runtime-context.md 顶部必须含 KNOWLEDGE BOUNDARY header
+    severity: error
+  - id: ipc-write-gate
+    description: Capability 写操作必须走 typed IPC（Renderer 不能直接调 engine）
+    severity: error
+  - id: capability-audit
+    description: 每次 capability 调用必须写 audit 日志到 .qabirc/runtime/audit/capability.log
+    severity: warning
+migration_rules:
+  - pattern: 已有 .git 仓库
+    action: 迁移到 repos/<repo-name>/，并在 .qabirc/repos.yaml 注册。如果目录本身就是仓库根，就地初始化为工作区。
+  - pattern: 已有 Markdown 文档目录（如 docs/、wiki/、documentation/）
+    action: 不接受旧 docs/01-07 投影。需要保留的内容由知识库 agent 生成 curation plan，确定性 applier 写入 docs/knowledge/articles。
+  - pattern: 已有 package.json / pom.xml / Cargo.toml / go.mod / pyproject.toml / Gemfile
+    action: 识别技术栈 → 写入 .qabirc/artifacts/profiles/<repo>.yaml，随后由 knowledge.publish 发布为 Knowledge Library article。
+  - pattern: 已有 API 路由 / Controller / Router 类
+    action: 运行 CDR 扫描 → 生成 .qabirc/artifacts/entries/，再由 Knowledge Library 发布 entry articles；不要创建 docs/inbox。
+  - pattern: 已有 gitignore / editorconfig / prettier / eslint 配置
+    action: "保留原配置。将 .gitignore 与 Qabirc 的 runtime 忽略规则合并（追加 # Qabirc workspace 段落）。"
+  - pattern: 已有 README.md 在根目录
+    action: 保留为源码库材料；进入知识库时由知识库 agent 决定主题与文章，不直接复制到 docs/01-07。

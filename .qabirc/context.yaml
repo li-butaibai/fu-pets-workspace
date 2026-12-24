@@ -1,0 +1,7 @@
+context:
+  version: 1
+  mode: active
+  budgets:
+    attach: 8000
+    turn: 12000
+    pipeline: 20000
